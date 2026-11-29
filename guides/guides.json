@@ -1,6 +1,57 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-29",
  "guides": [
+  {
+   "slug": "instagram-trial-reels-test-new-style-non-followers",
+   "date": "2026-11-29",
+   "title": "Instagram Trial Reels: test a new style on non-followers first",
+   "lane": "Creator Guide",
+   "summary": "A trial reel is shown to non-followers first. It does not appear on your grid or in your followers' feed unless you share it to everyone, so you can test a new style without risking your followers' attention.",
+   "steps": [
+    {
+     "title": "1. Use a professional account",
+     "body": "Trial reels are for professional (Creator or Business) accounts. Instagram is rolling the option out by eligibility, so not every account sees it yet. If the Trial option is missing, it has not reached your account."
+    },
+    {
+     "title": "2. Turn on Trial before sharing",
+     "body": "Create a reel as usual (+ > Reel, then Next). On the sharing screen, before you tap Share, turn on the Trial toggle."
+    },
+    {
+     "title": "3. Optional: share automatically if it performs well",
+     "body": "In the trial settings, turn on the option to share to everyone automatically. Instagram then shares it with your followers if it performs well based on views in the first 72 hours. You can change this setting at any time."
+    },
+    {
+     "title": "4. Check results after about 24 hours",
+     "body": "Open the trial reel from your profile (it sits with your drafts and trials) and check views, likes, comments and shares. If you like the result, tap Share to everyone; it then goes to your grid and your followers."
+    }
+   ],
+   "tip": "Use trials for experiments: a new hook, a new format or a new voice. Keep your proven style for normal reels.",
+   "caution": "Some followers can still see a trial reel, for example if someone sends it to them. Trials do not guarantee views or followers.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Instagram Creators: Trial reels (10 Dec 2024)",
+     "url": "https://creators.instagram.com/blog/instagram-trial-reels"
+    },
+    {
+     "title": "Meta Newsroom: Test content with non-followers using trial reels",
+     "url": "https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers-first-see-what-perfo/"
+    },
+    {
+     "title": "Betanews: Instagram opens up Trial Reels to more creators (Jul 2025)",
+     "url": "https://betanews.com/2025/07/14/instagram-opens-up-trial-reels-feature-to-more-creators/"
+    },
+    {
+     "title": "Plumefy: Instagram Trial Reels in 2026 (3 Nov 2026)",
+     "url": "https://plumefy.com/blog/instagram-trial-reels-guide"
+    },
+    {
+     "title": "Superprofile: Instagram trial reels guide (30 Oct 2026)",
+     "url": "https://superprofile.bio/guides/instagram-trial-reels"
+    }
+   ]
+  },
   {
    "slug": "no-service-esim-sim-upgrade-scam-check",
    "date": "2026-11-28",
