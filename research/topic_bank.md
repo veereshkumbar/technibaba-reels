@@ -12,3 +12,16 @@
 9. Delhi Metro reel trend & people losing phones — "phone chori ho gaya, pehle 10 minute mein kya karein" (CEIR/Sanchar Saathi) — https://theprint.in/opinion/viral-spiral/delhi-metro-new-reel-trend-nikhil-kochar-influencers-losing-phones/3034405/
 10. iPhone/Apple Watch satellite features expansion — "network nahi phir bhi SOS?" — https://www.fonearena.com/blog/type/sections/news/page/72
 - 2026-11-17: Mbps vs MB/s Part 2 — audience question on GTA reel: 'mera phone max 861Mb ka speed deta he mtlb kitna speed?' (our comment, 16 Nov)
+
+## Added 2026-11-29 (weekly brief)
+1. Instagram for TV comes to India: horizontal reels on the TV, what creators should change (wait for the launch and verified steps) — https://www.afaqs.com/news/digital/instagram-for-tv-to-launch-in-india-bringing-reels-to-the-big-screen-12848317 · https://ppc.land/instagrams-tv-app-heads-to-indias-living-rooms-within-days/
+2. Edits for Mac, free, 4K export without watermark (Creator Guide, Mac users) — https://stackinfluence.com/blog/november-2026-social-media-news-and-updates-for-creators
+3. 'Use as reference' (remake a reel with the original in a small window) — https://metricool.com/instagram-news/
+4. Replace audio on an already posted reel/post: follow-up to our best Creator Guide (muted reel, 1,316 views) — https://metricool.com/instagram-news/
+5. Teleprompter in the Reels camera (talking-head creators) — https://metricool.com/instagram-news/
+6. Stop your public photos training AI: Settings > Sharing and reuse (verify path on the day) — https://metricool.com/instagram-news/
+7. AI age estimation moves suspected teens into Teen Accounts (parents' safety angle) — https://ppc.land/instagrams-tv-app-heads-to-indias-living-rooms-within-days/
+8. Reels series linking ended 28 Oct: what to do with old series — https://metricool.com/instagram-news/
+9. Trial Reels Part 2: our own trial result after 24 h (only with our measured numbers) — media 18121264085088179
+10. Cricket through tech in the old look: ball-tracking style explainers had the week's best skip (26%) — media 18083004122756460
+- 2026-11-29 next-week rules: see research/weekly-2026-11-29.md decisions (old look for 7 PM if confirmed tonight; safety reels open on family member + scary screen; clay first comment invites stories).
