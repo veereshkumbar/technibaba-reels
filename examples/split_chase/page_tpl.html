@@ -1,0 +1,88 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "243 ki lead, chase aaram se?" (plain split layout, TEST old-look day 3, 29 Nov 2026) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',GRASS='#3f9a5a',GRASS2='#4fae68',PITCH='#d9c08a';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const tvSet=(x,y,s,p,inner)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p})"><rect x="-200" y="-125" width="400" height="250" rx="18" fill="#1b1b2b" stroke="${INK}" stroke-width="6"/>${inner}<rect x="-30" y="125" width="60" height="24" fill="#1b1b2b"/><rect x="-90" y="146" width="180" height="12" rx="6" fill="#1b1b2b"/></g>`;
+// scoreboard card: rows of [label, value, colour]
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const bar=(x,y,w,val,max,col,p,label)=>`<g opacity="${clamp(p)}"><rect x="${x}" y="${y}" width="${w}" height="64" rx="14" fill="#e6e8f0" stroke="${INK}" stroke-width="4"/><rect x="${x}" y="${y}" width="${w*clamp(p)*val/max}" height="64" rx="14" fill="${col}" stroke="${INK}" stroke-width="4"/>`+T(x+16,y+46,34,label,{a:'start',fill:'#fff'})+`</g>`;
+const wkts=(x,y,n,lost,p)=>[...Array(n)].map((_,k)=>{const pk=clamp(p*n-k);return pk<=0?'':`<g transform="translate(${x+k*92},${y}) scale(${.6+.4*pk})"><rect x="-10" y="-60" width="20" height="120" rx="6" fill="${k<lost?'#b9bccb':'#fff'}" stroke="${INK}" stroke-width="4"/><rect x="-26" y="-70" width="52" height="12" rx="5" fill="${k<lost?'#b9bccb':YEL}" stroke="${INK}" stroke-width="3"/></g>`}).join('');
+// cue frames (0 hook,1 claim,2 share,3 rec,4-5 big,6-7 end)
+const q={c0:F(1),data:WF(1,'data'),maidan:WF(1,'maidan'),rec1:WF(1,'record'),
+ s0:F(2),dost:WF(2,'dost'),kuch:WF(2,'kuch'),
+ r0:F(3),hag:WF(3,'hagley'),bada:WF(3,'bada'),n285:WF(3,'285'),aur:WF(3,'aur'),saat:WF(3,'saat'),baaki:WF(3,'baaki'),
+ b0:F(4),pich:WF(4,'pichhle'),wi:WF(4,'west'),n457:WF(4,'457'),phir:WF(4,'phir'),draw:WF(4,'draw'),
+ t0:F(5),todna:WF(5,'todna'),
+ e0:F(6),haan:WF(6,'haan'),e285:WF(6,'285'),aaj:WF(6,'aaj'),
+ z0:F(7),india:WF(7,'india'),zc:WF(7,'chase'),zd:WF(7,'draw')};
+[[q.c0+4,'pop'],[q.data,'blip'],[q.maidan,'pop'],[q.rec1+2,'ding'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.kuch,'ding'],
+ [q.r0+3,'pop'],[q.hag,'blip'],[q.n285,'ding'],[q.aur,'swish'],[q.saat,'tick'],[q.saat+4,'tick'],[q.saat+8,'tick'],[q.baaki,'blip'],
+ [q.b0+3,'pop'],[q.wi,'blip'],[q.n457,'ding'],[q.phir,'swish'],
+ [q.t0+3,'pop'],[q.todna,'blip'],
+ [q.e0+3,'pop'],[q.e285,'blip'],[q.aaj,'ding'],
+ [q.z0+3,'pop'],[q.india,'blip'],[q.zc,'type'],[q.zc+8,'type'],[q.zd,'pop']].forEach(([f,t])=>sfx(f,t));
+const SCORE=[['NZ 1st inn','356','#fff'],['IND 1st inn','246','#fff'],['NZ 2nd inn','133/3','#fff'],['LEAD','243',YEL]];
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||n=='claim'){o+=head(0,'IND vs NZ · TEST 2 · DAY 3',YEL,'#fff7e6');
+  o+=board(540,330,.82,1,'HAGLEY OVAL · STUMPS DAY 3',SCORE);
+  if(f>=q.data)o+=box(300,800,380,170,'#fff',pop(f,q.data,8),T(0,-14,30,'Sab sochte:',{w:800,fill:GREY})+T(0,44,50,'AARAM SE',{fill:MD}),{rot:-2})+(f>=q.maidan?cross(440,730,1,pop(f,q.maidan,7)):'');
+  if(f>=q.maidan)o+=box(780,800,380,170,'#fff',pop(f,q.maidan,8),T(0,-14,30,'Data:',{w:800,fill:GREY})+T(0,44,56,'RECORD',{fill:RD}),{rot:2});
+  if(f>=q.rec1)o+=stamp(540,930,'RECORD CHAHIYE',pop(f,q.rec1+2,7),RD,-3,44)}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,340,840,160,'#fff',pop(f,q.s0+3,9),T(-390,-8,40,'Woh dost jo bole:',{a:'start'})+T(-390,52,52,'KUCH BHI HO SAKTA HAI',{a:'start',fill:RD}),{rot:-1.5});
+  o+=tvSet(330,660,1,pop(f,q.dost,8),T(0,-40,40,'LEAD',{fill:'#fff'})+T(0,50,96,'243',{font:'Mono',w:700,fill:YEL}));
+  if(f>=q.kuch){const pb=pop(f,q.kuch,8);o+=send(800,620,1.5,pb)+stamp(800,780,'BHEJO',pb,MD,-6,56)}}
+ if(n=='rec'){o+=head(1,'HAGLEY KA RECORD',MINT,'#eafaf3');
+  const pr=pop(f,q.r0+3,9);
+  o+=box(540,400,820,300,'#fff',pr,T(0,-90,34,'Sabse bada safal chase',{w:800,fill:GREY})+(f>=q.n285?T(0,40,150,'285',{font:'Mono',w:700,fill:MD,extra:`opacity="${clamp(pop(f,q.n285,6))}"`}):'')+(f>=q.n285?T(0,110,32,'NZ vs SL · 2023 · last ball',{w:800,fill:INK}):''),{rot:-1});
+  if(f>=q.aur){o+=box(540,780,820,250,'#fff',pop(f,q.aur,8),T(0,-80,34,'NZ ke wicket baaki',{w:800,fill:GREY}),{rot:1});
+   o+=wkts(218,800,7,0,clamp((f-q.saat)/12));if(f>=q.baaki)o+=stamp(860,700,'7 BAAKI',pop(f,q.baaki,7),RD,6,44)}}
+ if(n=='big'){o+=head(2,'PICHHLE SAAL YAHAN',RD,'#fff0ee');
+  o+=box(540,330,820,170,'#fff',pop(f,q.b0+3,9),T(0,-20,34,'West Indies · Hagley · Dec 2025',{w:800,fill:GREY})+T(0,44,48,'4th innings chase',{}),{rot:-1});
+  const pb=clamp((f-q.n457)/14);
+  if(f>=q.wi){o+=bar(130,500,820,285,531,MD,clamp((f-q.wi)/10),'Record chase 285');}
+  if(f>=q.n457){o+=bar(130,600,820,457,531,BLUE,pb,'WI: 457/6');o+=T(130+820*457/531,700,30,'target 531',{a:'end',w:800,fill:GREY})}
+  if(f>=q.draw)o+=stamp(540,840,'PHIR BHI DRAW',pop(f,q.draw,7),NAVY,-3,64);
+  if(f>=q.todna)o+=stamp(540,945,'RECORD TODNA?',pop(f,q.todna,7),YEL,2,40)}
+ if(n=='end'){o+=head(0,'TOH SAWAAL',YEL,'#fff7e6');
+  o+=board(540,300,.78,pop(f,q.e0+3,9),'HAGLEY · 4TH INNINGS',[['Record chase','285',MINT],['Ab tak bada?',f>=q.aaj?'NAHI':'?',RD]],{hc:YEL});
+  if(f>=q.aaj)o+=stamp(540,620,'AAJ TAK NAHI',pop(f,q.aaj,7),RD,-3,56);
+  if(f>=q.z0){const pc=pop(f,q.z0+3,9),word='CHASE',typed=word.slice(0,clamp(Math.floor((f-q.zc)/3),0,word.length)),cur=Math.floor(t*3)%2?'|':'';
+   o+=box(540,850,820,190,'#fff',pc,T(-370,-50,30,'India: CHASE ya DRAW?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,typed+cur,{a:'start',font:'Mono',w:700})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1})}}
+ return o}
+// bottom strip: stadium stands at night, floodlights
+function strip(f){const t=f/FPS;let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#14183e"/>`;
+ [[60,960],[1020,960]].forEach(([x,y])=>{o+=`<rect x="${x-6}" y="${y}" width="12" height="300" fill="#2a2f66"/><rect x="${x-60}" y="${y-50}" width="120" height="60" rx="8" fill="#2a2f66"/>`+[0,1,2].map(k=>`<circle cx="${x-36+k*36}" cy="${y-20}" r="13" fill="#fff6c8"/>`).join('')+`<circle cx="${x}" cy="${y-20}" r="${150+8*Math.sin(t*2)}" fill="#fff6c8" opacity=".08"/>`});
+ o+=`<rect x="-700" y="1080" width="2500" height="200" fill="#232a62"/>`+[...Array(40)].map((_,k)=>`<circle cx="${-30+k*30}" cy="${1110+(k%3)*40}" r="9" fill="${['#ff6fa8','#5de0b0','#ffd23f','#4aa8ff'][(k+Math.floor(t*2))%4]}" opacity=".55"/>`).join('');
+ o+=`<rect x="-700" y="1270" width="2500" height="30" fill="${GRASS}"/><rect x="-700" y="1300" width="2500" height="900" fill="#2f7a47"/>`+[...Array(8)].map((_,k)=>`<rect x="${-700+k*320}" y="1300" width="160" height="900" fill="#34834d"/>`).join('');
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,205,'243 LEAD. CHASE?',p,YEL,-3,58)
+  +board(540,420,.98,p,'IND vs NZ · 2nd Test · Day 3',SCORE)+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
