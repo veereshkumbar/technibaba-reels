@@ -25,3 +25,8 @@
 9. Trial Reels Part 2: our own trial result after 24 h (only with our measured numbers) — media 18121264085088179
 10. Cricket through tech in the old look: ball-tracking style explainers had the week's best skip (26%) — media 18083004122756460
 - 2026-11-29 next-week rules: see research/weekly-2026-11-29.md decisions (old look for 7 PM if confirmed tonight; safety reels open on family member + scary screen; clay first comment invites stories).
+
+## Layout test verdict (written 30 Nov 2026, 9 AM run)
+Old look (plain split, SPLIT_FORMAT.md) 7 PM-lane tests: 27 Nov ball tracking 1,349 views / 26.3% skip / 12.0 s avg watch; 29 Nov Hagley chase 1,499 views / 23.7% skip / 13.3 s (28 Nov test was not made). Last 6 premium trending reels (20-26 Nov): no-ball 1,173 / 35.5%, 720-draw 1,406 / 39.3%, Netflix 4K 10 / 71%, Stop Switch 131 / 57%, eval bar 135 / 54%, stream lag 135 / 47% -> median ~650 views, ~50% skip.
+Verdict: OLD LOOK WINS (skip about half, views >= every premium reel). Per SCHEDULED_RUN rule 4, drop the premium kit for trending (7 PM) slots from 30 Nov. Caveat: only 2 test reels, both cricket on Test match days; topic and day are confounded. Tutorial slot stays premium per its prompt until Veer decides; suggest an old-look tutorial test.
+- 2026-11-30: Loan in your name (credit report check) Part 2 idea: credit-bureau SMS alert on every report pull ("anjaan lender ne report nikali?") — https://credsir.com/blog/view-cibil-score

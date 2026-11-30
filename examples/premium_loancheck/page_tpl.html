@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "No Service = eSIM scam check" (premium, tutorial 28 Nov 2026) =================
+ICONS.sim='<path d="M-26,-40 H14 L30,-24 V40 H-26Z"/><rect x="-14" y="-8" width="32" height="34" rx="4"/><line x1="-14" y1="9" x2="18" y2="9"/><line x1="2" y1="-8" x2="2" y2="26"/>';
+// ================= reel art: "Loan in Papa's name? free credit report check" (premium, tutorial 30 Nov 2026) =================
+ICONS.card='<rect x="-42" y="-28" width="84" height="56" rx="8"/><circle cx="-20" cy="-4" r="9"/><path d="M-32,18 a12,10 0 0 1 24,0"/><line x1="4" y1="-10" x2="30" y2="-10"/><line x1="4" y1="4" x2="30" y2="4"/><line x1="4" y1="16" x2="22" y2="16"/>';
+ICONS.bank='<path d="M-40,-14 L0,-38 L40,-14 Z"/><line x1="-40" y1="36" x2="40" y2="36"/><line x1="-26" y1="-6" x2="-26" y2="28"/><line x1="0" y1="-6" x2="0" y2="28"/><line x1="26" y1="-6" x2="26" y2="28"/>';
+ICONS.doc='<path d="M-28,-40 H12 L30,-22 V40 H-28Z"/><path d="M12,-40 V-22 H30"/><line x1="-16" y1="-6" x2="18" y2="-6"/><line x1="-16" y1="10" x2="18" y2="10"/><line x1="-16" y1="26" x2="6" y2="26"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(1),sab:WF(1,'sab'),par:WF(1,'par'),pan:WF(1,'pan'),cp:WF(1,'copy'),koi:WF(1,'koi'),
+ sh:F(2),papa:WF(2,'papa'),ph:WF(2,'photocopy'),q3:F(3),
+ a0:F(4),cib:WF(4,'cibil'),fr:WF(4,'free'),apan:WF(4,'pan'),otp:WF(4,'otp'),bas:WF(4,'bas'),
+ b0:F(5),acc:WF(5,'accounts'),bl:WF(5,'loan'),bc:WF(5,'card'),anj:WF(5,'anjaan'),wahi:WF(5,'wahi'),
+ c0:F(6),dis:WF(6,'dispute'),bank:WF(6,'bank'),cyb:WF(6,'cybercrime'),rep:WF(6,'report'),
+ e0:F(7),chk:WF(7,'check'),pg:WF(7,'comment')-6,com:WF(7,'comment')};
+[[HOOK_END+2,'blip'],[q.par,'crack'],[q.pan,'tick'],[q.koi,'glitch'],
+ [q.sh+2,'blip'],[q.papa,'ding'],[q.ph,'tick'],[q.q3+2,'blip'],
+ [q.cib,'click'],[q.fr,'tick'],[q.otp,'pop'],[q.bas,'ding'],
+ [q.acc,'blip'],[q.bl,'ding'],[q.bc,'ding'],
+ [q.dis,'click'],[q.bank,'tick'],[q.cyb,'pop'],
+ [q.e0+4,'ding'],[q.e0+12,'ding'],[q.chk,'ding'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function rowCard(y,p,icon,title,sub,o={}){return PCARD(CX,y,800,o.h||138,p,PBADGE(icon,-320,0,o.icol||PR.text,40)+PT(-250,-6,o.ts||42,title,{a:'start',w:700,fill:o.tfill||PR.text})+PT(-250,36,26,sub,{a:'start',w:500,fill:PR.muted})+(o.right||''),o)}
+function crumbs(y,list,f,a,step,hiIdx,hiF){let x=0;const ws=list.map(c=>tw(c,28,700)+40),tot=ws.reduce((s,w)=>s+w,0)+44*(list.length-1);x=-tot/2;let cr='';
+ list.forEach((c,k)=>{const p=pin(f,a+k*step),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-30" width="${w}" height="60" rx="30" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,9,28,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?44:0);if(k<list.length-1)cr+=PARROW(x-40,0,x-8,p,PR.dim);});
+ return PCARD(CX,y,800,126,pin(f,a-4,8),cr)}
+function mini(x,y,p,title,status,bad,o={}){
+ return `<g opacity="${p}" transform="translate(${x},${y})"><rect x="-150" y="-150" width="300" height="300" rx="34" fill="${PR.card}" stroke="${bad?PR.bad:PR.line2}" stroke-width="${bad?3:2}"/>`+
+  PICON(o.icon||'phone',0,-58,1.1,bad?PR.bad:PR.text,4)+PT(0,34,30,title,{w:700})+PT(0,84,26,status,{w:600,fill:bad?PR.bad:(o.sfill||PR.good)})+`</g>`}
+function row(y,p,t,s,state){const c=state=='bad'?PR.bad:PR.good;
+ return `<g opacity="${p}"><line x1="-360" y1="${y-52}" x2="360" y2="${y-52}" stroke="${PR.line}" stroke-width="2"/>`+PT(-340,y+12,36,t,{a:'start',w:700,fill:state=='bad'?PR.bad:PR.text})+PT(170,y+12,28,s,{a:'start',w:600,fill:PR.muted})+PICON(state=='bad'?'warn':'check',330,y,0.55,c,4)+`</g>`}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Sab yahi sochte hain');
+  o+=PCARD(CX,350,800,150,pin(f,q.h0+2,8),PBADGE('shield',-320,0,PR.text,40)+PT(-250,14,44,'Loan nahi liya = safe',{a:'start',w:800}),{});
+  o+=PSTRIKE(160,350,920,pin(f,q.par,8));
+  o+=PT(CX,500,30,f>=q.par?'Par:':'',{w:600,fill:PR.muted,op:pin(f,q.par+2)});
+  o+=mini(330,700,pin(f,q.pan-2,8),'PAN ki copy','dukaan pe di',0,{icon:'card',sfill:PR.muted});
+  o+=PARROW(500,700,580,pin(f,q.cp+4,10),PR.bad);
+  o+=mini(750,700,pin(f,q.koi-4,8),'Loan kisi aur ka','Papa ke naam pe',1,{icon:'hacker'});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO PAPA',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'jinhone har dukaan pe',{a:'start',w:700})
+    +PT(-250,60,40,'PAN ki photocopy di',{a:'start',w:700,fill:PR.bad}),{on:f>=q.papa});
+  o+=PPILL(CX,650,'SIM SHOP · HOTEL · LOAN APP',pin(f,q.ph),{size:30});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'Pata *kaise* chalega?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · free credit report');
+  o+=crumbs(340,['cibil.com','Free report','PAN + OTP'],f,q.cib,Math.max(4,(q.otp-q.cib)/2),2,q.otp);
+  o+=PCARD(CX,560,800,200,pin(f,q.fr,8),PBADGE('doc',-320,0,PR.text,40)+PT(-250,-18,30,'Saal mein',{a:'start',w:600,fill:PR.muted})+PT(-250,48,64,'1 baar FREE',{a:'start',w:800,fill:PR.num}),{h:200,on:f>=q.fr&&f<q.bas});
+  o+=PT(CX,730,28,f>=q.bas?'Experian, Equifax, CRIF: har ek se free':'',{w:600,fill:PR.muted,op:pin(f,q.bas+2)});
+  o+=PT(CX,780,26,f>=q.bas?'(RBI rule)':'',{w:500,fill:PR.dim,op:pin(f,q.bas+6)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · report ke andar');
+  const bad=f>=q.anj;
+  o+=PCARD(CX,520,800,520,pin(f,q.b0+2,8),PT(-360,-196,26,'CREDIT REPORT',{a:'start',w:600,fill:PR.muted,ls:3})+PT(-360,-140,48,'Accounts',{a:'start',w:800})
+    +row(-40,pin(f,q.bl,8),'Home loan','Papa','good')+row(80,pin(f,q.bc,8),'Credit card','Papa','good')
+    +row(200,pin(f,q.anj-2,8),'Personal loan','???','bad'),{state:bad?'bad':'',on:f>=q.acc&&!bad});
+  o+=PPILL(CX,850,'ANJAAN LOAN = TURANT ACTION',pin(f,q.wahi),{size:30,col:PR.bad});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · anjaan loan mila?');
+  o+=rowCard(350,pin(f,q.dis,8),'check','CIBIL pe dispute','Report ke andar online form',{h:120,ts:40,on:f>=q.dis&&f<q.bank});
+  o+=rowCard(490,pin(f,q.bank,8),'bank','Bank ko likho','Loan dene wale ko: ye mera nahi',{h:120,ts:40,on:f>=q.bank&&f<q.cyb});
+  o+=rowCard(630,pin(f,q.cyb,8),'warn','cybercrime.gov.in','Identity fraud ki report',{h:120,ts:40,on:f>=q.cyb});
+  o+=PPILL(CX,790,'RBI: 30 DIN MEIN JAWAB',pin(f,q.rep+8),{size:30});}
+ if(n=='end'){o+=PLABEL(CX,226,'Papa ke PAN ke liye');
+  const tick=(y,a,t)=>PCARD(CX,y,800,104,pin(f,a),PBADGE('check',-330,0,PR.good,30)+PT(-280,12,34,t,{a:'start',w:700}),{h:104});
+  o+=tick(330,q.e0+4,'Free report: cibil.com');o+=tick(450,q.e0+12,'Accounts: har loan pehchano');o+=tick(570,q.chk,'Anjaan? Dispute + report');
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,780,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'*EMI ka call?*',f,-14,{step:2})+PHEAD(540,386,56,'Papa ne loan liya hi nahi',f,-6,{step:2})+
+  PPILL(540,500,'LOAN FRAUD CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

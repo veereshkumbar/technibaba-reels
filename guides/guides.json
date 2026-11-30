@@ -1,6 +1,61 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "guides": [
+  {
+   "slug": "loan-in-your-name-free-credit-report-check",
+   "date": "2026-11-30",
+   "title": "Loan in your name that you never took? Check your free credit report",
+   "lane": "Tutorial",
+   "summary": "Fraudsters can take loans or credit cards using copies of someone else's PAN and Aadhaar. Your credit report lists every loan and card in your name, and RBI rules give you one free full report a year from each credit bureau. Check it once for yourself and once for your parents.",
+   "steps": [
+    {
+     "title": "1. Get the free CIBIL report",
+     "body": "Open cibil.com and choose the free CIBIL score and report option. Create an account with PAN, name, date of birth, mobile number and email, verify the OTP sent to your mobile, and answer the identity questions about your loans. Then open Get your Free Report. One free report per calendar year; Experian, Equifax and CRIF High Mark also give one free report a year each on their own websites."
+    },
+    {
+     "title": "2. Read the Accounts section",
+     "body": "In the report, go through Accounts (account information): it lists every active and closed loan and credit card in your name. Recognise each one: lender, type and amount. Also look at Enquiries: these are lender checks made for loan or card applications in the last 36 months. An account or enquiry you never applied for is a red flag."
+    },
+    {
+     "title": "3. Unknown loan? Dispute it and report it",
+     "body": "Raise a dispute from your CIBIL account (online dispute form; it shows as Under Dispute on your dashboard). Write to the lender named in the report that the loan is not yours, and ask its grievance or nodal officer for details. Report the identity fraud at cybercrime.gov.in; if money was taken from you, call 1930. Under RBI rules a dispute must be resolved within 30 days, and you can escalate to the RBI Ombudsman at cms.rbi.org.in if it is not."
+    }
+   ],
+   "tip": "Since 2024 the credit bureau must send you an SMS or email when a lender pulls your report, so keep your current mobile number and email on your bank and loan accounts. An alert you did not expect is the earliest warning.",
+   "caution": "Do not pay anyone who calls offering to fix your credit report or close a fraudulent loan for a fee. Use only the bureau's own website, the lender's official channels and cybercrime.gov.in. When you give a PAN or Aadhaar photocopy, write the purpose and date on it and sign across it.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Business Standard: Free credit report for all, says RBI (2016)",
+     "url": "https://www.business-standard.com/article/finance/free-credit-report-for-all-says-rbi-116090200013_1.html"
+    },
+    {
+     "title": "RBI Master Directions (credit information companies)",
+     "url": "https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=12926"
+    },
+    {
+     "title": "Bajaj Finserv Markets: RBI guidelines on credit information reports (updated 27 Nov 2026)",
+     "url": "https://www.bajajfinservmarkets.in/credit-score/rbi-guidelines-on-credit-information-report.html"
+    },
+    {
+     "title": "Credsir: Check CIBIL score free, steps and RBI rules (Sep 2026)",
+     "url": "https://credsir.com/blog/view-cibil-score"
+    },
+    {
+     "title": "HonestMoney: CIBIL report download 2026",
+     "url": "https://honestmoney.in/credit-score/cibil-report-download-certificate-online-authentication-fix"
+    },
+    {
+     "title": "SMFG India Credit: PAN and Aadhaar misuse in loan fraud",
+     "url": "https://www.smfgindiacredit.com/knowledge-center/pan-and-aadhaar-misuse-in-loan-fraud.aspx"
+    },
+    {
+     "title": "National Cyber Crime Reporting Portal",
+     "url": "https://cybercrime.gov.in"
+    }
+   ]
+  },
   {
    "slug": "instagram-trial-reels-test-new-style-non-followers",
    "date": "2026-11-29",
