@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "No Service = eSIM scam check" (premium, tutorial 28 Nov 2026) =================
+ICONS.sim='<path d="M-26,-40 H14 L30,-24 V40 H-26Z"/><rect x="-14" y="-8" width="32" height="34" rx="4"/><line x1="-14" y1="9" x2="18" y2="9"/><line x1="2" y1="-8" x2="2" y2="26"/>';
+// ================= reel art: "SIM PIN lock: phone chori, OTP chor ke paas?" (premium, tutorial 1 Dec 2026) =================
+const F=i=>BT[i].f0;
+const q={
+ h0:F(1),sab:WF(1,'sab'),par:WF(1,'par'),chor:WF(1,'chor'),sim:WF(1,'sim'),dus:WF(1,'doosre'),daal:WF(1,'daal'),
+ sh:F(2),papa:WF(2,'papa'),otp:WF(2,'otp'),q3:F(3),
+ a0:F(4),hold:WF(4,'holder'),and:WF(4,'andaaza'),teen:WF(4,'teen'),blk:WF(4,'block'),
+ b0:F(5),set:WF(5,'settings'),srch:WF(5,'search'),lk:WF(5,'lock'),iph:WF(5,'iphone'),mob:WF(5,'mobile'),spin:WF(5,'pin'),
+ c0:F(6),on:WF(6,'on'),naya:WF(6,'naya'),ab:WF(6,'ab'),bek:WF(6,'bekaar'),
+ e0:F(7),lk2:WF(7,'sim'),pg:WF(7,'comment')-6,com:WF(7,'comment')};
+[[HOOK_END+2,'blip'],[q.par,'crack'],[q.sim,'tick'],[q.dus,'glitch'],
+ [q.sh+2,'blip'],[q.papa,'ding'],[q.otp,'tick'],[q.q3+2,'blip'],
+ [q.hold,'pop'],[q.and,'click'],[q.teen,'tick'],
+ [q.set,'click'],[q.srch,'type'],[q.lk,'ding'],[q.iph,'blip'],[q.spin,'ding'],
+ [q.on,'click'],[q.naya,'type'],
+ [q.e0+4,'ding'],[q.e0+12,'ding'],[q.lk2,'ding'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function rowCard(y,p,icon,title,sub,o={}){return PCARD(CX,y,800,o.h||138,p,PBADGE(icon,-320,0,o.icol||PR.text,40)+PT(-250,-6,o.ts||42,title,{a:'start',w:700,fill:o.tfill||PR.text})+PT(-250,36,26,sub,{a:'start',w:500,fill:PR.muted})+(o.right||''),o)}
+function crumbs(y,list,f,a,step,hiIdx,hiF,lab){let x=0;const ws=list.map(c=>tw(c,28,700)+40),tot=ws.reduce((s,w)=>s+w,0)+44*(list.length-1);x=-tot/2;let cr='';
+ list.forEach((c,k)=>{const p=pin(f,a+k*step),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="60" rx="30" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,25,28,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?44:0);if(k<list.length-1)cr+=PARROW(x-40,16,x-8,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+function mini(x,y,p,title,status,bad,o={}){
+ return `<g opacity="${p}" transform="translate(${x},${y})"><rect x="-150" y="-150" width="300" height="300" rx="34" fill="${PR.card}" stroke="${bad?PR.bad:PR.line2}" stroke-width="${bad?3:2}"/>`+
+  PICON(o.icon||'phone',0,-58,1.1,bad?PR.bad:PR.text,4)+PT(0,34,30,title,{w:700})+PT(0,84,26,status,{w:600,fill:bad?PR.bad:(o.sfill||PR.good)})+`</g>`}
+function toggle(x,y,onP){const kx=x-26+52*onP;return `<rect x="${x-52}" y="${y-26}" width="104" height="52" rx="26" fill="${onP>0.5?PR.good:PR.card2}" stroke="${PR.line2}" stroke-width="2"/><circle cx="${kx}" cy="${y}" r="20" fill="${PR.text}"/>`}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Sab yahi sochte hain');
+  o+=PCARD(CX,350,800,150,pin(f,q.h0+2,8),PBADGE('lock',-320,0,PR.text,40)+PT(-250,14,44,'Phone lock = safe',{a:'start',w:800}),{});
+  o+=PSTRIKE(160,350,920,pin(f,q.par,8));
+  o+=PT(CX,500,30,f>=q.par?'Par:':'',{w:600,fill:PR.muted,op:pin(f,q.par+2)});
+  o+=mini(330,700,pin(f,q.chor-2,8),'SIM nikaali','phone locked hi raha',0,{icon:'sim',sfill:PR.muted});
+  o+=PARROW(500,700,580,pin(f,q.dus+2,10),PR.bad);
+  o+=mini(750,700,pin(f,q.dus,8),'Doosra phone','OTP chor ko',1,{icon:'phone'});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO PAPA',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'jinka bank OTP',{a:'start',w:700})
+    +PT(-250,60,40,'isi SIM pe aata hai',{a:'start',w:700,fill:PR.bad}),{on:f>=q.papa});
+  o+=PPILL(CX,650,'UPI · NET BANKING · OTP',pin(f,q.otp),{size:30});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'SIM lock *kaise*?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · default PIN');
+  o+=rowCard(350,pin(f,q.a0+2,8),'sim','SIM ka card holder','PIN + PUK yahin likha hai',{h:150,on:f>=q.hold&&f<q.and});
+  o+=PCARD(CX,580,800,220,pin(f,q.and,8),PBADGE('warn',-320,0,PR.bad,40)+PT(-250,-30,44,'Andaaza mat lagao',{a:'start',w:800})+PT(-250,40,52,f>=q.teen?'3 galat = SIM block':'',{a:'start',w:800,fill:PR.bad,op:pin(f,q.teen)}),{h:220,state:f>=q.blk?'bad':''});
+  o+=PT(CX,760,28,f>=q.blk?'Card nahi mila? Operator se poochho':'',{w:600,fill:PR.muted,op:pin(f,q.blk+4)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · menu');
+  o+=crumbs(360,['Settings','Search: SIM','SIM card lock'],f,q.set,Math.max(4,(q.lk-q.set)/2),2,q.lk,'ANDROID');
+  o+=crumbs(580,['Settings','Mobile Data','SIM PIN'],f,q.iph,Math.max(4,(q.spin-q.iph)/2),2,q.spin,'IPHONE');
+  o+=PT(CX,740,26,f>=q.lk?'Samsung: Security and privacy > More security settings':'',{w:500,fill:PR.muted,op:pin(f,q.lk+4)});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · lock on');
+  const tp=f<q.on?0:Math.min(1,(f-q.on)/6);
+  o+=PCARD(CX,350,800,130,pin(f,q.c0+2,8),PT(-360,12,42,'Lock SIM card',{a:'start',w:700})+toggle(300,0,tp),{h:130,on:f>=q.on&&f<q.naya});
+  const dots=f<q.naya?0:Math.min(4,Math.floor((f-q.naya)/4)+1);let bx='';
+  for(let k=0;k<4;k++)bx+=`<rect x="${-200+k*110}" y="-10" width="80" height="80" rx="14" fill="${PR.card2}" stroke="${k<dots?PR.good:PR.line2}" stroke-width="3"/>`+(k<dots?`<circle cx="${-160+k*110}" cy="30" r="12" fill="${PR.text}"/>`:'');
+  o+=PCARD(CX,550,800,200,pin(f,q.naya-2,8),PT(-360,-56,26,'NAYA SIM PIN',{a:'start',w:600,fill:PR.muted,ls:3})+bx,{h:200,on:f>=q.naya&&f<q.bek});
+  o+=PPILL(CX,740,'CHOR KE PHONE MEIN: BEKAAR',pin(f,q.bek),{size:30,col:PR.good});}
+ if(n=='end'){o+=PLABEL(CX,226,'Papa ke phone ke liye');
+  const tick=(y,a,t)=>PCARD(CX,y,800,104,pin(f,a),PBADGE('check',-330,0,PR.good,30)+PT(-280,12,34,t,{a:'start',w:700}),{h:104});
+  o+=tick(330,q.e0+4,'PIN: SIM card holder pe');o+=tick(450,q.e0+12,'SIM card lock: ON');o+=tick(570,q.lk2,'Naya PIN, yaad rakho');
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,780,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'*Phone lock tha*',f,-14,{step:2})+PHEAD(540,386,56,'Phir bhi OTP chor ke paas?',f,-6,{step:2})+
+  PPILL(540,500,'SIM PIN LOCK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

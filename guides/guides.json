@@ -1,6 +1,61 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "guides": [
+  {
+   "slug": "sim-pin-lock-stolen-phone-otp",
+   "date": "2026-12-01",
+   "title": "Phone stolen but locked? Lock your SIM too (SIM PIN)",
+   "lane": "Tutorial",
+   "summary": "A phone lock does not protect the SIM. A thief can put your SIM in another phone and receive your bank OTPs. A SIM PIN makes the SIM useless in any other phone.",
+   "steps": [
+    {
+     "title": "1. Find your SIM's default PIN",
+     "body": "The default SIM PIN (and the PUK) is printed on the card holder your SIM came in. Do not guess: 3 wrong PINs block the SIM and you will need the PUK from your operator (Airtel/Vi/Jio customer care; Vi: dial 199). Wrong PUK entries can block the SIM permanently."
+    },
+    {
+     "title": "2. Open the SIM lock setting",
+     "body": "Android: Settings > search 'SIM card lock' (Pixel: Settings > Security > Advanced settings > SIM card lock; Samsung: Settings > Security and privacy > More security settings > SIM card security). iPhone: Settings > Mobile Data > SIM PIN (dual SIM: tap the line first)."
+    },
+    {
+     "title": "3. Turn it on and set your own PIN",
+     "body": "Switch on 'Lock SIM card' (iPhone: turn on SIM PIN) and enter the default PIN. Then tap 'Change SIM PIN' (iPhone: Change PIN) and set a new 4 to 8 digit PIN that only you know. From now on the SIM asks for this PIN after every restart and in any other phone."
+    },
+    {
+     "title": "4. If the phone is stolen anyway",
+     "body": "Call your operator to block the SIM, ask your bank to freeze net banking, mobile banking and UPI, and block the phone's IMEI on the CEIR portal (Sanchar Saathi). Money lost: call 1930 or report at cybercrime.gov.in."
+    }
+   ],
+   "tip": "Write the new SIM PIN somewhere safe at home (not in the phone's notes or gallery). Set it up for parents yourself and tell them the PIN.",
+   "caution": "Never guess a SIM PIN or PUK. If you do not have the card holder, ask your operator for the PUK before you start.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Android Authority: Android 17 SIM PIN protection (27 Feb 2026)",
+     "url": "https://www.androidauthority.com/android-17-sim-pin-3645179/"
+    },
+    {
+     "title": "Airtel: How to lock a SIM card",
+     "url": "https://www.airtel.in/blog/prepaid/how-to-lock-sim-card/"
+    },
+    {
+     "title": "Apple Support: Use a SIM PIN for your iPhone",
+     "url": "https://support.apple.com/hi-in/118228"
+    },
+    {
+     "title": "EE device guide: Samsung Galaxy S25 SIM PIN",
+     "url": "https://deviceguides.ee.co.uk/samsung/galaxy-s25-android-15/basic-functions/turning-use-of-pin-on-or-off"
+    },
+    {
+     "title": "Vi: What to do if your SIM is locked",
+     "url": "https://www.myvi.in/blog/what-to-do-if-your-sim-is-locked"
+    },
+    {
+     "title": "Deccan Chronicle: Stolen phones used to empty bank accounts (27 Aug 2026)",
+     "url": "https://www.deccanchronicle.com/southern-states/telangana/stolen-phones-used-to-empty-bank-accounts-in-new-hybrid-cyber-fraud-1982610"
+    }
+   ]
+  },
   {
    "slug": "loan-in-your-name-free-credit-report-check",
    "date": "2026-11-30",
