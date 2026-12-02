@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "No Service = eSIM scam check" (premium, tutorial 28 Nov 2026) =================
+ICONS.sim='<path d="M-26,-40 H14 L30,-24 V40 H-26Z"/><rect x="-14" y="-8" width="32" height="34" rx="4"/><line x1="-14" y1="9" x2="18" y2="9"/><line x1="2" y1="-8" x2="2" y2="26"/>';
+// ================= reel art: "SMS permission check: OTP nahi bataya, phir bhi paise gaye?" (premium, tutorial 2 Dec 2026) =================
+ICONS.torch='<path d="M-18,-40 H18 L10,-6 V40 H-10 V-6Z"/><line x1="-6" y1="10" x2="6" y2="10"/>';
+ICONS.game='<rect x="-40" y="-22" width="80" height="44" rx="20"/><line x1="-24" y1="0" x2="-8" y2="0"/><line x1="-16" y1="-8" x2="-16" y2="8"/><circle cx="16" cy="-4" r="4"/><circle cx="26" cy="6" r="4"/>';
+ICONS.card='<rect x="-36" y="-28" width="72" height="56" rx="6"/><path d="M-36,-28 L0,4 L36,-28"/>';
+ICONS.search='<circle cx="-8" cy="-8" r="22"/><line x1="8" y1="8" x2="32" y2="32"/>';
+const F=i=>BT[i].f0;
+const q={
+ h1:F(1),hk:WF(1,'hacker'),call:WF(1,'call'),app:WF(1,'app'),sms:WF(1,'sms'),
+ sh:F(2),papa:WF(2,'papa'),wa:WF(2,'whatsapp'),q3:F(3),
+ a0:F(4),srch:WF(4,'search'),perm:WF(4,'permission'),
+ b0:F(5),smsk:WF(5,'sms'),msg:WF(5,'messages'),thk:WF(5,'theek'),tor:WF(5,'torch'),gm:WF(5,'game'),sha:WF(5,'shaadi'),kh:WF(5,'khatra'),
+ c0:F(6),anj:WF(6,'anjaan'),alw:WF(6,'allow'),un:WF(6,'uninstall'),ab:WF(6,'ab'),
+ e0:F(7),chk:WF(7,'check'),pg:WF(7,'comment')-6,com:WF(7,'comment')};
+[[HOOK_END+2,'blip'],[q.hk,'tick'],[q.call,'tick'],[q.sms,'glitch'],
+ [q.sh+2,'blip'],[q.papa,'ding'],[q.wa,'tick'],[q.q3+2,'blip'],
+ [q.a0+4,'click'],[q.srch,'type'],[q.perm,'ding'],
+ [q.smsk,'click'],[q.msg,'ding'],[q.tor,'pop'],[q.gm,'pop'],[q.sha,'pop'],
+ [q.anj,'click'],[q.alw,'click'],[q.ab,'ding'],
+ [q.e0+4,'ding'],[q.e0+12,'ding'],[q.chk,'ding'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function crumbs(y,list,f,a,step,hiIdx,hiF,lab){let x=0;const ws=list.map(c=>tw(c,28,700)+40),tot=ws.reduce((s,w)=>s+w,0)+44*(list.length-1);x=-tot/2;let cr='';
+ list.forEach((c,k)=>{const p=pin(f,a+k*step),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="60" rx="30" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,25,28,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?44:0);if(k<list.length-1)cr+=PARROW(x-40,16,x-8,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+function appRow(y,p,icon,name,status,bad){return PCARD(CX,y,800,112,p,PBADGE(icon,-330,0,bad?PR.bad:PR.text,30)+PT(-270,12,38,name,{a:'start',w:700})+PT(360,12,30,status,{a:'end',w:700,fill:bad?PR.bad:PR.good}),{h:112,state:bad?'bad':''})}
+function radio(x,y,on,label){return `<circle cx="${x}" cy="${y}" r="20" fill="none" stroke="${on?PR.good:PR.line2}" stroke-width="4"/>`+(on?`<circle cx="${x}" cy="${y}" r="10" fill="${PR.good}"/>`:'')+PT(x+40,y+12,36,label,{a:'start',w:700,fill:on?PR.text:PR.muted})}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'OTP kisne padha?');
+  o+=PCARD(CX,340,800,120,pin(f,q.h1+2,8),PBADGE('hacker',-330,0,PR.text,32)+PT(-270,12,42,'Hacker',{a:'start',w:700})+PT(360,12,34,f>=q.hk+6?'Nahi':'',{a:'end',w:700,fill:PR.muted}),{h:120});
+  o+=PSTRIKE(262,340,445,pin(f,q.hk+6,8));
+  o+=PCARD(CX,480,800,120,pin(f,q.call-2,8),PBADGE('call',-330,0,PR.text,32)+PT(-270,12,42,'Call wala',{a:'start',w:700})+PT(360,12,34,f>=q.call+8?'Nahi':'',{a:'end',w:700,fill:PR.muted}),{h:120});
+  o+=PSTRIKE(262,480,485,pin(f,q.call+8,8));
+  o+=PCARD(CX,700,800,230,pin(f,q.app-4,8),PBADGE('app',-320,-20,PR.bad,44)+PT(-250,-30,56,'Ek app',{a:'start',w:800})
+    +PT(-250,30,36,f>=q.sms?'har SMS padh raha tha':'',{a:'start',w:700,fill:PR.bad,op:pin(f,q.sms)})
+    +PPILL(0,82,'OTP 4 8 2 9  >  APP',pin(f,q.sms+6),{size:26}),{h:230,state:f>=q.sms?'bad':''});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO PAPA',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'WhatsApp pe aaya',{a:'start',w:700})
+    +PT(-250,60,40,'har app install',{a:'start',w:700,fill:PR.bad}),{on:f>=q.papa});
+  o+=PPILL(CX,650,'SHAADI CARD · CHALLAN · BILL .APK',pin(f,q.wa),{size:28});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'Kaun sa *app*?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · menu');
+  const t='Permission manager',ty=f<q.srch?0:Math.min(t.length,Math.floor((f-q.srch)/1.5));
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('search',-330,0,PR.text,30)+PT(-270,14,40,ty?t.slice(0,ty):'Search settings',{a:'start',w:700,fill:ty?PR.text:PR.dim}),{h:130,on:f>=q.srch&&f<q.perm});
+  o+=crumbs(570,['Settings','Search','Permission manager'],f,q.srch,4,2,q.perm,'ANDROID');
+  o+=PT(CX,720,26,f>=q.perm?'Ya: Security & privacy > Privacy > Permission manager':'',{w:500,fill:PR.muted,op:pin(f,q.perm+4)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · SMS kholo');
+  o+=PCARD(CX,320,800,100,pin(f,q.b0+2,8),PBADGE('chat',-330,0,PR.text,28)+PT(-270,12,40,'SMS · Allowed',{a:'start',w:700}),{h:100,on:f>=q.smsk&&f<q.msg});
+  o+=appRow(450,pin(f,q.msg,8),'chat','Messages','Theek',0);
+  o+=appRow(580,pin(f,q.tor,8),'torch','Torch Light','?',1);
+  o+=appRow(710,pin(f,q.gm,8),'game','Game','?',1);
+  o+=appRow(840,pin(f,q.sha,8),'card','Shaadi Card',f>=q.kh?'Khatra':'?',1);}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · band karo');
+  const da=f>=q.alw;
+  o+=PCARD(CX,400,800,260,pin(f,q.c0+2,8),PBADGE('card',-330,-80,PR.bad,30)+PT(-270,-68,40,'Shaadi Card · SMS',{a:'start',w:700})
+    +radio(-300,10,!da,'Allow')+radio(-300,90,da,"Don't allow"),{h:260,on:f>=q.alw&&f<q.un});
+  o+=PCARD(CX,620,800,110,pin(f,q.un-2,8),PBADGE('cross',-330,0,PR.bad,28)+PT(-270,12,40,'Uninstall',{a:'start',w:700})+PT(360,12,30,f>=q.un+6?'Done':'',{a:'end',w:700,fill:PR.good}),{h:110,state:f>=q.un+6?'good':''});
+  o+=PPILL(CX,780,'OTP AB SIRF AAPKA',pin(f,q.ab),{size:30,col:PR.good});}
+ if(n=='end'){o+=PLABEL(CX,226,'Papa ke phone ke liye');
+  const tick=(y,a,t)=>PCARD(CX,y,800,104,pin(f,a),PBADGE('check',-330,0,PR.good,30)+PT(-280,12,34,t,{a:'start',w:700}),{h:104});
+  o+=tick(330,q.e0+4,'Search: Permission manager');o+=tick(450,q.e0+12,"SMS: anjaan app = Don't allow");o+=tick(570,q.chk,'Phir uninstall');
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,780,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'*OTP nahi bataya*',f,-14,{step:2})+PHEAD(540,386,56,'Phir bhi paise gaye?',f,-6,{step:2})+
+  PPILL(540,500,'SMS PERMISSION CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

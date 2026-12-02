@@ -1,6 +1,49 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "guides": [
+  {
+   "slug": "sms-permission-check-apps-reading-otp",
+   "date": "2026-12-02",
+   "title": "Which apps can read your OTP? The 2-minute SMS permission check",
+   "lane": "Tutorial",
+   "summary": "Fake APKs (wedding cards, e-challans, bill updates) ask for SMS access and quietly read bank OTPs. Check which apps on your (or your parents') Android phone are allowed to read SMS and switch off the ones that should not.",
+   "steps": [
+    {
+     "title": "Open Permission manager",
+     "body": "Open Settings and type Permission manager in the search bar at the top. On Google Pixel and stock Android: Settings > Security & privacy > Privacy > Permission manager. On Samsung: Settings > Security and privacy (or Privacy) > Permission manager. Menu names can differ slightly by phone brand; the search works on all of them."
+    },
+    {
+     "title": "Open SMS and read the Allowed list",
+     "body": "Tap SMS. The Allowed list shows every app that can read or send your text messages. Your Messages app needs it, and a bank or UPI app you installed yourself from the Play Store may use it for verification. A torch, game, wallpaper, cleaner, wedding card, challan or bill app has no reason to be there."
+    },
+    {
+     "title": "Set Don't allow, then uninstall what you do not recognise",
+     "body": "Tap the suspicious app and choose Don't allow. If you did not knowingly install it, or it came as an APK file on WhatsApp, SMS or Telegram, go to Settings > Apps, open it and tap Uninstall."
+    }
+   ],
+   "tip": "Also open Accessibility in Settings: an unknown app with Accessibility access can read your screen and messages. Turn it off for anything you do not recognise.",
+   "caution": "If you find a suspicious app that had SMS access: turn off mobile data and Wi-Fi, uninstall it, change your UPI PIN and net banking password, check your bank statement, and report fraud at cybercrime.gov.in or call 1930. Never install APK files sent on WhatsApp, SMS or Telegram.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Android Help: Change app permissions on your Android phone",
+     "url": "https://support.google.com/android/answer/9431959?hl=en"
+    },
+    {
+     "title": "SamMobile: How do I manage phone app permissions (13 Feb 2026)",
+     "url": "https://www.sammobile.com/news/how-do-i-manage-phone-app-permissions/"
+    },
+    {
+     "title": "Free Press Journal: CERT-In alert on APK malware via fake e-challan and bill alerts (31 Mar 2026)",
+     "url": "https://www.freepressjournal.in/mumbai/cert-in-issues-alert-on-apk-malware-fraud-used-by-cybercriminals-to-steal-financial-data-via-fake-e-challan-bill-alerts"
+    },
+    {
+     "title": "Moneylife: One APK, total takeover (Apr 2026)",
+     "url": "https://moneylife.in/article/fraud-alert-one-apk-total-takeover-the-rising-threat-of-android-god-mode-malware/80300.html"
+    }
+   ]
+  },
   {
    "slug": "sim-pin-lock-stolen-phone-otp",
    "date": "2026-12-01",
