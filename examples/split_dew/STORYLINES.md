@@ -1,0 +1,7 @@
+# Storylines (3 Dec 2026 5 PM)
+No India international today (NZ tour ended 1 Dec; SL in India from 13 Dec). Live domestic cricket: Syed Mushtaq Ali Trophy Super League in Nagpur (rounds 2 and 4 Dec, final 6 Dec). Cricket news (1 Dec, still current, today's 3 Dec school-assembly sports headlines list it): BCCI scrapped all 9 AM starts over dew and dampness; new slots 11 AM (VCA Stadium) and 4:30 PM (Civil Lines). Teams said toss winners were getting an advantage (BCCI source via Indian Express / Zee News); Punjab 104 all out vs Rajasthan, who bowled first and won by 8 wickets (ANI via Asianet; CricTracker).
+1. PICKED: "Subah ka match, os ne hataya" Format 2 (not light, not cold, actually DEW). Why it surprises: everyone links dew to night matches. Science: on clear calm nights grass radiates heat to the sky, cools below the dew point, water condenses (Britannica, Met Office). Morning: wet pitch, seam movement, batting harder (ANI). Share: friend who says dew only falls at night.
+2. Gukesh vs Sindarov Game 7 draw, title maths. Dropped: chess covered 25 Nov (weakest sports reel), result-prediction feel.
+3. KL Rahul ICC ranking rise. Dropped: player-ranking stats with no tech angle; repeats the NZ series.
+Hooks: (a) "BCCI ne subah 9 baje ke match hata diye. Roshni kam thi?" (picked: a ruling that looks wrong + one-word guess) (b) "Os raat ko girti hai? Toh subah ke match kyun hate?" (c) "Toss jeeto, match jeeto: Nagpur ka subah wala cricket"
+Format 2. Question at 6 s: "Os toh raat ko hoti hai, subah ke match ko kaise bigaadti hai?"
