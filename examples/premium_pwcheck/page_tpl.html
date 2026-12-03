@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "No Service = eSIM scam check" (premium, tutorial 28 Nov 2026) =================
+ICONS.sim='<path d="M-26,-40 H14 L30,-24 V40 H-26Z"/><rect x="-14" y="-8" width="32" height="34" rx="4"/><line x1="-14" y1="9" x2="18" y2="9"/><line x1="2" y1="-8" x2="2" y2="26"/>';
+// ================= reel art: "Password leak check: strong tha, phir bhi account khula?" (premium, tutorial 3 Dec 2026) =================
+ICONS.key='<circle cx="-18" cy="0" r="18"/><line x1="0" y1="0" x2="40" y2="0"/><line x1="28" y1="0" x2="28" y2="14"/><line x1="40" y1="0" x2="40" y2="12"/>';
+ICONS.dots='<circle cx="0" cy="-24" r="5"/><circle cx="0" cy="0" r="5"/><circle cx="0" cy="24" r="5"/>';
+ICONS.globe='<circle cx="0" cy="0" r="36"/><ellipse cx="0" cy="0" rx="15" ry="36"/><line x1="-36" y1="0" x2="36" y2="0"/>';
+const F=i=>BT[i].f0;
+const q={
+ h1:F(1),lk:WF(1,'leak'),rep:WF(1,'report'),arab:WF(1,'arab'),kh:WF(1,'khule'),
+ sh:F(2),dost:WF(2,'dost'),har:WF(2,'har'),q3:F(3),
+ a0:F(4),chr:WF(4,'chrome'),teen:WF(4,'teen'),set:WF(4,'settings'),gpm:WF(4,'google'),
+ b0:F(5),chk:WF(5,'checkup'),laal:WF(5,'laal'),comp:WF(5,'compromised'),wl:WF(5,'leak'),
+ c0:F(6),chg:WF(6,'change'),alag:WF(6,'alag'),bk:WF(6,'bekaar'),
+ e0:F(7),ck:WF(7,'check'),pg:WF(7,'comment')-6,com:WF(7,'comment')};
+[[HOOK_END+2,'blip'],[q.lk,'glitch'],[q.rep,'tick'],[q.arab,'pop'],
+ [q.sh+2,'blip'],[q.dost,'ding'],[q.har,'tick'],[q.q3+2,'blip'],
+ [q.chr,'click'],[q.teen,'click'],[q.set,'tick'],[q.gpm,'ding'],
+ [q.chk,'click'],[q.comp,'pop'],[q.wl,'tick'],
+ [q.chg,'click'],[q.alag,'ding'],
+ [q.e0+4,'ding'],[q.e0+12,'ding'],[q.ck,'ding'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function crumbs(y,list,f,a,step,hiIdx,hiF,lab){let x=0;const ws=list.map(c=>tw(c,25,700)+34),tot=ws.reduce((s,w)=>s+w,0)+38*(list.length-1);x=-tot/2;let cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]??(a[0]+k*step)),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="60" rx="30" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,25,25,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?38:0);if(k<list.length-1)cr+=PARROW(x-34,16,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+function row(y,p,icon,name,status,col,o={}){return PCARD(CX,y,800,112,p,PBADGE(icon,-330,0,col==PR.bad?PR.bad:PR.text,30)+PT(-270,12,38,name,{a:'start',w:700})+PT(360,12,30,status,{a:'end',w:700,fill:col}),Object.assign({h:112},o))}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Strong password = safe?');
+  const lk=f>=q.lk+4;
+  o+=PCARD(CX,350,800,130,pin(f,q.h1+2,8),PBADGE('key',-330,0,lk?PR.bad:PR.text,32)+PT(-270,14,40,'R@hul#Gmail2024',{a:'start',w:700})+PT(360,14,32,lk?'Leaked':'Strong',{a:'end',w:700,fill:lk?PR.bad:PR.good}),{h:130,state:lk?'bad':'good'});
+  o+=PCARD(CX,600,800,280,pin(f,q.rep-2,8),PBADGE('warn',-320,-50,PR.bad,40)+PT(-250,-36,30,'REPORT · NOV 2026',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,40,84,f>=q.arab?'2 arab':'',{a:'start',w:800,fill:PR.num,op:pin(f,q.arab,6)})
+    +PT(-250,100,36,f>=q.kh?'login records khule mile':'',{a:'start',w:700,op:pin(f,q.kh,6)}),{h:280});
+  o+=PPILL(CX,820,'STRONG HAI, PAR LEAK HAI',pin(f,q.kh+10),{size:30,col:PR.bad});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Us dost ko, jiska',{a:'start',w:700})
+    +PT(-250,60,40,'har app = ek password',{a:'start',w:700,fill:PR.bad}),{on:f>=q.dost});
+  o+=PPILL(CX,650,'MAIL · SHOPPING · SOCIAL = SAME',pin(f,q.har),{size:28});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'Mera *leak* hua?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · menu');
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('globe',-330,0,PR.text,30)+PT(-270,14,40,'Chrome',{a:'start',w:700})+PBADGE('dots',330,0,f>=q.teen?PR.good:PR.text,30),{h:130,on:f>=q.teen&&f<q.gpm});
+  o+=crumbs(570,['Teen dot','Settings','Google Password Manager'],f,[q.teen,q.set,q.gpm],4,2,q.gpm+6,'ANDROID · CHROME');
+  o+=PT(CX,720,26,f>=q.gpm?'Ya browser mein: passwords.google.com':'',{w:500,fill:PR.muted,op:pin(f,q.gpm+6)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · Checkup');
+  o+=PCARD(CX,320,800,100,pin(f,q.b0+2,8),PBADGE('shield',-330,0,PR.text,28)+PT(-270,12,40,'Checkup',{a:'start',w:700})+PT(360,12,28,f>=q.chk+4?'Checking...':'',{a:'end',w:600,fill:PR.muted}),{h:100,on:f>=q.chk&&f<q.comp});
+  const cp=f>=q.comp;
+  o+=row(460,pin(f,q.chk+8,8),'warn','Compromised',cp?'Leak ho chuka':'',PR.bad,{state:cp?'bad':''});
+  o+=row(590,pin(f,q.chk+14,8),'key','Reused',f>=q.chk+22?'Same password':'',PR.muted);
+  o+=row(720,pin(f,q.chk+20,8),'key','Weak',f>=q.chk+28?'Aasaan':'',PR.muted);
+  o+=PPILL(CX,850,'LAAL = TURANT BADLO',pin(f,q.wl),{size:30,col:PR.bad});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · badlo');
+  const dn=f>=q.chg+20;
+  o+=PCARD(CX,380,800,220,pin(f,q.c0+2,8),PBADGE('app',-330,-50,dn?PR.good:PR.bad,30)+PT(-270,-38,38,'Shopping app',{a:'start',w:700})+PT(360,-38,28,dn?'Changed':'Compromised',{a:'end',w:700,fill:dn?PR.good:PR.bad})
+    +`<g transform="translate(0,${f>=q.chg&&f<q.chg+5?3:0})">`+PPILL(0,48,'Change password',pin(f,q.chg-4),{solid:1,size:34})+`</g>`,{h:220,on:f>=q.chg&&f<q.alag,state:dn?'good':''});
+  const p2=pin(f,q.alag-2,8);
+  o+=PCARD(CX,610,800,150,p2,PT(-360,-26,26,'HAR APP KA ALAG',{a:'start',w:600,fill:PR.muted,ls:3})+PPILL(-230,38,'Mail: ••••A',1,{size:28})+PPILL(0,38,'Bank: ••••K',1,{size:28})+PPILL(230,38,'Shop: ••••Z',1,{size:28}),{h:150});
+  o+=PPILL(CX,780,'LEAK WALA AB BEKAAR',pin(f,q.bk),{size:30,col:PR.good});}
+ if(n=='end'){o+=PLABEL(CX,226,'Aaj hi, 2 minute');
+  const tick=(y,a,t)=>PCARD(CX,y,800,104,pin(f,a),PBADGE('check',-330,0,PR.good,30)+PT(-280,12,34,t,{a:'start',w:700}),{h:104});
+  o+=tick(330,q.e0+4,'Chrome > Settings > Password Manager');o+=tick(450,q.e0+12,'Checkup: laal Compromised');o+=tick(570,q.ck,'Badlo, har app ka alag');
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,780,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'*Password strong tha*',f,-14,{step:2})+PHEAD(540,386,56,'Phir bhi account khula?',f,-6,{step:2})+
+  PPILL(540,500,'PASSWORD LEAK CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

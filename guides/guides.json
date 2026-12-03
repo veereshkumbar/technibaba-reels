@@ -1,6 +1,45 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "guides": [
+  {
+   "slug": "password-leak-check-google-password-manager-checkup",
+   "date": "2026-12-03",
+   "title": "Strong password, still hacked? Check if your passwords have leaked",
+   "lane": "Tutorial",
+   "summary": "A strong password does not help once it is in a leaked list. Google Password Manager's Checkup tells you which of your saved passwords have been exposed online, so you can change them before someone uses them.",
+   "steps": [
+    {
+     "title": "Open Google Password Manager",
+     "body": "Android: open Chrome, tap the three dots (top right) > Settings > Google Password Manager. On Pixel you can also search 'Password Manager' in Settings. On any computer or phone browser: go to passwords.google.com."
+    },
+    {
+     "title": "Run Checkup",
+     "body": "Tap Checkup (on passwords.google.com: Go to Password Checkup > Check passwords). Look at the Compromised list first: these username and password pairs have been published online and are unsafe. Reused and Weak are the next to fix."
+    },
+    {
+     "title": "Change every compromised password",
+     "body": "Tap the account > Change password, and set a new password on that website or app. Use a different password for every app (mail, bank, shopping, social). Then turn on two-step verification for your email account."
+    }
+   ],
+   "tip": "Start with your email account: whoever controls your email can reset almost every other password. iPhone: open the Passwords app > Security to see compromised passwords saved in iCloud Keychain.",
+   "caution": "Checkup only checks passwords saved in Google Password Manager. Passwords you never saved there are not checked. Google never calls or messages you asking for your password or an OTP. If money was lost, call 1930 or report at cybercrime.gov.in.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Google Account Help: Change compromised passwords (Password Checkup)",
+     "url": "https://support.google.com/accounts/answer/9457609"
+    },
+    {
+     "title": "Fox News / CyberGuy: How to find compromised passwords on iPhone and Android (2 Oct 2026)",
+     "url": "https://www.foxnews.com/tech/how-find-compromised-passwords-iphone-android"
+    },
+    {
+     "title": "The Hans India: Massive data leak exposes 3.5 billion records, passwords and IDs at risk (25 Nov 2026)",
+     "url": "https://www.thehansindia.com/tech/massive-data-leak-exposes-35-billion-records-passwords-and-ids-at-risk-1145688"
+    }
+   ]
+  },
   {
    "slug": "sms-permission-check-apps-reading-otp",
    "date": "2026-12-02",
