@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "Aadhaar Authentication History: kab, kahan, kisne?" (premium, tutorial 4 Dec 2026) =================
+ICONS.globe='<circle cx="0" cy="0" r="36"/><ellipse cx="0" cy="0" rx="15" ry="36"/><line x1="-36" y1="0" x2="36" y2="0"/>';
+ICONS.finger='<path d="M-20,30 C-28,4 -24,-30 0,-32 C24,-30 28,-4 22,20"/><path d="M-10,34 C-16,10 -12,-18 0,-18 C12,-18 14,0 10,26"/><path d="M0,36 C-4,20 -2,0 0,-4"/>';
+ICONS.list='<line x1="-20" y1="-24" x2="34" y2="-24"/><line x1="-20" y1="0" x2="34" y2="0"/><line x1="-20" y1="24" x2="34" y2="24"/><circle cx="-32" cy="-24" r="3"/><circle cx="-32" cy="0" r="3"/><circle cx="-32" cy="24" r="3"/>';
+ICONS.cal='<rect x="-34" y="-30" width="68" height="64" rx="8"/><line x1="-34" y1="-12" x2="34" y2="-12"/><line x1="-16" y1="-40" x2="-16" y2="-22"/><line x1="16" y1="-40" x2="16" y2="-22"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),h1:F(1),ent:WF(1,'entry'),nahi:WF(1,'nahi'),hist:WF(1,'history'),uid:WF(1,'uidai'),
+ sh:F(2),pp:WF(2,'papa'),har:WF(2,'har'),q3:F(3),
+ a0:F(4),my:WF(4,'myaadhaar'),num:WF(4,'number'),cap:WF(4,'captcha'),otp:WF(4,'otp'),
+ b0:F(5),auth:WF(5,'authentication'),chhe:WF(5,'chhe'),har2:WF(5,'har'),ag:WF(5,'agency'),
+ c0:F(6),anj:WF(6,'anjaan'),call:WF(6,'1947'),lock:WF(6,'lock'),
+ e0:F(7),pg:WF(7,'comment')-6,com:WF(7,'comment')};
+[[HOOK_END+2,'blip'],[q.h1+4,'tick'],[q.ent,'pop'],[q.uid,'ding'],
+ [q.sh+2,'blip'],[q.pp,'ding'],[q.har,'tick'],[q.q3+2,'blip'],
+ [q.my,'click'],[q.num,'tick'],[q.cap,'tick'],[q.otp,'ding'],
+ [q.auth,'click'],[q.chhe,'tick'],[q.har2+6,'pop'],[q.ag,'tick'],
+ [q.anj,'glitch'],[q.call,'click'],
+ [q.e0+4,'ding'],[q.e0+12,'ding'],[q.e0+20,'ding'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function crumbs(y,list,f,a,step,hiIdx,hiF,lab){let x=0;const ws=list.map(c=>tw(c,25,700)+34),tot=ws.reduce((s,w)=>s+w,0)+38*(list.length-1);x=-tot/2;let cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]??(a[0]+k*step)),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="60" rx="30" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,25,25,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?38:0);if(k<list.length-1)cr+=PARROW(x-34,16,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+// one history row: date | method | agency
+function hrow(y,p,icon,date,method,agency,bad,o={}){const col=bad?PR.bad:PR.text;
+ return PCARD(CX,y,800,112,p,PBADGE(icon,-330,0,col,30)+PT(-270,-6,34,date,{a:'start',w:700,fill:col})+PT(-270,30,24,method,{a:'start',w:500,fill:PR.muted})+PT(360,12,30,agency,{a:'end',w:700,fill:col}),Object.assign({h:112,state:bad?'bad':''},o))}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Authentication history · example');
+  o+=hrow(340,pin(f,q.h1+2,8),'phone','12 Nov','OTP','Bank',0);
+  o+=hrow(470,pin(f,q.h1+8,8),'finger','28 Oct','Fingerprint','Mobile SIM',0);
+  const bad=f>=q.ent;
+  o+=hrow(600,pin(f,q.ent-2,8),'finger','03 Oct','Fingerprint',bad?'Anjaan agency':'',bad,{on:bad&&f<q.hist});
+  o+=PT(CX,700,28,f>=q.nahi+4?'Papa ne nahi kiya':'',{w:700,fill:PR.bad,op:pin(f,q.nahi+4,6)});
+  o+=PPILL(CX,800,'UIDAI KHUD DIKHATA HAI',pin(f,q.uid),{size:30,col:PR.good});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Papa ko, jinka Aadhaar',{a:'start',w:700})
+    +PT(-250,60,40,'har dukaan pe photocopy',{a:'start',w:700,fill:PR.bad}),{on:f>=q.pp});
+  o+=PPILL(CX,650,'SIM · BANK · HOTEL · DUKAAN',pin(f,q.har),{size:28});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'List *kaise* nikle?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · login');
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('globe',-330,0,PR.text,30)+PT(-270,14,38,'myaadhaar.uidai.gov.in',{a:'start',w:700}),{h:130,on:f>=q.my&&f<q.num});
+  o+=crumbs(570,['Aadhaar no.','Captcha','OTP'],f,[q.num,q.cap,q.otp],4,2,q.otp+6,'LOGIN');
+  o+=PT(CX,720,26,f>=q.otp?'OTP registered mobile pe aata hai':'',{w:500,fill:PR.muted,op:pin(f,q.otp+6)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · history');
+  o+=PCARD(CX,320,800,100,pin(f,q.b0+2,8),PBADGE('list',-330,0,PR.text,28)+PT(-270,12,38,'Authentication History',{a:'start',w:700}),{h:100,on:f>=q.auth&&f<q.chhe});
+  o+=PCARD(CX,450,800,100,pin(f,q.chhe-2,8),PBADGE('cal',-330,0,PR.text,28)+PT(-270,12,34,'Date range',{a:'start',w:700})+PPILL(230,10,'Last 6 months',pin(f,q.chhe+4),{solid:f>=q.chhe+8,size:28}),{h:100});
+  const cols=[['DATE','12 Nov'],['TAREEKA','OTP'],['AGENCY','Bank']];
+  cols.forEach(([h,v],k)=>{const p=pin(f,q.har2+6+k*5,8),x=CX-270+k*270;
+   o+=`<g opacity="${p}"><rect x="${x-125}" y="530" width="250" height="150" rx="22" fill="${PR.card}" stroke="${k==2&&f>=q.ag?PR.hl:PR.line2}" stroke-width="2"/>`+PT(x,585,22,h,{w:600,fill:PR.muted,ls:3})+PT(x,645,36,v,{w:700})+`</g>`;});
+  o+=PPILL(CX,780,'HAR ENTRY KA HISAAB',pin(f,q.ag+6),{size:30,col:PR.good});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · anjaan entry');
+  o+=hrow(340,pin(f,q.c0+2,8),'finger','03 Oct','Fingerprint','Anjaan agency',1);
+  o+=PCARD(CX,500,800,130,pin(f,q.call-2,8),PBADGE('call',-330,0,PR.text,30)+PT(-270,0,40,'1947',{a:'start',w:800,fill:PR.num})+PT(-270,38,24,'UIDAI helpline',{a:'start',w:500,fill:PR.muted}),{h:130,on:f>=q.call&&f<q.lock});
+  const lk=f>=q.lock;
+  o+=PCARD(CX,660,800,130,pin(f,q.lock-4,8),PBADGE('lock',-330,0,lk?PR.good:PR.text,30)+PT(-270,0,38,'Biometric lock',{a:'start',w:700})+PT(-270,38,24,'myAadhaar > Lock/Unlock Biometrics',{a:'start',w:500,fill:PR.muted})+PT(360,12,30,lk?'Locked':'',{a:'end',w:700,fill:PR.good}),{h:130,state:lk?'good':''});
+  o+=PPILL(CX,800,'FINGERPRINT MISUSE BAND',pin(f,q.lock+8),{size:30,col:PR.good});}
+ if(n=='end'){o+=PLABEL(CX,226,'Aaj hi, Papa ke saath');
+  const tick=(y,a,t)=>PCARD(CX,y,800,104,pin(f,a),PBADGE('check',-330,0,PR.good,30)+PT(-280,12,34,t,{a:'start',w:700}),{h:104});
+  o+=tick(330,q.e0+4,'myAadhaar: number + OTP');o+=tick(450,q.e0+12,'Authentication History, 6 mahine');o+=tick(570,q.e0+20,'Anjaan: 1947 + biometric lock');
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,780,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'*Papa ka Aadhaar*',f,-14,{step:2})+PHEAD(540,386,56,'Kab, kahan, kisne use kiya?',f,-6,{step:2})+
+  PPILL(540,500,'AADHAAR HISTORY CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

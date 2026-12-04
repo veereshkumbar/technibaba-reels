@@ -1,6 +1,45 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04",
  "guides": [
+  {
+   "slug": "aadhaar-authentication-history-check-where-used",
+   "date": "2026-12-04",
+   "title": "Where was your Aadhaar used? Check the last 6 months in 2 minutes",
+   "lane": "Tutorial",
+   "summary": "UIDAI shows every time your Aadhaar was used for authentication: the date, the method (OTP or fingerprint) and the agency that asked. Check it for yourself and your parents, and act on any entry you do not recognise.",
+   "steps": [
+    {
+     "title": "Log in to myAadhaar",
+     "body": "Open myaadhaar.uidai.gov.in in any browser (or the mAadhaar app). Tap Login, enter your Aadhaar number and the captcha, then the OTP sent to your Aadhaar-registered mobile number. The registered mobile number is required."
+    },
+    {
+     "title": "Open Authentication History",
+     "body": "In the services list, open Authentication History. Choose a date range (up to the last 6 months) and the type (All, OTP or Biometric), then submit. Each entry shows the date and time, the method used (OTP, fingerprint, iris, demographic) and the requesting agency."
+    },
+    {
+     "title": "Act on any entry you do not recognise",
+     "body": "If an entry is not yours (for example a fingerprint authentication you never gave, or an agency you never visited), call the UIDAI helpline 1947 and raise a complaint, and lock your biometrics: myAadhaar > Lock/Unlock Biometrics > tick the box > Lock. You can unlock for 10 minutes whenever you need your fingerprint."
+    }
+   ],
+   "tip": "Do this with your parents once a month. Entries from your bank, SIM purchase or ration shop are normal; the point is to spot one you cannot explain.",
+   "caution": "UIDAI never calls asking for the OTP. Never share the login OTP with anyone. If money was taken, also call 1930 or report at cybercrime.gov.in.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "UIDAI FAQ: procedure for checking Aadhaar Authentication History",
+     "url": "https://uidai.gov.in/en/305-english-uk/faqs/aadhaar-online-services/aadhaar-authentication-history/10770-what-is-the-procedure-for-checking-aadhaar-authentication-history-on-uidai-websites.html"
+    },
+    {
+     "title": "India TV: Aadhaar misuse alert, how to check where your Aadhaar and biometrics have been used (31 May 2026)",
+     "url": "https://www.indiatvnews.com/technology/news/aadhaar-misuse-alert-here-s-how-to-check-where-your-aadhaar-and-biometrics-have-been-used-2026-05-31-1043137"
+    },
+    {
+     "title": "Paytm blog: Aadhaar Authentication History guide (20 Jan 2026)",
+     "url": "https://paytm.com/blog/aadhaar-card/aadhaar-authentication-history-your-guide-to-checking-usage"
+    }
+   ]
+  },
   {
    "slug": "password-leak-check-google-password-manager-checkup",
    "date": "2026-12-03",
