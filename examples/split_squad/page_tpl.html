@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "Rohit-Kohli T20 mein kyun nahi? Drop nahi, retire" India squads for the Sri Lanka series (plain split layout, old look, 5 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',GRASS='#3f9a5a',DEW='#7fd3ff';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const drop=(x,y,s,p,col=DEW)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><path d="M0,-44 C18,-14 30,2 30,18 A30,30 0 1 1 -30,18 C-30,2 -18,-14 0,-44 z" fill="${col}" stroke="${INK}" stroke-width="5"/><ellipse cx="-10" cy="12" rx="7" ry="11" fill="#fff" opacity=".7"/></g>`;
+const blades=(x0,x1,yb,h,col,f,sway=1)=>{let o='';for(let x=x0;x<x1;x+=26){const w=Math.sin(f/18+x*.05)*6*sway;o+=`<path d="M${x-7},${yb} Q${x+w},${yb-h*.6} ${x+w*1.6},${yb-h-(x%3)*8} Q${x+4},${yb-h*.5} ${x+9},${yb} z" fill="${col}"/>`}return o};
+const ball=(x,y,s,p,col='#c8262b')=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><circle r="20" fill="${col}" stroke="${INK}" stroke-width="4"/><path d="M-12,-14 Q-4,0 -12,14 M12,-14 Q4,0 12,14" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></g>`;
+// Facts: BCCI squads for India vs Sri Lanka (announced 4 Dec 2026; CricketTimes 4 Dec, Rajasthan Royals site 4 Dec, myKhel 5 Dec, Cricket Resolved 5 Dec).
+// ODI 15: Gill (C), Rahul (VC), Rohit, Kohli, Iyer, Kishan, Gaikwad, Sundar, Jadeja, Nitish Reddy, Kuldeep, Bumrah, Arshdeep, Brar, Siraj.
+// T20I 15: Iyer (C), Tilak (VC), Abhishek, Sooryavanshi, Axar, Shahbaz, Naman Dhir, Dube, Kishan, Prabhsimran, Varun, Arshdeep, Prince Yadav, Siraj, Brar.
+// Common 5: Iyer, Kishan, Arshdeep, Siraj, Brar -> 25 different players. ODIs 13 Dec Vizag, 16 Dec Bengaluru, 19 Dec Ahmedabad; T20Is 22/24/27 Dec.
+// Kohli and Rohit retired from T20Is after winning the T20 World Cup final on 29 Jun 2024; Jadeja announced his T20I retirement on 30 Jun 2024 (ESPNcricinfo, ICC, Al Jazeera).
+const q={a0:F(1),inj:WF(1,'injury'),galat:WF(1,'galat'),
+ r0:F(2),y24:WF(2,'2024'),chh:WF(2,'chhoda'),jad:WF(2,'jadeja'),
+ s0:F(3),dost:WF(3,'dost'),ko:WF(3,'kohli'),
+ v0:F(4),o15:WF(4,'15'),t20:WF(4,'t20'),
+ c0:F(5),c5:WF(5,'5'),c25:WF(5,'25'),
+ k0:F(6),kab:WF(6,'kab'),
+ e0:F(7),d13:WF(7,'13'),d16:WF(7,'16'),d19:WF(7,'19'),
+ z0:F(8),zh:WF(8,'odi')};
+[[q.a0+3,'pop'],[q.inj,'blip'],
+ [q.r0+3,'swish'],[q.chh,'ding'],[q.jad,'ding'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.ko,'glitch'],
+ [q.v0+3,'swish'],[q.o15,'thud'],[q.t20,'thud'],
+ [q.c25,'cash'],
+ [q.k0+3,'pop'],[q.kab,'blip'],
+ [q.e0+3,'swish'],[q.d13,'tick'],[q.d16,'tick'],[q.d19,'ding'],
+ [q.z0+3,'pop'],[q.zh,'type'],[q.zh+8,'type']].forEach(([f,t])=>sfx(f,t));
+const HOOKROWS=[['Drop?','NAHI',RD],['Injury?','NAHI',RD],['T20I','RETIRED 2024',MINT,44]];
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||n=='claim'){o+=head(0,'INDIA SQUAD · SRI LANKA',YEL,'#eef4ff');
+  if(n=='q'||f<q.r0){
+   o+=box(540,350,820,140,'#fff',pop(f,q.a0-12,9),T(-380,-14,34,'T20I squad (15)',{a:'start',w:800,fill:GREY})+T(-380,46,52,'Rohit? Kohli? NAHI',{a:'start',fill:NAVY}),{rot:-1});
+   if(f>=q.a0)o+=box(310,610,380,170,'#fff',pop(f,q.a0,8),T(0,20,60,'DROP?',{fill:NAVY}),{rot:-2})+cross(470,540,1,pop(f,q.a0+4,7));
+   if(f>=q.inj)o+=box(770,610,380,170,'#fff',pop(f,q.inj,8),T(0,20,60,'INJURY?',{fill:NAVY}),{rot:2})+cross(930,540,1,pop(f,q.inj+4,7));
+   if(f>=q.galat)o+=stamp(540,880,'GALAT!',pop(f,q.galat,8),RD,-4,70);
+  } else {
+   o+=box(540,340,820,150,YEL,pop(f,q.r0+3,8),T(0,-12,34,'T20 WORLD CUP',{w:800,fill:INK})+T(0,44,52,'29 JUNE 2024 · JEETA',{fill:INK}),{rot:-1});
+   o+=board(540,560,.95,pop(f,Math.min(q.chh-4,q.r0+12),9),'T20I SE RETIRE',[['Virat Kohli','2024',MINT],['Rohit Sharma','2024',MINT],['Ravindra Jadeja','2024',MINT]],{hc:YEL,rp:[1,1,(f-q.jad+6)/6]});
+  }}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,840,170,'#fff',pop(f,q.s0+3,9),T(-390,-10,40,'Woh dost jo pooche:',{a:'start'})+T(-390,52,50,'"T20 MEIN KOHLI KAHAN?"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.ko)o+=cross(910,300,1.1,pop(f,q.ko,7));
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,640,1.6,pb)+stamp(540,830,'BHEJO',pb,MD,-6,60)}}
+ if(n=='how'){
+  if(f<q.k0){o+=head(0,'SL SERIES: DO TEAM',BLUE,'#eef4ff');
+   const pl=pop(f,q.v0+3,9),pr=pop(f,Math.min(q.t20-4,q.v0+12),9),pc=f>=q.c5?pop(f,q.c5,8):0;
+   if(pl>0)o+=`<g transform="translate(380,560) scale(${pl})"><circle r="250" fill="${YEL}" fill-opacity=".55" stroke="${INK}" stroke-width="6"/></g>`;
+   if(pr>0)o+=`<g transform="translate(700,560) scale(${pr})"><circle r="250" fill="${BLUE}" fill-opacity=".45" stroke="${INK}" stroke-width="6"/></g>`;
+   if(pl>0)o+=T(250,500,48,'ODI',{fill:NAVY})+T(250,590,92,'15',{font:'Mono',w:700,fill:NAVY});
+   if(pr>0)o+=T(830,500,48,'T20I',{fill:NAVY})+T(830,590,92,'15',{font:'Mono',w:700,fill:NAVY});
+   if(pc>0)o+=`<g transform="translate(540,560) scale(${pc})"><ellipse rx="86" ry="190" fill="${MINT}" stroke="${INK}" stroke-width="6"/>`+T(0,40,120,'5',{font:'Mono',w:700,fill:INK})+`</g>`;
+   if(f>=q.c5+10)o+=T(540,860,32,'Iyer · Kishan · Arshdeep · Siraj · Brar',{w:800,fill:NAVY});
+   if(f>=q.c25)o+=stamp(540,945,'KUL 25 KHILADI',pop(f,q.c25,8),RD,-3,50);
+  } else {o+=head(0,'ROHIT-KOHLI: KAB?',YEL,'#fff7e6');
+   o+=box(540,520,780,300,'#fff',pop(f,q.k0+3,9),T(0,-40,60,'Rohit · Kohli',{fill:NAVY})+T(0,60,70,'KAB DEKHEIN?',{fill:RD}),{rot:-1.5});}}
+ if(n=='end'){o+=head(0,'IND vs SL · DEC 2026',YEL,'#fff7e6');
+  if(f<q.z0){o+=board(540,310,1,pop(f,q.e0+3,9),'ODI: ROHIT + KOHLI',[['Visakhapatnam','13 DEC',YEL],['Bengaluru','16 DEC',YEL],['Ahmedabad','19 DEC',YEL]],{hc:YEL,rp:[(f-q.d13+6)/6,(f-q.d16+6)/6,(f-q.d19+6)/6]});
+   if(f>=q.d19)o+=box(540,860,760,110,BLUE,pop(f,q.d19,8),T(0,16,40,'T20I: 22, 24, 27 DEC',{fill:'#fff'}),{rot:-1});}
+  else {const pc=pop(f,q.z0+3,9),word='ODI',typed=word.slice(0,clamp(Math.floor((f-q.zh)/4),0,word.length)),cur=Math.floor(t*3)%2?'|':'';
+   o+=board(540,330,.9,1,'IND vs SL · 2 SERIES',[['ODI · 13-19 Dec','3',YEL],['T20I · 22-27 Dec','3',BLUE]],{hc:YEL});
+   o+=box(540,760,820,190,'#fff',pc,T(-370,-50,30,'Kaunsi dekhoge: ODI ya T20?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,typed+cur,{a:'start',font:'Mono',w:700})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1})}}
+ return o}
+// bottom strip: stadium with floodlights
+function strip(f){const t=f/FPS;let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#9cc7e8"/>`;
+ [[120,960],[960,960]].forEach(([x,y])=>{o+=`<rect x="${x-6}" y="${y}" width="12" height="140" fill="#5d6472"/><rect x="${x-50}" y="${y-40}" width="100" height="44" rx="6" fill="#fff8d0" stroke="#5d6472" stroke-width="5"/>`});
+ o+=`<rect x="-700" y="1080" width="2500" height="200" fill="#5d7fa3"/>`+[...Array(40)].map((_,k)=>`<rect x="${-30+k*30}" y="${1100+(k%3)*40}" width="16" height="16" rx="4" fill="${['#8fb0d0','#ffd23f','#ff8a5c'][k%3]}" opacity=".7"/>`).join('');
+ o+=`<rect x="-700" y="1270" width="2500" height="30" fill="${GRASS}"/><rect x="-700" y="1300" width="2500" height="900" fill="#2f7a47"/>`+[...Array(8)].map((_,k)=>`<rect x="${-700+k*320}" y="1300" width="160" height="900" fill="#34834d"/>`).join('');
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,210,'T20 MEIN KOHLI NAHI?!',p,YEL,-3,46)
+  +board(540,400,.82,p,'INDIA SQUAD · SL SERIES',HOOKROWS)+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

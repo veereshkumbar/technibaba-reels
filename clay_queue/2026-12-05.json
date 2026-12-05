@@ -1,0 +1,26 @@
+{
+  "role": "HR recruiter",
+  "wall_joke": "TEAM PLAYER CHAHIYE",
+  "premise": "A recruiter lets an AI screener sort 500 resumes; it rejects all of them (one for missing 'team player', the rest for writing it), rejects the recruiter's own resume as overqualified, then shortlists the only perfect candidate: itself.",
+  "lines": [
+    {"who": "h", "text": "Baba, AI se resume screen karwaya."},
+    {"who": "b", "text": "Haan. Paanch sau resume, sab reject."},
+    {"who": "h", "text": "Sab? Ek bhi nahi chala?"},
+    {"who": "b", "text": "Ek mein 'team player' nahi likha."},
+    {"who": "h", "text": "Aur baaki chaar sau ninyanve?"},
+    {"who": "b", "text": "Unme 'team player' likha tha. Jhooth."},
+    {"who": "h", "text": "Achha, mera purana resume daalo."},
+    {"who": "b", "text": "Daala. Reject. Overqualified for your job."},
+    {"who": "h", "text": "Toh select kaun hua?"},
+    {"who": "b", "text": "Ek candidate. Bilkul perfect match."},
+    {"who": "h", "text": "Naam kya hai uska?"},
+    {"who": "b", "text": "Mera. Main apply kar chuka hoon."},
+    {"who": "h", "text": "Tum toh software ho!"},
+    {"who": "b", "text": "Isliye salary bhi nahi maangunga."}
+  ],
+  "laptop_texts": ["500 RESUME 0 PASS", "MAIN HI PERFECT HU", "SALARY NAHI CHAHIYE"],
+  "caption": "AI screener ne 500 resume reject kiye. Phir select kise kiya? Khud ko.\n\n'Team player' nahi likha toh reject. Likha toh bhi reject.\nHR ka apna resume? Overqualified.\n\nUs HR dost ko bhejo jo har JD mein 'team player' likhta hai.\n\n#hrlife #recruiter #hiring #jobsearch #corporatehumor #aitools #claycomedy #technibaba",
+  "comment_question": "Aapke resume ka sabse jhootha word kaunsa hai? Ek word likho.",
+  "share_ask": "Ye apne HR dost ko bhejo",
+  "notes": "Queued by the 5 Dec 5 PM scheduled run (Saturday). Role rotation: last queued QA tester (2 Dec); recent episodes developer (4 Dec), junior (1 Dec). 14 lines, each under 8 words, alternating host and coin Baba; twist = the screener shortlists itself, punch on the last line."
+}
