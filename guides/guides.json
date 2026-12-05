@@ -1,6 +1,61 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "guides": [
+  {
+   "slug": "whatsapp-two-step-verification-pin-otp-scam",
+   "date": "2026-12-05",
+   "title": "Sent your WhatsApp code by mistake? Turn on the two-step PIN now",
+   "lane": "Tutorial",
+   "summary": "A hacked friend's account asks for the 6-digit code that 'came to you by mistake'. If you send it, they can register your WhatsApp on their phone. Two-step verification adds a PIN that WhatsApp asks for when your number is registered on a new phone, so the code alone is not enough.",
+   "steps": [
+    {
+     "title": "Open the setting",
+     "body": "Open WhatsApp. Android: tap the three dots (top right) > Settings. iPhone: tap Settings at the bottom. Then go to Account > Two-step verification. On some new versions the Settings tab may be labelled differently; search for 'Two-step' in Settings."
+    },
+    {
+     "title": "Turn it on and create your PIN",
+     "body": "Tap Turn on (or Set up). Enter a 6-digit PIN and confirm it. Do not use your birthday, 123456 or 000000. Newer versions may offer a longer password instead of a PIN; either is fine, just make it something only you know."
+    },
+    {
+     "title": "Add an email",
+     "body": "WhatsApp asks for an email address; add one and verify it. If you ever forget the PIN, tap 'Forgot PIN?' and WhatsApp can send a reset link to that email. You can skip the email, but adding it is safer."
+    },
+    {
+     "title": "Do it for your parents too",
+     "body": "Open WhatsApp on Mummy's or Papa's phone and repeat steps 1-3 with them. Tell them: never send any WhatsApp code to anyone, even to a friend or relative who says it was sent by mistake."
+    }
+   ],
+   "tip": "WhatsApp will ask for your PIN now and then (about once a week) so you do not forget it. The PIN is different from the 6-digit SMS registration code.",
+   "caution": "Two-step verification is an extra lock, not a reason to share codes. If your account is already taken over: reinstall WhatsApp, register your number again with a fresh SMS code, warn your contacts, and report on 1930 or cybercrime.gov.in. If someone set a PIN you do not know, WhatsApp makes you wait 7 days before a reset.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "WhatsApp Help Center: About registration and two-step verification",
+     "url": "https://faq.whatsapp.com/506595211487528/?locale=en_US"
+    },
+    {
+     "title": "WhatsApp Help Center: About two-step verification",
+     "url": "https://whatsapp.com/faq/general/26000021?l=en"
+    },
+    {
+     "title": "The Quint WebQoof: the six-digit code scam (20 Mar 2025)",
+     "url": "https://www.thequint.com/news/webqoof/whatsapp-code-scam-where-scammers-log-you-out-of-your-account"
+    },
+    {
+     "title": "Tribune: how fraudsters hijack WhatsApp accounts using the OTP trick (28 Mar 2025)",
+     "url": "https://www.tribuneindia.com/news/india/whatsapp-scam-heres-how-fraudsters-hijack-accounts-using-otp-trick"
+    },
+    {
+     "title": "Bitdefender: WhatsApp makes account theft harder (26 Aug 2026)",
+     "url": "https://www.bitdefender.com/en-us/blog/hotforsecurity/whatsapp-account-theft-defense"
+    },
+    {
+     "title": "Malwarebytes: new passkey and 2FA upgrades (28 Aug 2026)",
+     "url": "https://www.malwarebytes.com/blog/mobile/2026/08/protect-your-whatsapp-account-with-new-passkey-and-2fa-upgrades"
+    }
+   ]
+  },
   {
    "slug": "aadhaar-authentication-history-check-where-used",
    "date": "2026-12-04",

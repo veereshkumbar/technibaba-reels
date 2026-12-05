@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "WhatsApp Two-step PIN: code gaya, phir bhi account bacha" (premium, tutorial 5 Dec 2026) =================
+ICONS.mail='<rect x="-36" y="-26" width="72" height="52" rx="8"/><path d="M-34,-22 L0,6 L34,-22"/>';
+ICONS.gear='<circle cx="0" cy="0" r="14"/><path d="M0,-38 V-26 M0,26 V38 M-38,0 H-26 M26,0 H38 M-27,-27 L-18,-18 M18,18 L27,27 M-27,27 L-18,18 M18,-18 L27,-27"/>';
+ICONS.user2='<circle cx="0" cy="-14" r="16"/><path d="M-30,34 C-30,10 30,10 30,34"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),code:WF(0,'6'),bhj:WF(0,'bheja'),poora:WF(0,'poora'),chor:WF(0,'chor'),
+ h1:F(1),sirf:WF(1,'sirf'),kaam:WF(1,'kaam'),tabhi:WF(1,'tabhi'),pin:WF(1,'pin'),
+ sh:F(2),mm:WF(2,'mummy'),gal:WF(2,'galti'),deti:WF(2,'deti'),q3:F(3),
+ a0:F(4),set:WF(4,'settings'),acc:WF(4,'account'),two:WF(4,'twostep'),
+ b0:F(5),turn:WF(5,'turn'),apna:WF(5,'apna'),bday:WF(5,'birthday'),
+ c0:F(6),mail:WF(6,'email'),taaki:WF(6,'taaki'),reset:WF(6,'reset'),
+ e0:F(7),bina:WF(7,'bina'),andar:WF(7,'andar'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.h1+4,'tick'],[q.kaam,'pop'],[q.tabhi,'click'],
+ [q.sh+2,'blip'],[q.mm,'ding'],[q.gal,'type'],[q.deti,'tick'],[q.q3+2,'blip'],
+ [q.set,'click'],[q.acc,'tick'],[q.two,'ding'],
+ [q.turn,'click'],[q.apna+4,'type'],[q.bday,'pop'],
+ [q.mail,'click'],[q.taaki+6,'tick'],[q.reset,'ding'],
+ [q.e0+4,'glitch'],[q.bina,'tick'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function crumbs(y,list,f,a,step,hiIdx,hiF,lab){const ws=list.map(c=>tw(c,25,700)+34),tot=ws.reduce((s,w)=>s+w,0)+38*(list.length-1);let x=-tot/2,cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]??(a[0]+k*step)),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="60" rx="30" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,25,25,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?38:0);if(k<list.length-1)cr+=PARROW(x-34,16,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+// 6 PIN boxes; n = how many filled
+function pinBoxes(y,n,p,col){let o=`<g opacity="${p}">`;for(let k=0;k<6;k++){const x=CX-275+k*110;o+=`<rect x="${x-44}" y="${y-50}" width="88" height="100" rx="16" fill="${PR.card}" stroke="${k<n?col:PR.line2}" stroke-width="2.5"/>`;if(k<n)o+=`<circle cx="${x}" cy="${y}" r="12" fill="${col}"/>`;}return o+'</g>'}
+function bubble(y,p,txt1,txt2,who){return PCARD(CX,y,800,150,p,PBADGE('user2',-330,0,PR.text,32)+PT(-270,-18,24,who,{a:'start',w:600,fill:PR.muted,ls:2})+PT(-270,22,32,txt1,{a:'start',w:700})+PT(-270,60,32,txt2,{a:'start',w:700}),{h:150})}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Example chat');
+  o+=bubble(340,pin(f,q.h1-8,8),'Galti se aapke number pe','code gaya, bhej do please','"DOST" (HACKED)');
+  o+=PCARD(CX,520,800,120,pin(f,q.h1-2,8),PBADGE('chat',-330,0,PR.bad,30)+PT(-270,-4,26,'Mummy ne bhej diya',{a:'start',w:600,fill:PR.muted})+PT(-270,38,44,'482 913',{a:'start',w:800,fill:PR.bad})+PT(360,14,28,'WhatsApp gaya',{a:'end',w:700,fill:PR.bad}),{h:120,state:'bad'});
+  if(f>=q.sirf){o+=PSTRIKE(CX-250,680,CX+250,pin(f,q.kaam,8));o+=PT(CX,690,34,'Sirf "code mat batao"',{w:700,fill:PR.muted,op:pin(f,q.sirf,6)});}
+  const on=f>=q.pin;
+  o+=PCARD(CX,820,800,130,pin(f,q.tabhi-2,8),PBADGE('lock',-330,0,on?PR.good:PR.text,30)+PT(-270,0,40,'Two-step PIN',{a:'start',w:800})+PT(-270,38,24,'code ke saath ek doosra taala',{a:'start',w:500,fill:PR.muted})+PPILL(270,10,on?'ON':'OFF',1,{solid:on,size:30}),{h:130,state:on?'good':'',on:on});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Mummy ko, jo "galti se',{a:'start',w:700})
+    +PT(-250,60,40,'code aaya" pe code bhejti',{a:'start',w:700,fill:PR.bad}),{on:f>=q.mm});
+  o+=PPILL(CX,650,'MUMMY · PAPA · DADI · NANA',pin(f,q.gal),{size:28});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'PIN on *kaise* karein?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · WhatsApp');
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('gear',-330,0,PR.text,30)+PT(-270,14,38,'WhatsApp > Settings',{a:'start',w:700}),{h:130,on:f>=q.set&&f<q.acc});
+  o+=crumbs(570,['Settings','Account','Two-step verification'],f,[q.set,q.acc,q.two],4,2,q.two+4,'PATH');
+  o+=PT(CX,720,26,f>=q.two?'iPhone: Settings neeche, Android: 3 dots > Settings':'',{w:500,fill:PR.muted,op:pin(f,q.two+6)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · PIN banao');
+  const on=f>=q.turn+4;
+  o+=PCARD(CX,330,800,110,pin(f,q.b0+2,8),PBADGE('lock',-330,0,on?PR.good:PR.text,28)+PT(-270,12,38,'Turn on',{a:'start',w:700})+PPILL(270,10,on?'ON':'OFF',1,{solid:on,size:28}),{h:110,on:f>=q.turn&&f<q.apna,state:on?'good':''});
+  const nfill=Math.max(0,Math.min(6,Math.floor((f-q.apna-4)/3)));
+  o+=pinBoxes(500,nfill,pin(f,q.apna-2,8),PR.good);
+  o+=PT(CX,600,26,'Naye version mein: password bhi',{w:500,fill:PR.muted,op:pin(f,q.apna+10)});
+  const bp=pin(f,q.bday-2,8);
+  o+=PCARD(CX,720,800,110,bp,PBADGE('cross',-330,0,PR.bad,28)+PT(-270,12,36,'Birthday, 123456, 000000',{a:'start',w:700,fill:PR.bad}),{h:110,state:'bad'});
+  o+=PSTRIKE(CX-280,724,CX+360,pin(f,q.bday+8,8));}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · backup');
+  o+=PCARD(CX,360,800,130,pin(f,q.c0+2,8),PBADGE('mail',-330,0,PR.text,30)+PT(-270,0,38,'Email address',{a:'start',w:700})+PT(-270,38,24,'add karo + verify',{a:'start',w:500,fill:PR.muted}),{h:130,on:f>=q.mail&&f<q.reset});
+  o+=PCARD(CX,530,800,130,pin(f,q.taaki,8),PBADGE('warn',-330,0,PR.text,30)+PT(-270,0,36,'PIN bhool gaye?',{a:'start',w:700})+PT(-270,38,24,'"Forgot PIN" > email pe reset link',{a:'start',w:500,fill:PR.muted}),{h:130});
+  o+=PPILL(CX,700,'EMAIL = RESET KA RAASTA',pin(f,q.reset),{size:30,col:PR.good});
+  o+=PT(CX,790,26,'Email chhod bhi sakte ho, par jodna behtar',{w:500,fill:PR.muted,op:pin(f,q.reset+8)});}
+ if(n=='end'){o+=PLABEL(CX,226,'Chor ke phone pe');
+  const lockd=f>=q.andar;
+  o+=PCARD(CX,330,800,104,pin(f,q.e0+2),PBADGE('check',-330,0,PR.good,30)+PT(-280,12,34,'6 digit SMS code: mil gaya',{a:'start',w:700}),{h:104});
+  o+=PCARD(CX,450,800,104,pin(f,q.bina-2),PBADGE('cross',-330,0,PR.bad,30)+PT(-280,12,34,'Two-step PIN: pata nahi',{a:'start',w:700,fill:PR.bad}),{h:104,state:'bad'});
+  o+=PPILL(CX,570,lockd?'SEEDHA ANDAR NAHI':'',pin(f,q.andar),{size:32,col:PR.good,solid:1});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,770,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'Bas *6 digit* code',f,-14,{step:2})+PHEAD(540,386,56,'Aur poora WhatsApp gaya',f,-6,{step:2})+
+  PPILL(540,500,'TWO-STEP PIN CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
