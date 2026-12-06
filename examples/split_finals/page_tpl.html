@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "6 final, trophy sirf 2?" SMAT 2026 final Baroda vs Andhra (plain split layout, old look, 6 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',GRASS='#3f9a5a',DEW='#7fd3ff';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const drop=(x,y,s,p,col=DEW)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><path d="M0,-44 C18,-14 30,2 30,18 A30,30 0 1 1 -30,18 C-30,2 -18,-14 0,-44 z" fill="${col}" stroke="${INK}" stroke-width="5"/><ellipse cx="-10" cy="12" rx="7" ry="11" fill="#fff" opacity=".7"/></g>`;
+const blades=(x0,x1,yb,h,col,f,sway=1)=>{let o='';for(let x=x0;x<x1;x+=26){const w=Math.sin(f/18+x*.05)*6*sway;o+=`<path d="M${x-7},${yb} Q${x+w},${yb-h*.6} ${x+w*1.6},${yb-h-(x%3)*8} Q${x+4},${yb-h*.5} ${x+9},${yb} z" fill="${col}"/>`}return o};
+// cue frames (0 hook,1-2 claim,3 share,4-6 how,7-8 end)
+const trophy=(x,y,s,p,col)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><path d="M-40,-60 H40 V-20 C40,16 22,34 0,38 C-22,34 -40,16 -40,-20 Z" fill="${col}" stroke="${INK}" stroke-width="6"/><path d="M-40,-46 C-72,-46 -72,0 -36,4 M40,-46 C72,-46 72,0 36,4" fill="none" stroke="${INK}" stroke-width="6"/><rect x="-8" y="36" width="16" height="26" fill="${col}" stroke="${INK}" stroke-width="5"/><rect x="-34" y="60" width="68" height="20" rx="6" fill="${col}" stroke="${INK}" stroke-width="5"/></g>`;
+const GOLD='#ffc53d',DULL='#c9ccd6';
+const q={c0:F(1),matlab:WF(1,'matlab'),galat:WF(1,'galat'),
+ m0:F(2),paanch:WF(2,'paanch'),tr:WF(2,'trophy'),ndo:WF(2,'do'),
+ s0:F(3),dost:WF(3,'dost'),exp:WF(3,'experience'),
+ h0:F(4),jeete:WF(4,'jeete'),teen:WF(4,'teen'),haare:WF(4,'haare'),
+ a0:F(5),pehla:WF(5,'pehla'),super:WF(5,'super'),at3:WF(5,'jeet'),
+ b0:F(6),form:WF(6,'form'),
+ e0:F(7),bt3:WF(7,'teen'),efin:WF(7,'final'),purane:WF(7,'purane'),
+ z0:F(8),zh:WF(8,'experience')};
+[[q.c0+4,'pop'],[q.matlab,'blip'],
+ [q.m0+3,'swish'],[q.paanch,'tick'],[q.tr,'ding'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.exp,'glitch'],[q.exp+16,'ding'],
+ [q.h0+3,'pop'],[q.jeete,'tick'],[q.teen,'crack'],[q.haare,'blip'],
+ [q.a0+3,'swish'],[q.pehla,'tick'],[q.at3,'ding'],
+ [q.b0+3,'pop'],
+ [q.e0+3,'pop'],[q.bt3,'tick'],[q.efin,'ding'],
+ [q.z0+3,'pop'],[q.zh,'type'],[q.zh+8,'type']].forEach(([f,t])=>sfx(f,t));
+// Facts: SMAT 2026 final, Baroda vs Andhra, 6 Dec 2026, VCA Stadium Jamtha, Nagpur, 4:30 PM IST (Outlook India; Yahoo Sports; Khel Now).
+// Baroda: record sixth final, most by any team (PTI via ThePrint/The Week; Khel Now). Titles 2011-12 (vs Punjab), 2013-14 (vs UP); lost 2015-16 (UP), 2020-21 (TN), 2023-24 (Punjab) (Wikipedia SMAT; SportsDunia).
+// Super League: both 3 wins from 3, 12 points (Outlook India; Wisden). Andhra: first SMAT final (ThePrint, Outlook, Khel Now).
+const FIN=[['2011-12 · Punjab','JEETE',MINT],['2013-14 · UP','JEETE',MINT],['2015-16 · UP','HAARE',RD],['2020-21 · TN','HAARE',RD],['2023-24 · Punjab','HAARE',RD]];
+const card=(x,y,p,name,line,ticks,f)=>p<=0?'':box(x,y,400,560,'#fff',p,T(0,-200,52,name,{fill:NAVY})+T(0,-120,30,'SMAT FINAL',{w:800,fill:GREY})+T(0,-60,48,line,{fill:INK})+T(0,40,30,'SUPER LEAGUE',{w:800,fill:GREY})+[0,1,2].map(k=>ticks[k]!=null&&f>=ticks[k]?tick(-110+k*110,120,1,pop(f,ticks[k],6)):`<circle cx="${-110+k*110}" cy="120" r="34" fill="#eef0f5" stroke="${DULL}" stroke-width="5"/>`).join('')+(ticks[2]!=null&&f>=ticks[2]?T(0,225,64,'3/3',{font:'Mono',w:700,fill:MD}):''),{rot:0});
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||n=='claim'){o+=head(0,'SMAT FINAL · NAGPUR · AAJ',YEL,'#eef4ff');
+  if(f<q.m0){
+   o+=board(540,330,1,pop(f,q.c0+3,9),'BARODA vs ANDHRA',[['Baroda · final no.','6th',YEL],['Andhra · final no.','1st',MINT]]);
+   if(f>=q.matlab)o+=box(540,680,820,150,'#fff',pop(f,q.matlab,8),T(-380,-12,36,'Dost:',{a:'start',w:800,fill:GREY})+T(-380,46,46,'"zyada final = trophy"',{a:'start',fill:BLUE}),{rot:-1.5});
+   if(f>=q.galat)o+=cross(900,650,1.2,pop(f,q.galat,7))+stamp(540,880,'GALAT!',pop(f,q.galat,8),RD,-4,70);
+  } else {
+   o+=T(540,350,44,'BARODA: PICHHLE 5 FINAL',{fill:NAVY});
+   for(let k=0;k<5;k++){const pk=pop(f,q.paanch-6+k*4,7),gold=k<2&&f>=q.tr,dim=k>=2&&f>=q.tr;
+    o+=`<g opacity="${dim?.45:1}">`+trophy(180+k*180,540,1.2,pk,gold?GOLD:'#e8eaf0')+`</g>`;
+    if(dim)o+=cross(180+k*180,520,.8,pop(f,q.tr+(k-2)*3,6));}
+   if(f>=q.ndo)o+=stamp(540,820,'5 FINAL · 2 TROPHY',pop(f,q.ndo,8),YEL,-3,56);}}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,840,170,'#fff',pop(f,q.s0+3,9),T(-390,-10,40,'Woh dost jo bole:',{a:'start'})+T(-390,52,50,'"EXPERIENCE = TROPHY"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.exp)o+=cross(900,300,1.1,pop(f,q.exp,7));
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,640,1.6,pb)+stamp(540,830,'BHEJO',pb,MD,-6,60)}}
+ if(n=='how'){
+  if(f<q.a0){o+=head(1,'BARODA KE FINALS',BLUE,'#eef4ff');
+   o+=board(540,330,1,pop(f,q.h0+3,9),'SMAT FINAL · BARODA',FIN,{hc:YEL,rp:[(f-q.jeete+8)/6,(f-q.jeete)/6,(f-q.teen+4)/6,(f-q.teen-4)/6,(f-q.teen-12)/6]});
+   if(f>=q.haare)o+=stamp(540,920,'2 JEET · 3 HAAR',pop(f,q.haare,8),RD,-3,52);
+  } else {o+=head(2,'AAJ KA FORM',BLUE,'#fff7e6');
+   o+=card(300,600,pop(f,q.a0+3,9),'ANDHRA',f>=q.pehla?'PEHLA':'?',[q.super,q.super+6,q.at3],f);
+   if(f>=q.b0)o+=card(780,600,pop(f,q.b0+2,9),'BARODA','6th',[null,null,null],f)+(f>=q.b0+8?T(780,860,90,'?',{fill:RD}):'');}}
+ if(n=='end'){o+=head(0,'SMAT FINAL · NAGPUR · AAJ',YEL,'#fff7e6');
+  if(f<q.z0){o+=card(300,560,1,'ANDHRA','PEHLA',[0,0,0],f)+card(780,560,1,'BARODA','6th',[q.bt3-6,q.bt3,q.bt3+6],f);
+   if(f>=q.efin)o+=stamp(540,900,'FINAL = 1 MATCH',pop(f,q.efin,8),YEL,-3,56);}
+  else {const pc=pop(f,q.z0+3,9),word='FORM',typed=word.slice(0,clamp(Math.floor((f-q.zh)/4),0,word.length)),cur=Math.floor(t*3)%2?'|':'';
+   o+=board(540,330,.9,1,'BARODA vs ANDHRA · AAJ',[['Experience','6th final',YEL],['Form','3/3 vs 3/3',MINT]],{hc:YEL});
+   o+=box(540,760,820,190,'#fff',pc,T(-370,-50,30,'Aaj kaun jeetega: EXPERIENCE ya FORM?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,typed+cur,{a:'start',font:'Mono',w:700})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1})}}
+ return o}
+// bottom strip: stadium with floodlights
+function strip(f){const t=f/FPS;let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#9cc7e8"/>`;
+ [[120,960],[960,960]].forEach(([x,y])=>{o+=`<rect x="${x-6}" y="${y}" width="12" height="140" fill="#5d6472"/><rect x="${x-50}" y="${y-40}" width="100" height="44" rx="6" fill="#fff8d0" stroke="#5d6472" stroke-width="5"/>`});
+ o+=`<rect x="-700" y="1080" width="2500" height="200" fill="#5d7fa3"/>`+[...Array(40)].map((_,k)=>`<rect x="${-30+k*30}" y="${1100+(k%3)*40}" width="16" height="16" rx="4" fill="${['#8fb0d0','#ffd23f','#ff8a5c'][k%3]}" opacity=".7"/>`).join('');
+ o+=`<rect x="-700" y="1270" width="2500" height="30" fill="${GRASS}"/><rect x="-700" y="1300" width="2500" height="900" fill="#2f7a47"/>`+[...Array(8)].map((_,k)=>`<rect x="${-700+k*320}" y="1300" width="160" height="900" fill="#34834d"/>`).join('');
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,210,'6 FINAL. TROPHY SIRF 2?',p,YEL,-3,46)
+  +board(540,400,.82,p,'SMAT FINAL · AAJ · NAGPUR',[['Baroda · final no.','6th',YEL],['Baroda · trophy','2',MINT]])+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
