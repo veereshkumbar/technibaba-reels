@@ -1,0 +1,102 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "Hindi reel, Tamil mein, aapki hi awaaz" (premium, Sunday Creator Guide 6 Dec 2026) =================
+ICONS.globe='<circle cx="0" cy="0" r="36"/><ellipse cx="0" cy="0" rx="15" ry="36"/><path d="M-36,0 H36 M-31,-18 H31 M-31,18 H31"/>';
+ICONS.mic='<rect x="-13" y="-38" width="26" height="46" rx="13"/><path d="M-26,-2 a26,26 0 0 0 52,0 M0,24 V38 M-14,38 H14"/>';
+ICONS.lips='<path d="M-38,0 C-24,-20 -8,-10 0,-14 C8,-10 24,-20 38,0 C24,22 -24,22 -38,0Z"/><path d="M-38,0 H38"/>';
+ICONS.up='<path d="M0,26 V-32 M-20,-14 L0,-34 L20,-14"/><line x1="-30" y1="38" x2="30" y2="38"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),chen:WF(0,'chennai'),sam:WF(0,'samajhta'),
+ h1:F(1),sub:WF(1,'subtitle'),kaafi:WF(1,'kaafi'),tamil:WF(1,'tamil'),meta:WF(1,'meta'),aap:WF(1,'aapki'),awaaz:WF(1,'awaaz'),
+ sh:F(2),dost:WF(2,'dost'),sirf:WF(2,'sirf'),q3:F(3),
+ a0:F(4),pub:WF(4,'public'),up:WF(4,'upload'),shr:WF(4,'share'),ruko:WF(4,'ruko'),
+ b0:F(5),tr:WF(5,'translate'),on:WF(5,'on'),na:WF(5,'na'),more:WF(5,'more'),
+ c0:F(6),bh:WF(6,'bhasha'),ta:WF(6,'tamil'),te:WF(6,'telugu'),bn:WF(6,'bangla'),lip:WF(6,'lip'),
+ e0:F(7),noti:WF(7,'notification'),sunke:WF(7,'sunke'),publish:WF(7,'publish'),galat:WF(7,'galat'),disc:WF(7,'discard'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.sub,'tick'],[q.kaafi,'pop'],[q.tamil,'swish'],[q.meta,'click'],[q.aap+4,'ding'],
+ [q.sh+2,'blip'],[q.dost,'ding'],[q.sirf,'tick'],[q.q3+2,'blip'],
+ [q.pub,'click'],[q.up,'tick'],[q.shr,'ding'],
+ [q.tr,'click'],[q.on+2,'ding'],[q.more,'pop'],
+ [q.ta,'tick'],[q.te,'tick'],[q.bn,'tick'],[q.lip,'ding'],
+ [q.noti,'blip'],[q.disc,'tick'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function crumbs(y,list,f,a,step,hiIdx,hiF,lab){const ws=list.map(c=>tw(c,25,700)+34),tot=ws.reduce((s,w)=>s+w,0)+38*(list.length-1);let x=-tot/2,cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]??(a[0]+k*step)),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="60" rx="30" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,25,25,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?38:0);if(k<list.length-1)cr+=PARROW(x-34,16,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+// voice waveform bars, animated while p>0
+function wave(x,y,w,f,col,p){let o=`<g opacity="${p}">`;const n=22;for(let k=0;k<n;k++){const h=10+28*Math.abs(Math.sin(k*1.7+f*.35))*(.5+.5*Math.sin(k*.6));o+=`<rect x="${x+k*w/n}" y="${y-h/2}" width="${w/n*.55}" height="${h}" rx="3" fill="${col}"/>`;}return o+'</g>'}
+function toggle(x,y,on){return `<rect x="${x-44}" y="${y-24}" width="88" height="48" rx="24" fill="${on?PR.good:PR.card2}" stroke="${PR.line2}" stroke-width="2"/><circle cx="${on?x+20:x-20}" cy="${y}" r="18" fill="${on?PR.hlText:PR.muted}"/>`}
+function langCard(y,p,lang,sub,state){return PCARD(CX,y,800,120,p,PBADGE('mic',-330,0,state=='good'?PR.good:PR.text,30)+PT(-270,-4,38,lang,{a:'start',w:800,fill:state=='good'?PR.good:PR.text})+PT(-270,36,24,sub,{a:'start',w:500,fill:PR.muted})+wave(110,0,240,frameNow,state=='good'?PR.good:PR.muted,1),{h:120,state})}
+let frameNow=0;
+function content(n,f){let o='';frameNow=f;
+ if(n=='hook'){o+=PLABEL(CX,226,'Ek hi reel, do bhasha');
+  o+=langCard(350,pin(f,q.h1-8,8),'Hindi','original · aapki awaaz','');
+  if(f>=q.sub){o+=PT(CX,486,32,'Sirf subtitle',{w:700,fill:PR.muted,op:pin(f,q.sub,6)});o+=PSTRIKE(CX-120,476,CX+120,pin(f,q.kaafi,8));}
+  o+=PCARD(CX,580,800,96,pin(f,q.meta-2,8),PBADGE('globe',-330,0,PR.text,26)+PT(-280,12,32,'Meta AI translation',{a:'start',w:700})+toggle(320,0,f>=q.meta+6),{h:96,on:f>=q.meta&&f<q.aap});
+  o+=langCard(720,pin(f,q.tamil,8),'Tamil','wahi awaaz, nayi bhasha',f>=q.awaaz?'good':'');
+  if(f>=q.awaaz)o+=PPILL(CX,850,'AAPKI HI AWAAZ',pin(f,q.awaaz),{size:30,col:PR.good,solid:1});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Us dost ko, jo sirf',{a:'start',w:700})
+    +PT(-250,60,40,'Hindi mein reel banata hai',{a:'start',w:700,fill:PR.good}),{on:f>=q.dost});
+  o+=PPILL(CX,650,'REEL WALE DOST · CREATORS',pin(f,q.sirf),{size:28});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'Toggle *kahan* hai?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · taiyari');
+  const on=f>=q.pub+4;
+  o+=PCARD(CX,350,800,120,pin(f,q.a0+2,8),PBADGE('user',-330,0,on?PR.good:PR.text,30)+PT(-270,14,38,'Account: Public',{a:'start',w:700})+PPILL(270,10,on?'PUBLIC':'PRIVATE',1,{solid:on,size:26}),{h:120,state:on?'good':'',on:f>=q.pub&&f<q.up});
+  o+=crumbs(560,['+ Reel','Upload','Next','Share screen'],f,[q.up-4,q.up,q.up+6,q.shr],4,3,q.ruko,'PATH');
+  o+=PPILL(CX,720,'SHARE SE PEHLE RUKO',pin(f,q.ruko),{size:30,col:PR.good});
+  o+=PT(CX,810,24,'Rollout: sabke account pe ek saath nahi',{w:500,fill:PR.muted,op:pin(f,q.ruko+10)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · share screen');
+  const on=f>=q.on+2;
+  o+=PCARD(CX,360,800,150,pin(f,q.b0+2,8),PBADGE('globe',-330,0,on?PR.good:PR.text,32)+PT(-270,-8,32,'Translate voices',{a:'start',w:700})+PT(-270,32,32,'with Meta AI',{a:'start',w:700})+toggle(300,0,on),{h:150,state:on?'good':'',on:f>=q.tr&&f<q.on});
+  o+=PCARD(CX,560,800,120,pin(f,q.na,8),PBADGE('warn',-330,0,PR.text,30)+PT(-270,-2,34,'Nahi dikha?',{a:'start',w:700})+PT(-270,36,24,'neeche "More options" kholo',{a:'start',w:500,fill:PR.muted}),{h:120,on:f>=q.more});
+  o+=PT(CX,700,24,'Free · reel post hone se pehle',{w:500,fill:PR.muted,op:pin(f,q.more+10)});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · translation settings');
+  const L=[['Tamil',q.ta],['Telugu',q.te],['Bangla',q.bn],['Marathi',q.bn+5],['Kannada',q.bn+9],['English',q.bn+13]];
+  o+=PCARD(CX,420,800,300,pin(f,q.c0+2,8),PT(-360,-104,26,'BHASHA',{a:'start',w:600,fill:PR.muted,ls:3}),{h:300});
+  L.forEach(([l,a],k)=>{const x=CX-260+(k%3)*260,y=380+Math.floor(k/3)*100,p=pin(f,a,6),sel=k<3&&f>=a;
+   o+=`<g opacity="${p}"><rect x="${x-115}" y="${y-36}" width="230" height="72" rx="36" fill="${sel?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x,y+11,30,l,{w:700,fill:sel?PR.hlText:PR.text})}</g>`;});
+  const lon=f>=q.lip+2;
+  o+=PCARD(CX,680,800,110,pin(f,q.lip-4,8),PBADGE('lips',-330,0,lon?PR.good:PR.text,28)+PT(-270,12,36,'Lip sync',{a:'start',w:700})+toggle(300,0,lon),{h:110,state:lon?'good':''});
+  o+=PT(CX,790,24,'Lip sync optional: honth bhi bhasha ke saath',{w:500,fill:PR.muted,op:pin(f,q.lip+10)});}
+ if(n=='end'){o+=PLABEL(CX,226,'Translation ready');
+  const pp=pin(f,q.e0+2,8);
+  o+=PCARD(CX,360,800,150,pp,PBADGE('bell',-330,0,PR.text,32)+PT(-270,-10,32,'Translations ready',{a:'start',w:700})+PT(-270,30,24,'pehle suno, phir decide karo',{a:'start',w:500,fill:PR.muted}),{h:150,on:f>=q.noti&&f<q.publish});
+  const pb=f>=q.publish,db=f>=q.disc;
+  o+=PCARD(CX-205,530,390,100,pin(f,q.sunke,8),PBADGE('check',-140,0,PR.good,26)+PT(20,12,32,'Publish',{w:800,fill:pb?PR.good:PR.text}),{h:100,state:pb?'good':''});
+  o+=PCARD(CX+205,530,390,100,pin(f,q.galat-2,8),PBADGE('cross',-140,0,db?PR.bad:PR.text,26)+PT(20,12,32,'Discard',{w:800,fill:db?PR.bad:PR.text}),{h:100});
+  o+=PT(CX,620,24,'Original reel waisi hi rehti hai',{w:500,fill:PR.muted,op:pin(f,q.galat+8)});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,790,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'Hindi reel, *Tamil* mein',f,-14,{step:2})+PHEAD(540,386,56,'Aapki hi awaaz mein',f,-6,{step:2})+
+  PPILL(540,500,'META AI TRANSLATION · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

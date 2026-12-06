@@ -30,3 +30,17 @@
 Old look (plain split, SPLIT_FORMAT.md) 7 PM-lane tests: 27 Nov ball tracking 1,349 views / 26.3% skip / 12.0 s avg watch; 29 Nov Hagley chase 1,499 views / 23.7% skip / 13.3 s (28 Nov test was not made). Last 6 premium trending reels (20-26 Nov): no-ball 1,173 / 35.5%, 720-draw 1,406 / 39.3%, Netflix 4K 10 / 71%, Stop Switch 131 / 57%, eval bar 135 / 54%, stream lag 135 / 47% -> median ~650 views, ~50% skip.
 Verdict: OLD LOOK WINS (skip about half, views >= every premium reel). Per SCHEDULED_RUN rule 4, drop the premium kit for trending (7 PM) slots from 30 Nov. Caveat: only 2 test reels, both cricket on Test match days; topic and day are confounded. Tutorial slot stays premium per its prompt until Veer decides; suggest an old-look tutorial test.
 - 2026-11-30: Loan in your name (credit report check) Part 2 idea: credit-bureau SMS alert on every report pull ("anjaan lender ne report nikali?") — https://credsir.com/blog/view-cibil-score
+
+## Added 2026-12-06 (weekly brief)
+1. Meta AI translation Part 2: reading "views by language" in reel insights (only with numbers we measure) - https://creators.instagram.com/blog/meta-ai-translations
+2. Replace Audio on a published post (verify whether reels are covered before using) - https://techcrunch.com/2026/07/21/instagram-now-lets-you-swap-out-the-music-in-your-old-posts/
+3. Instagram for TV in India: what changes for creators (wait for launch steps) - https://postd.ai/blog/news/instagram-new-features-december-2026
+4. Indian-language fonts in the Reels editor (Text > Aa) - https://www.fonearena.com/blog/?p=473641
+5. Edits on desktop / Mac (free editor, verify India and export limits) - https://postd.ai/blog/news/instagram-new-features-december-2026
+6. Safety: "Happy New Year" WhatsApp greeting-link scam, seasonal for 25-31 Dec - https://www.digit.in/news/general/new-year-2026-scam-alert-fake-whatsapp-or-telegram-greeting-links-can-drain-your-bank-account-how-to-stay-safe.html
+7. Safety: fake mobile pop-up warnings (Kerala police advisory) - https://theprint.in/india/keralam-police-warn-public-against-cyber-fraud-through-fake-mobile-pop-ups/3083174/
+8. Safety: USSD call forwarding Part 2 (bank OTPs rerouted, no internet needed) - https://www.storyboard18.com/how-it-works/cybercrime-unit-warns-of-rising-ussd-call-forwarding-scam-targeting-bank-accounts-86755.htm
+9. Safety: "Boss scam" WhatsApp message from a fake senior asking for gift cards/money - https://www.freepressjournal.in/amp/india/centre-warns-of-boss-scam-whatsapp-account-takeover-fraud-issues-cyber-advisory
+10. Safety: Sanchar Saathi fake job call / loan scam awareness sheets as a "3 signs" reel - https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeJobCalls.pdf
+- 2026-12-06 next-week rules: see research/weekly-2026-12-06.md (suggest old-look test for 9 AM; symptom-first safety topics; clay comments).
+
