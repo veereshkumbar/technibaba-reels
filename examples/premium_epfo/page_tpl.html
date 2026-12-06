@@ -1,0 +1,100 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "EPFO update: UPI abhi nahi, asli badlaav 3" (premium, 6 Dec 2026) =================
+ICONS.rupee='<path d="M-14,-24 H16 M-14,-8 H16 M-14,-24 C14,-24 14,6 -14,6 L10,30"/>';
+ICONS.bolt='<path d="M6,-34 L-16,4 H0 L-6,34 L18,-6 H2 Z"/>';
+ICONS.user2='<circle cx="0" cy="-14" r="16"/><path d="M-30,34 C-30,10 30,10 30,34"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),upi:WF(0,'upi'),sach:WF(0,'sach'),
+ h1:F(1),abhi:WF(1,'abhi'),live:WF(1,'live'),asli:WF(1,'asli'),
+ sh:F(2),dost:WF(2,'dost'),sal:WF(2,'salary'),q3:F(3),
+ a0:F(4),pehla:WF(4,'pehla'),bad:WF(4,'badhkar'),
+ b0:F(5),doosra:WF(5,'doosra'),pct:WF(5,'percent'),ham:WF(5,'hamesha'),
+ c0:F(6),teesra:WF(6,'teesra'),lakh:WF(6,'lakh'),din:WF(6,'din'),
+ e0:F(7),aaj:WF(7,'aaj'),aad:WF(7,'aadhaar'),pan:WF(7,'pan'),bnk:WF(7,'bank'),upi2:WF(7,'upi'),mat:WF(7,'mat'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.h1+4,'tick'],[q.live,'pop'],[q.asli,'click'],
+ [q.sh+2,'blip'],[q.dost,'ding'],[q.sal,'tick'],[q.q3+2,'blip'],
+ [q.pehla,'click'],[q.bad,'ding'],
+ [q.doosra,'click'],[q.pct,'pop'],[q.ham,'tick'],
+ [q.teesra,'click'],[q.lakh,'pop'],[q.din,'ding'],
+ [q.aad,'tick'],[q.pan,'tick'],[q.bnk,'ding'],[q.upi2,'blip'],[q.mat,'glitch'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+function PHEAD2(x,y,size,text,f,a,o={}){const parts=text.split('*'),words=[];parts.forEach((p,k)=>p.split(' ').filter(Boolean).forEach(w=>words.push({w,kw:k%2==1})));
+ const gap=size*.5,widths=words.map(z=>tw(z.w,size,700)*1.12+(z.kw?size*.5:0)),W=widths.reduce((s,v)=>s+v,0)+gap*(words.length-1);
+ let cx=x-W/2,out='';const step=o.step??3;
+ words.forEach((z,k)=>{const p=pin(f,a+k*step,6),wv=widths[k];
+  if(z.kw)out+=`<g opacity="${.25+.75*p}"><rect x="${cx}" y="${y-size*.86}" width="${wv}" height="${size*1.14}" rx="${size*.18}" fill="${PR.hl}" opacity="${p}"/>${PT(cx+wv/2,y,size,z.w,{w:700,fill:p>.5?PR.hlText:PR.dim})}</g>`;
+  else out+=PT(cx+wv/2,y,size,z.w,{w:700,fill:p>.5?PR.text:PR.dim,op:.35+.65*p});
+  cx+=wv+gap;});return out}
+const CX=540;
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Viral claim');
+  o+=PCARD(CX,360,800,140,pin(f,q.h1-8,8),PBADGE('rupee',-330,0,PR.text,32)+PT(-270,-6,26,'WHATSAPP FORWARD',{a:'start',w:600,fill:PR.muted,ls:3})+PT(-270,38,40,'PF ab UPI se nikalo',{a:'start',w:800}),{h:140});
+  const no=f>=q.abhi;
+  o+=PCARD(CX,540,800,130,pin(f,q.abhi-2,8),PBADGE('cross',-330,0,PR.bad,30)+PT(-270,-4,26,'UPI se PF withdrawal',{a:'start',w:600,fill:PR.muted})+PT(-270,38,40,'Abhi live nahi',{a:'start',w:800,fill:PR.bad})+PPILL(280,12,'NAHI',1,{solid:1,size:28,col:PR.bad}),{h:130,state:'bad'});
+  if(f>=q.live){o+=PCARD(CX,700,800,120,pin(f,q.live,8),PBADGE('warn',-330,0,PR.text,28)+PT(-270,-2,26,'Report ke mutabik',{a:'start',w:600,fill:PR.muted})+PT(-270,38,34,'Testing done, launch Dec end tak',{a:'start',w:700}),{h:120});}
+  if(f>=q.asli){o+=PPILL(CX,880,'ASLI BADLAAV 3 HAIN',pin(f,q.asli,6),{solid:1,size:38,col:PR.good});}}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Us dost ko, jiski',{a:'start',w:700})
+    +PT(-250,60,40,'salary se PF katta hai',{a:'start',w:700,fill:PR.good}),{on:f>=q.dost});
+  o+=PPILL(CX,650,'DOST · BHAI · DIDI · PAPA',pin(f,q.sal),{size:28});
+  if(f>=q.q3-2)o+=PHEAD2(CX,820,54,'Asli badlaav *kya* hain?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Badlaav 1 · Salary limit');
+  const nw=f>=q.bad;
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('rupee',-330,0,PR.muted,30)+PT(-270,-4,26,'PEHLE',{a:'start',w:600,fill:PR.muted,ls:3})+PT(-270,40,48,'Rs 15,000',{a:'start',w:800,fill:nw?PR.muted:PR.text}),{h:130});
+  if(nw)o+=PSTRIKE(CX-275,392,CX+5,pin(f,q.bad,8));
+  o+=PCARD(CX,540,800,150,pin(f,q.bad,8),PBADGE('bolt',-330,0,PR.good,34)+PT(-270,-10,26,'AB (17 SEP 2026 SE)',{a:'start',w:600,fill:PR.muted,ls:3})+PT(-270,44,60,'Rs 25,000',{a:'start',w:900,fill:PR.good}),{h:150,state:'good',on:nw});
+  o+=PPILL(CX,740,'51 LAKH+ WORKERS AUR COVER',pin(f,q.bad+10),{size:30});
+  o+=PT(CX,830,26,'Rs 15k-25k wale: PF ab zaroori ho sakta hai',{w:500,fill:PR.muted,op:pin(f,q.bad+16)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Badlaav 2 · 25% rule');
+  const pp=pin(f,q.b0+2,8),on=f>=q.pct,st=f>=q.ham;
+  o+=PT(CX,330,34,'PF balance = 100%',{w:700,op:pp});
+  const w=800,x0=CX-400,y=440,wa=on?600:800;
+  o+=`<g opacity="${pp}"><rect x="${x0}" y="${y-50}" width="${w}" height="100" rx="20" fill="${PR.card}" stroke="${PR.line2}" stroke-width="2.5"/>`;
+  o+=`<rect x="${x0}" y="${y-50}" width="${wa}" height="100" rx="20" fill="${PR.good}" opacity=".85"/>`;
+  if(on)o+=`<rect x="${x0+600}" y="${y-50}" width="200" height="100" rx="20" fill="${st?PR.bad:PR.card2}" opacity="${pin(f,q.pct,6)}"/>`;
+  o+=`</g>`+PT(x0+300,y+14,36,on?'75% nikalo':'',{w:800,fill:'#08130F',op:pin(f,q.pct,6)})+PT(x0+700,y+14,36,on?'25%':'',{w:800,op:pin(f,q.pct,6)});
+  if(st)o+=PCARD(CX,620,800,120,pin(f,q.ham,8),PBADGE('lock',-330,0,PR.bad,30)+PT(-270,12,36,'25% rukega: retirement ke liye',{a:'start',w:700}),{h:120,state:'bad'});
+  o+=PT(CX,770,26,'Pension (EPS): job chhodne ke 36 mahine baad',{w:500,fill:PR.muted,op:pin(f,q.ham+8)});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Badlaav 3 · Claim speed');
+  o+=PCARD(CX,370,800,150,pin(f,q.c0+2,8),PBADGE('bolt',-330,0,PR.good,34)+PT(-270,-10,26,'AUTO-SETTLE LIMIT',{a:'start',w:600,fill:PR.muted,ls:3})+PT(-270,44,60,'Rs 5 lakh tak',{a:'start',w:900}),{h:150,on:f>=q.lakh&&f<q.din});
+  o+=PCARD(CX,560,800,130,pin(f,q.din-2,8),PBADGE('check',-330,0,PR.good,30)+PT(-270,0,26,'SETTLE HONE MEIN',{a:'start',w:600,fill:PR.muted,ls:3})+PT(-270,44,46,'3 din',{a:'start',w:900,fill:PR.good}),{h:130,state:'good',on:f>=q.din});
+  o+=PPILL(CX,750,'BIMARI · PADHAI · SHAADI · GHAR',pin(f,q.din+8),{size:26});
+  o+=PT(CX,830,26,'Kuch claim, sab nahi. Rules aur KYC apply',{w:500,fill:PR.muted,op:pin(f,q.din+14)});}
+ if(n=='end'){o+=PLABEL(CX,226,'Aaj ka check');
+  const rows=[['UAN: Aadhaar linked',q.aad],['PAN linked',q.pan],['Bank account seeded',q.bnk]];
+  rows.forEach((r,i)=>{o+=PCARD(CX,330+i*112,800,96,pin(f,r[1],8),PBADGE('check',-330,0,PR.good,28)+PT(-280,12,32,r[0],{a:'start',w:700}),{h:96});});
+  o+=PCARD(CX,690,800,104,pin(f,q.upi2,8),PBADGE('cross',-330,0,PR.bad,30)+PT(-280,12,32,'UPI PF link wala message: mat kholo',{a:'start',w:700,fill:PR.bad}),{h:104,state:'bad',on:f>=q.mat});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(2,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,880,800,170,pc,PT(-360,-34,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,34,60,f>=q.com+8?'PF'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,20,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:28}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD2(540,290,80,'PF ab *UPI* se?',f,-14,{step:2})+PHEAD2(540,386,52,'Abhi nahi. Ye 3 badlaav padho',f,-6,{step:2})+
+  PPILL(540,500,'EPFO UPDATE · 6 DEC 2026',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
