@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "guides": [
+  {
+   "slug": "instagram-reels-meta-ai-voice-translation-hindi-tamil",
+   "date": "2026-12-06",
+   "title": "Make your Hindi reel speak Tamil, Telugu or Bengali in your own voice (Meta AI translation)",
+   "lane": "Creator Guide",
+   "summary": "Instagram can dub your reel into another language with Meta AI, keeping the sound and tone of your own voice, with optional lip sync. It is free and you can listen before anything is published.",
+   "steps": [
+    {
+     "title": "Make sure your account is public",
+     "body": "Meta says voice translation on Instagram is for public accounts in countries where Meta AI is available, including India. Profile > Menu > Settings and privacy > Account privacy > Private account should be off. The rollout is gradual, so not every account sees it at the same time."
+    },
+    {
+     "title": "Upload the reel and stop on the share screen",
+     "body": "Tap + > Reel, choose your video, edit as usual and tap Next. Do not tap Share yet."
+    },
+    {
+     "title": "Turn on Translate voices with Meta AI",
+     "body": "On the share screen, turn on the toggle 'Translate voices with Meta AI'. If you do not see it, tap 'More options'."
+    },
+    {
+     "title": "Choose languages, lip sync and review",
+     "body": "Tap the translation settings link: pick the target languages (Hindi, English, Bengali, Tamil, Telugu, Marathi, Kannada; availability may vary) and turn on Lip sync if you want your mouth movements matched. Choose to preview and approve translations. When they are ready you get a notification: listen, then Publish or Discard. Your original reel stays as it is either way."
+    }
+   ],
+   "tip": "After publishing, your reel insights show views by language, so you can see which language is bringing new viewers.",
+   "caution": "Use it only on reels with your own voice. It is machine translation: listen to every translated version before publishing, especially names, numbers and prices. Viewers see a 'Translated with Meta AI' label and can switch to the original audio (three dots > Audio and language > Do not translate). Button names can differ slightly between app versions.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Instagram for Creators: Expanding translations to more languages (updated 16 Jan 2026)",
+     "url": "https://creators.instagram.com/blog/meta-ai-translations"
+    },
+    {
+     "title": "Meta Newsroom: Translate, dub and lip sync your reels between Hindi and English (9 Oct 2025)",
+     "url": "https://about.fb.com/news/2025/10/translate-dub-and-lip-sync-your-reels-between-hindi-and-english-now-on-instagram-and-facebook/"
+    },
+    {
+     "title": "Meta Newsroom: Instagram empowers creators to go global with local voice translations and fonts (updated 16 Jan 2026)",
+     "url": "https://about.fb.com/news/2025/11/instagram-empowers-creators-to-go-global-with-local-voice-translations-and-fonts/"
+    },
+    {
+     "title": "Digit: You can now dub your Facebook and Instagram Reels in different languages",
+     "url": "https://www.digit.in/news/apps/you-can-now-dub-your-facebook-and-instagram-reels-in-different-languages-heres-how.html"
+    },
+    {
+     "title": "Fonearena: Instagram now lets you dub your Reels in 6 Indian languages",
+     "url": "https://www.fonearena.com/blog/?p=473641"
+    }
+   ]
+  },
   {
    "slug": "whatsapp-two-step-verification-pin-otp-scam",
    "date": "2026-12-05",
