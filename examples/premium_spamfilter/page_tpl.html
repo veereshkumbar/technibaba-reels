@@ -1,0 +1,96 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "Spam filter check: block se kaam nahi chalega" (premium, tutorial 7 Dec 2026) =================
+ICONS.gear='<circle cx="0" cy="0" r="14"/><path d="M0,-38 V-26 M0,26 V38 M-38,0 H-26 M26,0 H38 M-27,-27 L-18,-18 M18,18 L27,27 M-27,27 L-18,18 M18,-18 L27,-27"/>';
+ICONS.dots='<circle cx="0" cy="-22" r="5"/><circle cx="0" cy="0" r="5"/><circle cx="0" cy="22" r="5"/>';
+ICONS.ban='<circle cx="0" cy="0" r="34"/><path d="M-24,-24 L24,24"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),blk:WF(0,'block'),phir:WF(0,'phir'),kyc:WF(0,'kyc'),
+ h1:F(1),kaam:WF(1,'kaam'),scam:WF(1,'scammer'),naya:WF(1,'naya'),spam:WF(1,'spam'),filt:WF(1,'filter'),
+ sh:F(2),pp:WF(2,'papa'),har:WF(2,'har'),utha:WF(2,'utha'),q3:F(3),
+ a0:F(4),app:WF(4,'app'),teen:WF(4,'teen'),set:WF(4,'settings'),
+ b0:F(5),cid:WF(5,'caller'),sam:WF(5,'samsung'),prot:WF(5,'protection'),
+ c0:F(6),fil:WF(6,'filter'),sam2:WF(6,'samsung'),blk2:WF(6,'block'),
+ e0:F(7),mark:WF(7,'mark'),nahi:WF(7,'nahi'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.h1+4,'tick'],[q.kaam,'pop'],[q.naya,'glitch'],[q.spam,'click'],
+ [q.sh+2,'blip'],[q.pp,'ding'],[q.har,'tick'],[q.q3+2,'blip'],
+ [q.app,'click'],[q.teen,'tick'],[q.set,'ding'],
+ [q.cid,'click'],[q.sam,'tick'],[q.prot,'ding'],
+ [q.fil,'click'],[q.sam2,'tick'],[q.blk2,'ding'],
+ [q.e0+4,'blip'],[q.mark,'tick'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function crumbs(y,list,f,a,step,hiIdx,hiF,lab){const ws=list.map(c=>tw(c,25,700)+34),tot=ws.reduce((s,w)=>s+w,0)+38*(list.length-1);let x=-tot/2,cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]??(a[0]+k*step)),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="60" rx="30" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,25,25,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?38:0);if(k<list.length-1)cr+=PARROW(x-34,16,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+function toggle(y,p,title,sub,on,brand,hl){return PCARD(CX,y,800,130,p,PT(-360,-6,36,title,{a:'start',w:700})+PT(-360,36,24,sub,{a:'start',w:500,fill:PR.muted})+PPILL(300,10,on?'ON':'OFF',1,{solid:on,size:28}),{h:130,state:on?'good':'',on:hl})}
+// blocked list: 4 rows of example numbers, crossed
+function blocked(y,p){let o=PT(-360,-84,24,'BLOCKED NUMBERS (EXAMPLE)',{a:'start',w:600,fill:PR.muted,ls:3});
+ ['+91 98XXX XX210','+91 70XXX XX884','+91 88XXX XX031'].forEach((n,k)=>{o+=PT(-360,-28+k*44,30,n,{a:'start',w:600,fill:PR.dim})+PT(360,-28+k*44,24,'Blocked',{a:'end',w:600,fill:PR.dim});});
+ o+=PT(-360,104,26,'... aur 17',{a:'start',w:500,fill:PR.dim});
+ return PCARD(CX,y,800,270,p,o,{h:270})}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Papa ka phone');
+  o+=blocked(380,pin(f,q.h1-8,8));
+  o+=PPILL(CX,555,'BLOCK = SIRF WAHI EK NUMBER',pin(f,q.kaam,8),{size:28,col:PR.bad});
+  const rp=pin(f,q.naya-2,8),ring=f>=q.naya?Math.sin((f-q.naya)*.9)*4:0;
+  o+=`<g transform="translate(${ring},0)">`+PCARD(CX,680,800,120,rp,PBADGE('call',-330,0,PR.bad,30)+PT(-270,-6,26,'Naya number, roz',{a:'start',w:600,fill:PR.muted})+PT(-270,36,36,'"KYC update karo..."',{a:'start',w:800,fill:PR.bad}),{h:120,state:'bad'})+`</g>`;
+  const on=f>=q.filt;
+  o+=PCARD(CX,845,800,130,pin(f,q.spam-2,8),PBADGE('shield',-330,0,on?PR.good:PR.text,30)+PT(-270,0,40,'Spam filter',{a:'start',w:800})+PT(-270,38,24,'phone ke andar, free',{a:'start',w:500,fill:PR.muted})+PPILL(270,10,on?'ON':'OFF',1,{solid:on,size:30}),{h:130,state:on?'good':'',on:on});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Papa ko, jo har anjaan',{a:'start',w:700})
+    +PT(-250,60,40,'call utha lete hain',{a:'start',w:700,fill:PR.bad}),{on:f>=q.pp});
+  o+=PPILL(CX,650,'PAPA · MUMMY · DADI · NANA',pin(f,q.har),{size:28});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'Filter *kahan* hai?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · Phone app');
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('call',-330,0,PR.text,30)+PT(-270,14,38,'Phone app (dialer)',{a:'start',w:700}),{h:130,on:f>=q.app&&f<q.teen});
+  o+=crumbs(570,['Phone','3 dots','Settings'],f,[q.app,q.teen,q.set],4,2,q.set+4,'PATH');
+  o+=PT(CX,720,26,f>=q.set?'Google Phone app aur Samsung Phone app, dono mein':'',{w:500,fill:PR.muted,op:pin(f,q.set+6)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · Caller ID');
+  o+=toggle(360,pin(f,q.b0+2,8),'Caller ID & spam','Google Phone app · aksar pehle se on',true,'',f>=q.cid&&f<q.sam);
+  const on=f>=q.prot+2;
+  o+=toggle(540,pin(f,q.sam-2,8),'Caller ID and spam protection','Samsung · switch on > Agree',on,'',f>=q.sam);
+  o+=PT(CX,690,26,'Naam alag, kaam same',{w:500,fill:PR.muted,op:pin(f,q.prot+8)});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · asli switch');
+  const g=f>=q.fil+4,s=f>=q.blk2+4;
+  o+=toggle(360,pin(f,q.c0+2,8),'Filter spam calls','Google Phone app',g,'',f>=q.fil&&f<q.sam2);
+  o+=toggle(540,pin(f,q.sam2-2,8),'Block spam and scam calls','Samsung · "Block all" chuno',s,'',f>=q.sam2);
+  o+=PPILL(CX,700,'YEHI ASLI FILTER HAI',pin(f,q.blk2+6),{size:30,col:PR.good});}
+ if(n=='end'){o+=PLABEL(CX,226,'Ab Papa ke phone pe');
+  const sil=f>=q.nahi;
+  o+=PCARD(CX,340,800,130,pin(f,q.e0+2),PBADGE('call',-330,0,sil?PR.dim:PR.bad,30)+PT(-270,-6,26,'Suspected spam',{a:'start',w:600,fill:PR.bad})+PT(-270,36,34,'+91 90XXX XX517',{a:'start',w:700,fill:sil?PR.dim:PR.text})+PT(360,14,28,sil?'Ring nahi':'',{a:'end',w:700,fill:PR.good}),{h:130,state:sil?'good':'bad'});
+  if(sil)o+=PSTRIKE(CX-270,370,CX+150,pin(f,q.nahi,8),PR.dim);
+  o+=PT(CX,460,26,'Call history mein dikhega, bajega nahi',{w:500,fill:PR.muted,op:pin(f,q.mark)});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,700,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'*20 number* block',f,-14,{step:2})+PHEAD(540,386,56,'Phir bhi roz naya call?',f,-6,{step:2})+
+  PPILL(540,500,'SPAM FILTER CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

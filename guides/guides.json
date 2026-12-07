@@ -1,6 +1,53 @@
 {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "guides": [
+  {
+   "slug": "spam-call-filter-papa-phone",
+   "date": "2026-12-07",
+   "title": "Blocked 20 numbers and the scam calls still come? Turn on your phone's spam filter",
+   "lane": "Tutorial",
+   "summary": "Blocking a number only stops that one number on your phone; scammers simply call from a new one. Your phone's built-in spam filter stops calls from numbers already marked as spam, for free, in about a minute.",
+   "steps": [
+    {
+     "title": "Open the Phone app settings",
+     "body": "Open the Phone (dialer) app, tap the three dots (More options) at the top right, then tap Settings. This works the same way in the Google Phone app (most Android phones, including Pixel, Motorola, OnePlus and others) and in the Samsung Phone app."
+    },
+    {
+     "title": "Turn on caller ID and spam",
+     "body": "Google Phone app: tap Caller ID and spam and make sure 'See caller ID and spam' is on (it is on by default). Samsung: tap 'Caller ID and spam protection', turn on the switch at the top, read the terms and tap Agree."
+    },
+    {
+     "title": "Turn on the actual filter",
+     "body": "Google Phone app: on the same Caller ID and spam screen, turn on 'Filter spam calls'. Filtered calls do not ring or show a missed-call notification, but they still appear in your call history. Samsung: turn on 'Block spam and scam calls' and choose 'Block all spam and scam calls' (or 'Only block high-risk scam calls' if you want less strict filtering)."
+    },
+    {
+     "title": "Report what still gets through",
+     "body": "A brand-new number that nobody has reported yet can still ring. After such a call, use Block/Report number in the call screen, and report it to TRAI through the TRAI DND app. TRAI says reports let operators trace and disconnect the number, which blocking alone cannot do."
+    }
+   ],
+   "tip": "On Pixel phones with automatic Call Screen there is no separate 'Filter spam calls' switch; spam blocking is one of the Call Screen options in the same Phone app settings. iPhone: Settings > Apps > Phone > Screen Unknown Callers > Silence sends every number not saved in contacts to voicemail, so use it only if Papa has saved important numbers (doctor, bank, family) as contacts. 'Ask Reason for Calling' is a softer option.",
+   "caution": "No filter catches everything. Never share an OTP, PIN or screen with a caller, even if the number looks genuine. If money is lost, call 1930 or report at cybercrime.gov.in immediately.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Google Phone app Help: Use caller ID and spam protection",
+     "url": "https://support.google.com/phoneapp/answer/3459196?hl=en"
+    },
+    {
+     "title": "Samsung: Block spam calls with Smart Call on your Galaxy phone",
+     "url": "https://www.samsung.com/us/support/answer/ANS10003438/"
+    },
+    {
+     "title": "Business Standard: Blocking a number won't stop spam calls, report via DND app: TRAI",
+     "url": "https://www.business-standard.com/india-news/blocking-a-number-won-t-stop-spam-calls-report-via-dnd-app-trai-125112400844_1.html"
+    },
+    {
+     "title": "Apple Support: Manage unknown callers on iPhone",
+     "url": "https://support.apple.com/111106"
+    }
+   ]
+  },
   {
    "slug": "instagram-reels-meta-ai-voice-translation-hindi-tamil",
    "date": "2026-12-06",
