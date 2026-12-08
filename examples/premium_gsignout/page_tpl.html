@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "Google Your devices: chori wala phone sign out" (premium, tutorial 8 Dec 2026) =================
+ICONS.gear='<circle cx="0" cy="0" r="14"/><path d="M0,-38 V-26 M0,26 V38 M-38,0 H-26 M26,0 H38 M-27,-27 L-18,-18 M18,18 L27,27 M-27,27 L-18,18 M18,-18 L27,-27"/>';
+ICONS.out='<path d="M-6,-30 H-30 V30 H-6"/><path d="M-12,0 H30 M16,-14 L30,0 L16,14"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),chori:WF(0,'chori'),gmail:WF(0,'gmail'),logged:WF(0,'logged'),
+ h1:F(1),naya:WF(1,'naya'),kaafi:WF(1,'kaafi'),goo:WF(1,'google'),sign:WF(1,'sign'),
+ sh:F(2),dost:WF(2,'dost'),chori2:WF(2,'chori'),q3:F(3),
+ a0:F(4),set:WF(4,'settings'),g4:WF(4,'google'),man:WF(4,'manage'),
+ b0:F(5),sec:WF(5,'security'),your:WF(5,'your'),man2:WF(5,'manage'),
+ c0:F(6),chori3:WF(6,'chori'),exch:WF(6,'exchange'),so:WF(6,'sign'),
+ e0:F(7),chor:WF(7,'chor'),nahi:WF(7,'nahi'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.h1+4,'tick'],[q.kaafi,'pop'],[q.goo,'click'],
+ [q.sh+2,'blip'],[q.dost,'ding'],[q.chori2,'tick'],[q.q3+2,'blip'],
+ [q.set,'click'],[q.g4,'tick'],[q.man,'ding'],
+ [q.sec,'click'],[q.your,'tick'],[q.man2,'ding'],
+ [q.chori3,'click'],[q.exch,'tick'],[q.so,'ding'],
+ [q.e0+4,'blip'],[q.chor,'tick'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function crumbs(y,list,f,a,step,hiIdx,hiF,lab){const ws=list.map(c=>tw(c,25,700)+34),tot=ws.reduce((s,w)=>s+w,0)+38*(list.length-1);let x=-tot/2,cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]??(a[0]+k*step)),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="60" rx="30" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,25,25,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?38:0);if(k<list.length-1)cr+=PARROW(x-34,16,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+// a device row: name, sub, status pill
+function dev(y,p,name,sub,status,state,hl){const col=state=='bad'?PR.bad:state=='good'?PR.good:PR.text;
+ return PCARD(CX,y,800,120,p,PBADGE('phone',-330,0,col,30)+PT(-270,-6,34,name,{a:'start',w:700})+PT(-270,34,24,sub,{a:'start',w:500,fill:PR.muted})+(status?PPILL(285,8,status,1,{size:26,col:state=='good'?PR.good:state=='bad'?PR.bad:PR.line2,solid:state=='good'}):''),{h:120,state:state||'',on:hl})}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Your devices (example)');
+  const out=f>=q.sign+4;
+  o+=dev(350,pin(f,q.h1-8,8),'Purana phone','Chori hua · 12 din pehle',out?'Sign out':'Signed in',out?'good':'bad',out);
+  o+=dev(490,pin(f,q.h1-4,8),'Naya phone','This device','',null,false);
+  o+=PPILL(CX,630,'NAYA SIM ≠ SIGN OUT',pin(f,q.kaafi,8),{size:30,col:PR.bad});
+  o+=PCARD(CX,790,800,150,pin(f,q.goo-2,8),PBADGE('out',-330,0,out?PR.good:PR.text,32)+PT(-270,-10,40,'Google se sign out',{a:'start',w:800})+PT(-270,36,24,'phone se nahi, account se',{a:'start',w:500,fill:PR.muted}),{h:150,state:out?'good':'',on:out});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Us dost ko, jiska phone',{a:'start',w:700})
+    +PT(-250,60,40,'kabhi chori hua tha',{a:'start',w:700,fill:PR.bad}),{on:f>=q.dost});
+  o+=PPILL(CX,650,'CHORI · KHOYA · EXCHANGE',pin(f,q.chori2),{size:28});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'Sign out *kahan* se?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · Google account');
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('gear',-330,0,PR.text,30)+PT(-270,14,38,'Phone ki Settings',{a:'start',w:700}),{h:130,on:f>=q.set&&f<q.man});
+  o+=crumbs(570,['Settings','Google','Manage account'],f,[q.set,q.g4,q.man],4,2,q.man+4,'PATH');
+  o+=PT(CX,720,26,'Ya: Google app > photo > Manage your Google Account',{w:500,fill:PR.muted,op:pin(f,q.man+6)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · Your devices');
+  o+=crumbs(380,['Security','Your devices','Manage all'],f,[q.sec,q.your,q.man2],4,2,q.man2+4,'PATH');
+  o+=PT(CX,530,26,'Tab ka naam: Security ya Security & sign-in',{w:500,fill:PR.muted,op:pin(f,q.your)});
+  o+=PPILL(CX,640,'SAB PHONE, LAPTOP KI LIST',pin(f,q.man2+4),{size:30,col:PR.good});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · Sign out');
+  const done=f>=q.so+4;
+  o+=dev(350,pin(f,q.c0+2,8),'Purana phone','Chori / khoya / exchange',done?'Signed out':'Signed in',done?'good':'bad',f>=q.chori3&&!done);
+  o+=dev(490,pin(f,q.exch-2,8),'Naya phone','This device','',null,false);
+  o+=PCARD(CX,650,800,120,pin(f,q.so-8,8),PBADGE('out',-330,0,done?PR.good:PR.text,30)+PT(-270,14,38,'Sign out',{a:'start',w:800})+PPILL(270,8,'TAP',1,{solid:f>=q.so,size:28}),{h:120,on:f>=q.so});
+  o+=PT(CX,770,26,'Ek naam do baar dikhe? Dono se sign out',{w:500,fill:PR.muted,op:pin(f,q.so+10)});}
+ if(n=='end'){o+=PLABEL(CX,226,'Ab chor ke haath mein');
+  const sil=f>=q.nahi;
+  o+=PCARD(CX,340,800,130,pin(f,q.e0+2),PBADGE('user',-330,0,sil?PR.dim:PR.bad,30)+PT(-270,-6,26,'Purana phone',{a:'start',w:600,fill:PR.muted})+PT(-270,36,34,'Gmail · Photos · Drive',{a:'start',w:700,fill:sil?PR.dim:PR.text})+PT(360,14,28,sil?'Band':'',{a:'end',w:700,fill:PR.good}),{h:130,state:sil?'good':'bad'});
+  if(sil)o+=PSTRIKE(CX-270,370,CX+130,pin(f,q.nahi,8),PR.dim);
+  o+=PT(CX,460,26,'Dobara password ke bina nahi khulega',{w:500,fill:PR.muted,op:pin(f,q.chor)});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,700,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'*Chori* wala phone',f,-14,{step:2})+PHEAD(540,386,56,'Gmail abhi bhi khula?',f,-6,{step:2})+
+  PPILL(540,500,'GOOGLE SIGN-OUT CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

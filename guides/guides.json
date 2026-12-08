@@ -1,6 +1,49 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "guides": [
+  {
+   "slug": "google-account-your-devices-sign-out-stolen-phone",
+   "date": "2026-12-08",
+   "title": "Phone stolen or exchanged? Sign it out of your Google account in 3 steps",
+   "lane": "Tutorial",
+   "summary": "A new phone and a new SIM do not remove your old phone from your Google account. Until you sign it out, Gmail, Photos and Drive can stay open on it. Check the device list and sign out the old phone.",
+   "steps": [
+    {
+     "title": "Open your Google account",
+     "body": "On Android: Settings > Google > Manage your Google Account. Or open the Google app, tap your profile photo, then Manage your Google Account. On a computer: myaccount.google.com."
+    },
+    {
+     "title": "Open the device list",
+     "body": "Tap the Security tab (on newer versions it is called Security & sign-in). Scroll to Your devices and tap Manage all devices. You will see every phone, tablet and computer signed in to this account."
+    },
+    {
+     "title": "Sign out the old phone",
+     "body": "Tap the phone that was stolen, lost, sold or exchanged, then tap Sign out. It now shows Signed out. If the same name appears more than once, sign out of every entry with that name."
+    }
+   ],
+   "tip": "Do this for each Google account on the phone (yours and the family account you set up for Papa or Mummy). Before you sell or exchange a phone, sign out of Google on the phone first, then factory reset it.",
+   "caution": "Signing out ends Google access on that device; it does not erase the phone. For a stolen phone also lock or erase it with Find My Device (android.com/find), block the SIM with your operator, and report the theft on CEIR (sancharsaathi.gov.in). A device you reset can still appear in the list; signing it out is safe.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Google Account Help: See devices with account access",
+     "url": "https://support.google.com/accounts/answer/3067630?hl=en"
+    },
+    {
+     "title": "PCWorld: Is a hacker logged into your Google account? Here's how to find out",
+     "url": "https://www.pcworld.com/article/2647663/is-a-hacker-logged-into-your-google-account-heres-how-to-find-out.html"
+    },
+    {
+     "title": "Notebookcheck: The phone you sold is still signed in to your accounts",
+     "url": "https://www.notebookcheck.net/The-phone-you-sold-is-still-signed-in-to-your-accounts.1388632.0.html"
+    },
+    {
+     "title": "India TV: Selling your old smartphone? Steps to protect your personal data",
+     "url": "https://www.indiatvnews.com/technology/news/selling-your-old-smartphone-follow-these-important-steps-to-protect-your-personal-data-2026-06-03-1043526"
+    }
+   ]
+  },
   {
    "slug": "spam-call-filter-papa-phone",
    "date": "2026-12-07",
