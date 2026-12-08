@@ -1,0 +1,97 @@
+{
+ "episode": 0,
+ "title": "What is DSA? Explained with Mummy's Kitchen",
+ "short_title": "What is DSA?",
+ "level": 0,
+ "voices": {"b": ["hm_psi", "en-us", 1.0, 1.0, 1.0], "c": ["hm_omega", "en-us", 1.1, 1.22, 1.06]},
+ "links": [
+  {"n": 1, "title": "Two Sum", "level": "Easy", "url": "https://leetcode.com/problems/two-sum/"},
+  {"n": 217, "title": "Contains Duplicate", "level": "Easy", "url": "https://leetcode.com/problems/contains-duplicate/"},
+  {"n": 704, "title": "Binary Search", "level": "Easy", "url": "https://leetcode.com/problems/binary-search/"}
+ ],
+ "scenes": [
+  {"id": "hook", "chip": "EPISODE 0", "head": "What is DSA?",
+   "sfx": [["shelf", "pop"], ["mummy", "pop"], ["five", "pop"], ["heap", "thud"], ["angry", "blip"], ["dsa", "ding"]],
+   "lines": [
+    {"who": "b", "tts": "Namaste friends! I am Techni Baba. Quick question for you.", "cap": "Quick *question*!", "pose": "wave", "expr": "happy", "big": 1},
+    {"who": "b", "tts": "Your mummy says, beta, bring me the turmeric. How long does it take you to find it?", "cap": "Find the *turmeric*", "pose": "explain", "expr": "explaining", "cues": {"shelf": 0, "mummy": 2}, "bubble": ["m", "Beta, bring me the turmeric!"]},
+    {"who": "c", "tts": "Five seconds, Baba! It is on the second shelf, in the yellow jar.", "cap": "*5 seconds*!", "pose": "idle", "expr": "happy", "cues": {"five": 0}, "bubble": ["c", "Five seconds, Baba!"]},
+    {"who": "b", "tts": "Five seconds. Now imagine the same kitchen, but every jar is thrown on the floor in one big heap. Now how long?", "cap": "Same jars, in a *heap*", "pose": "point", "expr": "smug", "cues": {"heap": "but"}},
+    {"who": "c", "tts": "Oh no! Maybe ten minutes. And mummy will be angry!", "cap": "Maybe *10 minutes*", "pose": "idle", "expr": "shocked", "cues": {"angry": "angry"}, "bubble": ["c", "Ten minutes?! Mummy will shout!"]},
+    {"who": "b", "tts": "Exactly! The kitchen is the same. The jars are the same. Only the arrangement changed. And that, my friend, is the secret of DSA.", "cap": "Arrangement is the *secret*", "pose": "up", "expr": "happy", "big": 1, "cues": {"dsa": "DSA"}}
+   ]},
+  {"id": "promise", "chip": "THE PROMISE", "head": "DSA made easy",
+   "sfx": [["title", "pop"], ["insta", "pop"], ["google", "pop"], ["zomato", "pop"]],
+   "lines": [
+    {"who": "b", "tts": "DSA sounds like a big scary name. But today you will see that it is not scary at all.", "cap": "Not *scary* at all", "pose": "talk", "expr": "explaining", "cues": {"title": 0}},
+    {"who": "b", "tts": "This is Episode Zero of our series, made so easy that even a fifth grader can follow. By the end, you can teach it to your little brother or sister.", "cap": "Easy for *everyone*", "pose": "explain", "expr": "happy", "cues": {"grader": "grader"}},
+    {"who": "b", "tts": "Because every app you use, Instagram, Google, Zomato, is just a very big kitchen. And DSA is how they keep it tidy.", "cap": "Every app is a *kitchen*", "pose": "point", "expr": "explaining", "cues": {"insta": "Instagram", "google": "Google", "zomato": "Zomato"}}
+   ]},
+  {"id": "messy", "chip": "STEP 1: GHAR", "head": "The messy heap",
+   "sfx": [["jars", "thud"], ["found", "ding"], ["hundred", "pop"]],
+   "lines": [
+    {"who": "b", "tts": "Let us go back to mummy's kitchen. First, the messy heap. Here are twelve jars, all mixed up.", "cap": "The messy *heap*", "pose": "explain", "expr": "explaining", "cues": {"jars": "twelve"}},
+    {"who": "b", "tts": "To find the turmeric, you pick up one jar and check. Not this one. Next. Not this one. Next.", "cap": "Check *one by one*", "pose": "count", "expr": "neutral", "cues": {"start": "pick"}},
+    {"who": "b", "tts": "Twelve jars, twelve checks, and the turmeric was the very last one!", "cap": "*12 jars*, 12 checks", "pose": "blown", "expr": "shocked", "big": 1, "cues": {"found": "turmeric"}},
+    {"who": "b", "tts": "If the heap had a hundred jars, you might need a hundred checks. Remember this. More jars means more steps.", "cap": "More jars, more *steps*", "pose": "point", "expr": "explaining", "cues": {"hundred": "hundred"}}
+   ]},
+  {"id": "shelf", "chip": "STEP 1: GHAR", "head": "Mummy's smart shelf",
+   "sfx": [["spices", "pop"], ["pulses", "pop"], ["oils", "pop"], ["find", "ding"], ["versus", "pop"]],
+   "lines": [
+    {"who": "b", "tts": "Now look at mummy's organised shelf. Every jar has a label. Every shelf has a name. Spices. Pulses. Oils.", "cap": "Labels and *shelves*", "pose": "explain", "expr": "happy", "cues": {"spices": "Spices", "pulses": "Pulses", "oils": "Oils"}},
+    {"who": "b", "tts": "Turmeric? Spices shelf, second jar. One look, and done!", "cap": "Just *one* step", "pose": "thumb", "expr": "happy", "big": 1, "cues": {"find": "Turmeric"}},
+    {"who": "b", "tts": "Same kitchen, same jars. But one step instead of twelve. That is the power of arranging things well.", "cap": "*1 step* instead of 12", "pose": "up", "expr": "smug", "cues": {"versus": "But"}}
+   ]},
+  {"id": "play", "chip": "STEP 2: PLAY", "head": "Chotu helps mummy",
+   "sfx": [["chilli", "pop"], ["anywhere", "pop"], ["meter", "blip"], ["lost", "pop"]],
+   "lines": [
+    {"who": "b", "tts": "Now Chotu wants to help mummy. He buys a new jar of chilli powder. Where will he keep it?", "cap": "Where to keep the *chilli*?", "pose": "explain", "expr": "explaining", "cues": {"chilli": "chilli"}},
+    {"who": "c", "tts": "Anywhere there is space, Baba! Top shelf, bottom shelf, who cares!", "cap": "*Anywhere*!", "pose": "idle", "expr": "confused", "cues": {"anywhere": 0}, "bubble": ["c", "Anywhere there is space!"]},
+    {"who": "b", "tts": "Uh oh! My laptop is beeping. The Galti Meter is going up!", "cap": "*Galti* Meter!", "pose": "blown", "expr": "shocked", "big": 1, "cues": {"meter": "Galti"}},
+    {"who": "b", "tts": "Tomorrow, nobody can find the chilli powder. Not mummy, not Chotu, not even me. Storing things is not enough. You must store them in a smart way.", "cap": "Store in a *smart* way", "pose": "point", "expr": "explaining", "cues": {"lost": "Tomorrow"}}
+   ]},
+  {"id": "naam", "chip": "STEP 3: NAAM", "head": "Now the proper names",
+   "sfx": [["ds", "pop"], ["shelf2", "pop"], ["algo", "pop"], ["maggi", "pop"], ["plus", "pop"], ["dsa", "ding"]],
+   "lines": [
+    {"who": "b", "tts": "Now let us give names to these ideas. The smart way of arranging things is called a Data Structure.", "cap": "Smart arrangement = *Data Structure*", "pose": "explain", "expr": "explaining", "cues": {"ds": "Data"}},
+    {"who": "b", "tts": "Data means the things you keep. Structure means how you arrange them. In our kitchen, the shelf is the data structure.", "cap": "The *shelf* is the structure", "pose": "point", "expr": "happy", "cues": {"shelf2": "shelf"}},
+    {"who": "b", "tts": "The smart way of finding, adding or removing things is called an Algorithm. It is just a list of steps, like a Maggi recipe.", "cap": "Steps to use it = *Algorithm*", "pose": "talk", "expr": "explaining", "cues": {"algo": "Algorithm", "maggi": "Maggi"}},
+    {"who": "b", "tts": "So remember: a Data Structure is the shelf. An Algorithm is the way you use the shelf. Shelf plus steps. That is DSA!", "cap": "Shelf + steps = *DSA*", "pose": "up", "expr": "happy", "big": 1, "cues": {"plus": "plus", "dsa": "DSA"}}
+   ]},
+  {"id": "computer", "chip": "STEP 4: COMPUTER", "head": "Inside the computer",
+   "sfx": [["boxes", "pop"], ["code", "type"], ["fill0", "pop"], ["fill1", "pop"], ["fill2", "pop"], ["walk", "tick"], ["jump", "ding"]],
+   "lines": [
+    {"who": "b", "tts": "Does a computer have a kitchen? Yes! It is called memory. Imagine a long row of tiny boxes, and every box has a number on it.", "cap": "Memory = *boxes*", "pose": "explain", "expr": "explaining", "cues": {"boxes": "Imagine"}},
+    {"who": "b", "tts": "Here is a tiny Python list, with three spices. Salt, turmeric and chilli. Python puts them into boxes numbered zero, one and two.", "cap": "Boxes *0, 1, 2*", "pose": "point", "expr": "happy", "cues": {"code": "Here", "fill0": "Salt", "fill1": "turmeric", "fill2": "chilli"}},
+    {"who": "b", "tts": "To find turmeric, the computer can check box by box. With a million boxes, that is very slow.", "cap": "Box by box is *slow*", "pose": "count", "expr": "sideeye", "cues": {"walk": "check", "million": "million"}},
+    {"who": "b", "tts": "But if it knows the box number, it jumps straight there. Box one. Instant!", "cap": "Jump to box *1*", "pose": "thumb", "expr": "happy", "big": 1, "cues": {"jump": "jumps"}},
+    {"who": "b", "tts": "Same idea as the kitchen. How you arrange things decides how fast you find them.", "cap": "Arrangement = *speed*", "pose": "up", "expr": "smug"}
+   ]},
+  {"id": "quiz", "chip": "STEP 5: CHECK", "head": "Quick quiz",
+   "sfx": [["q", "riser"], ["a", "pop"], ["b", "pop"], ["c", "pop"], ["answer", "ding"]],
+   "lines": [
+    {"who": "b", "tts": "Quick quiz time! You can pause the video. Mummy has one hundred jars in a heap. In the worst case, how many jars will you check to find the turmeric?", "cap": "Quiz *time*!", "pose": "explain", "expr": "explaining", "cues": {"q": 0}},
+    {"who": "b", "tts": "Is it A, one jar? B, fifty jars? Or C, one hundred jars? You have five seconds. Go!", "cap": "Pick *A, B or C*", "pose": "count", "expr": "smug", "cues": {"a": "A", "b": "B", "c": "C", "go": "Go"}, "gap_after": 5.2},
+    {"who": "b", "tts": "The answer is C, one hundred. In the worst case, the turmeric is the very last jar. Did you get it right? Tell me in the comments!", "cap": "Answer: *100*", "pose": "thumb", "expr": "happy", "big": 1, "cues": {"answer": 0}}
+   ]},
+  {"id": "recap", "chip": "RECAP", "head": "Three lines to remember",
+   "sfx": [["r1", "ding"], ["r2", "ding"], ["r3", "ding"]],
+   "lines": [
+    {"who": "b", "tts": "Let us recap in three lines. One. How you arrange things decides how fast you find them.", "cap": "*Arrangement* = speed", "pose": "count", "expr": "explaining", "cues": {"r1": "One"}},
+    {"who": "b", "tts": "Two. The smart arrangement is called a Data Structure.", "cap": "Arrangement = *Data Structure*", "pose": "point", "expr": "happy", "cues": {"r2": "Two"}},
+    {"who": "b", "tts": "Three. The steps you follow to use it are called an Algorithm.", "cap": "Steps = *Algorithm*", "pose": "point", "expr": "happy", "cues": {"r3": "Three"}}
+   ]},
+  {"id": "practice", "chip": "PRACTICE", "head": "Your homework",
+   "sfx": [["card", "pop"], ["p1", "pop"], ["p2", "pop"], ["p3", "pop"]],
+   "lines": [
+    {"who": "b", "tts": "Now the fun part! Open the description of this video. I have put three LeetCode problems there, easiest first.", "cap": "Solve them in the *description*", "pose": "point", "expr": "happy", "big": 1, "cues": {"card": "description", "p1": "three", "p2": "easiest", "p3": "first"}},
+    {"who": "b", "tts": "Try them one by one. Do not worry if you get stuck. Everyone gets stuck. That is how we learn.", "cap": "Everyone gets *stuck*", "pose": "explain", "expr": "happy"}
+   ]},
+  {"id": "outro", "chip": "SEE YOU TOMORROW", "head": "Next: Memory",
+   "sfx": [["tomorrow", "pop"], ["sub", "ding"]],
+   "lines": [
+    {"who": "b", "tts": "Tomorrow, we will open the computer's kitchen and look inside memory. What if the boxes had no numbers? Come back and find out.", "cap": "Tomorrow: *Memory*", "pose": "explain", "expr": "smug", "cues": {"tomorrow": 0}},
+    {"who": "b", "tts": "If you liked this, press subscribe, so you never miss an episode. See you tomorrow. Namaste!", "cap": "Press *Subscribe*", "pose": "wave", "expr": "happy", "big": 1, "cues": {"sub": "subscribe", "bye": "Namaste"}}
+   ]}
+ ]
+}
