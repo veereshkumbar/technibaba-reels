@@ -1,0 +1,121 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "10 pe lagi, phir bhi MISS?" ISSF World Cup Final, women's 25m pistol final hit rule (plain split layout, old look, 8 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',DARK='#1b1d2a',PAPER='#f4f1e8';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const myth=(x,y,p,a,b)=>p<=0?'':box(x,y,820,150,'#fff',p,T(-380,-12,34,a,{a:'start',w:800,fill:GREY})+T(-380,46,46,b,{a:'start',fill:BLUE}),{rot:-1.2});
+// pistol target: rings 1..10, black aiming area 7-10; shot hole at (dx,dy) in target units (R = 1)
+const target=(x,y,R,p,o={})=>{if(p<=0)return '';let s=`<g transform="translate(${x},${y}) scale(${Math.min(1.08,p)})"><circle r="${R+14}" fill="#000" opacity=".18" cx="6" cy="10"/>`;
+ for(let k=1;k<=10;k++){const r=R*(11-k)/10,blk=k>=7;s+=`<circle r="${r}" fill="${blk?DARK:PAPER}" stroke="${blk?'#cfd3e6':INK}" stroke-width="${k==1?6:2.5}"/>`;
+  if(k<=8&&k>=5)s+=T(0,-r+R*.075,R*.07,k,{fill:blk?'#cfd3e6':INK,w:800})}
+ s+=`<circle r="${R*.1}" fill="none" stroke="${o.ring10||'#cfd3e6'}" stroke-width="${o.ring10?6:2.5}"/>`;
+ if(o.sens){const ps=clamp(o.sens);[[-1.12,-1.12],[1.12,-1.12],[-1.12,1.12],[1.12,1.12]].forEach(([a,b],k)=>{const sx=a*R,sy=b*R;
+   s+=`<g opacity="${clamp(ps*4-k)}"><rect x="${sx-24}" y="${sy-24}" width="48" height="48" rx="10" fill="${BLUE}" stroke="${INK}" stroke-width="5"/><circle cx="${sx}" cy="${sy}" r="9" fill="#fff"/></g>`;
+   if(o.waves>0&&o.hole)s+=`<line x1="${sx}" y1="${sy}" x2="${sx+(o.hole[0]*R-sx)*clamp(o.waves)}" y2="${sy+(o.hole[1]*R-sy)*clamp(o.waves)}" stroke="${YEL}" stroke-width="6" stroke-dasharray="14 10"/>`})}
+ if(o.hole){const [hx,hy]=o.hole,hp=o.hp==null?1:clamp(o.hp);s+=`<g opacity="${hp}"><circle cx="${hx*R}" cy="${hy*R}" r="${R*.045+4}" fill="#fff" stroke="${o.hc||RD}" stroke-width="5"/><circle cx="${hx*R}" cy="${hy*R}" r="${R*.02}" fill="${INK}"/></g>`;
+  if(o.lab)s+=`<g opacity="${hp}"><line x1="${hx*R}" y1="${hy*R}" x2="${R*.62}" y2="${-R*.55}" stroke="${o.hc||RD}" stroke-width="5"/><rect x="${R*.5}" y="${-R*.55-46}" width="${o.lab.length*30+40}" height="64" rx="16" fill="${o.hc||RD}" stroke="${INK}" stroke-width="4"/>`+T(R*.5+20,-R*.55-2,40,o.lab,{a:'start',font:'Mono',w:700,fill:'#fff'})+`</g>`}
+ return s+`</g>`};
+// decimal ruler for the 10 ring: 10.0 .. 10.9, red below 10.2
+const ruler=(x,y,p,f,o={})=>{if(p<=0)return '';let s=`<g transform="translate(${x},${y}) scale(${Math.min(1.06,p)})">`;const w=78;
+ for(let k=0;k<10;k++){const pk=clamp((f-o.f0-k*2)/6),miss=k<2,on=o.col;s+=`<g opacity="${pk}"><rect x="${-5*w+k*w}" y="-50" width="${w-6}" height="100" rx="12" fill="${on?(miss?RD:MINT):'#fff'}" stroke="${INK}" stroke-width="4"/>`+T(-5*w+k*w+(w-6)/2,14,28,'10.'+k,{font:'Mono',w:700,fill:on&&miss?'#fff':INK})+`</g>`}
+ if(o.col){s+=T(-5*w+w,104,34,'MISS',{fill:RD})+T(-5*w+6*w,104,34,'HIT',{fill:MD})}
+ return s+`</g>`};
+const eye=(x,y,s,p)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><path d="M-70,0 Q0,-58 70,0 Q0,58 -70,0 z" fill="#fff" stroke="${INK}" stroke-width="6"/><circle r="24" fill="${BLUE}" stroke="${INK}" stroke-width="5"/><circle r="10" fill="${INK}"/></g>`;
+
+// Facts: ISSF World Cup Final, Rome (3-8 Dec 2026): women's 25m pistol final, Simranpreet Kaur Brar silver with 35 hits; gold Xiao Jiaruixuan (CHN) 41, bronze Doreen Vennekamp (GER) 32;
+// Simranpreet and Esha Singh level on 20 hits, three shoot-offs (IANS via ianslive.in, 8 Dec; myKhel 8 Dec; AIR News 7 Dec).
+// Final scoring: women's 25m pistol final, score >= 10.2 = hit, < 10.2 = miss (SIUS 'Conduct finals ISSF 25m'; ESPN Paris 2024 report). 10 ring = 10.0-10.9 with decimal scoring, needs electronic scoring (Scopos).
+// Electronic targets locate the shot by triangulation: microphone arrays or infrared lasers (Wikipedia: Electronic scoring system).
+const q={c0:F(1),miss1:WF(1,'miss'),kaafi:WF(1,'kaafi'),
+ m0:F(2),hit2:WF(2,'hit'),t102:WF(2,'102'),upar:WF(2,'upar'),
+ s0:F(3),dost:WF(3,'dost'),perf:WF(3,'perfect'),
+ h0:F(4),rome:WF(4,'rome'),simr:WF(4,'simranpreet'),silv:WF(4,'silver'),n35:WF(4,'35'),
+ a0:F(5),a102:WF(5,'102'),aankh:WF(5,'aankh'),
+ e0:F(6),elec:WF(6,'electronic'),mic:WF(6,'mic'),goli:WF(6,'goli'),
+ r0:F(7),hisse:WF(7,'hisse'),r101:WF(7,'101'),
+ z0:F(8),zye:WF(8,'ye'),zs:WF(8,'sahi')};
+[[q.c0+4,'pop'],[q.kaafi,'blip'],
+ [q.m0+3,'swish'],[q.hit2,'tick'],[q.upar,'ding'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.perf,'glitch'],[q.perf+16,'ding'],
+ [q.h0+3,'pop'],[q.rome,'tick'],[q.simr,'tick'],[q.n35,'cash'],
+ [q.a0+3,'swish'],[q.a102,'tick'],[q.aankh,'blip'],
+ [q.e0+3,'pop'],[q.elec,'tick'],[q.mic,'blip'],[q.goli,'ding'],
+ [q.r0+3,'swish'],[q.hisse,'tick'],[q.r101,'crack'],
+ [q.z0+3,'pop'],[q.zs,'type'],[q.zs+8,'type']].forEach(([f,t])=>sfx(f,t));
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||n=='claim'){o+=head(0,'25m PISTOL FINAL',YEL,'#eef4ff');
+  if(f<q.c0){o+=target(540,560,330,pop(f,F(0)+3,9),{hole:[.07,-.05],lab:'10.1',ring10:YEL});}
+  else if(f<q.m0){
+   o+=myth(540,380,pop(f,q.c0+2,8),'Aam soch:','"10 lagi = perfect"');
+   if(f>=q.miss1)o+=cross(900,380,1.1,pop(f,q.miss1,7));
+   o+=target(540,660,170,pop(f,q.c0+6,8),{hole:[.07,-.05],ring10:YEL});
+   if(f>=q.miss1)o+=stamp(540,880,'10.1 = MISS',pop(f,q.miss1,8),RD,-4,64);
+  } else {
+   o+=T(540,340,46,'FINAL MEIN HAR GOLI:',{fill:NAVY});
+   o+=box(540,500,820,150,MINT,pop(f,q.m0+6,8),T(-370,18,52,'10.2 ya upar',{a:'start',font:'Mono',w:700})+T(370,18,52,'HIT = 1',{a:'end'}),{rot:-1});
+   o+=box(540,680,820,150,'#fff',pop(f,q.m0+14,8),T(-370,18,52,'Neeche (10.1 bhi)',{a:'start',font:'Mono',w:700,fill:RD})+T(370,18,52,'0',{a:'end',fill:RD}),{rot:1});
+   if(f>=q.t102)o+=stamp(540,880,'HIT = 10.2+',pop(f,q.t102,8),YEL,-3,64);}}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,840,170,'#fff',pop(f,q.s0+3,9),T(-390,-10,40,'Woh dost jo bole:',{a:'start'})+T(-390,52,50,'"10 LAGA TOH PERFECT"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.perf)o+=cross(900,300,1.1,pop(f,q.perf,7));
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,640,1.6,pb)+stamp(540,830,'BHEJO',pb,MD,-6,60)}}
+ if(n=='how'){
+  if(f<q.a0){o+=head(1,'KAL: ROME, ISSF FINAL',BLUE,'#eef4ff');
+   o+=board(540,370,1,pop(f,q.h0+3,9),"WOMEN'S 25m PISTOL FINAL",[['Gold · China','41'],['Silver · SIMRANPREET','35',MINT],['Bronze · Germany','32']],{rp:[pop(f,q.rome,6),pop(f,q.simr,6),pop(f,q.silv,6)]});
+   if(f>=q.n35)o+=stamp(540,820,'SILVER · 35 HIT',pop(f,q.n35,8),YEL,-3,60);}
+  else {o+=head(2,'10.1 vs 10.2',BLUE,'#fff7e6');
+   o+=target(330,520,170,pop(f,q.a0+3,8),{hole:[.07,-.05],hc:RD,ring10:YEL});
+   o+=target(750,520,170,pop(f,q.a0+8,8),{hole:[.045,-.04],hc:MD,ring10:YEL});
+   if(f>=q.a102){o+=T(330,760,54,'10.1',{font:'Mono',w:700,fill:RD})+T(750,760,54,'10.2',{font:'Mono',w:700,fill:MD})}
+   if(f>=q.aankh)o+=eye(540,520,1,pop(f,q.aankh,8))+stamp(540,880,'AANKH SE?',pop(f,q.aankh,8),BLUE,-3,60);}}
+ if(n=='end'){
+  if(f<q.r0){o+=head(3,'ELECTRONIC TARGET',BLUE,'#eef4ff');
+   o+=target(540,520,215,pop(f,q.e0+3,9),{hole:[.045,-.04],hc:MD,sens:(f-q.mic)/12,waves:(f-q.mic-12)/14,ring10:YEL});
+   if(f>=q.mic)o+=T(540,830,40,'MIC YA LASER = SENSOR',{fill:NAVY,extra:`opacity="${clamp(pop(f,q.mic,8))}"`});
+   if(f>=q.goli)o+=stamp(540,895,'10.2 · HIT',pop(f,q.goli,8),MD,-3,54);}
+  else if(f<q.z0){o+=head(3,'10 KE GHERE KE 10 HISSE',BLUE,'#fff7e6');
+   o+=target(540,420,150,pop(f,q.r0+3,8),{ring10:YEL});
+   o+=ruler(540,700,pop(f,q.r0+6,8),f,{f0:q.r0+6,col:f>=q.r101});
+   if(f>=q.r101)o+=stamp(540,900,'10.1 = MISS',pop(f,q.r101,8),RD,-3,60);}
+  else {const pc=pop(f,q.z0+3,9),word='SAKHT',typed=word.slice(0,clamp(Math.floor((f-q.zs)/3),0,word.length)),cur=Math.floor(t*3)%2?'|':'';
+   o+=head(0,'AAPKA FAISLA',YEL,'#eef4ff');
+   o+=board(540,330,.9,1,'25m PISTOL FINAL',[['HIT','10.2+',MINT],['10.1','MISS',RD]],{hc:YEL});
+   o+=box(540,760,820,190,'#fff',pc,T(-370,-50,30,'Ye niyam: SAHI ya SAKHT?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,typed+cur,{a:'start',font:'Mono',w:700})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1})}}
+ return o}
+// bottom strip: indoor 25m range, target frames on the back wall
+function strip(f){let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#2b3150"/>`;
+ [[140,1000],[940,1000]].forEach(([x,y])=>{o+=`<rect x="${x-50}" y="${y}" width="100" height="10" rx="4" fill="#ffe9a8"/><path d="M${x-50},${y+10} L${x-110},${y+260} L${x+110},${y+260} L${x+50},${y+10} z" fill="#ffe9a8" opacity=".12"/>`});
+ o+=`<rect x="-700" y="1080" width="2500" height="190" fill="#3a4168"/>`;
+ for(let k=0;k<9;k++){const x=-20+k*140;o+=`<rect x="${x-46}" y="1112" width="92" height="120" rx="6" fill="#d9d4c3" stroke="#1b1d2a" stroke-width="4"/><circle cx="${x}" cy="1170" r="34" fill="${DARK}"/><circle cx="${x}" cy="1170" r="12" fill="none" stroke="#cfd3e6" stroke-width="3"/>`}
+ o+=`<rect x="-700" y="1270" width="2500" height="900" fill="#cdbf9e"/>`;
+ for(let c=0;c<20;c++)o+=`<line x1="${-700+c*120}" y1="1270" x2="${-700+c*120-200}" y2="2170" stroke="#b3a580" stroke-width="5"/>`;
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,210,'10 PE LAGI, PHIR BHI MISS?',p,YEL,-3,44)
+  +target(540,520,230,p,{hole:[.07,-.05],lab:'10.1 MISS',ring10:YEL})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
