@@ -1,0 +1,26 @@
+{
+  "role": "video editor",
+  "wall_joke": "THODA LAMBA KARO",
+  "premise": "An editor lets AI cut a 3-hour wedding video to 30 seconds (three pheras, uncle's dance cut); the client replies 'thoda lamba karo' and wants all 3 hours of raw footage, so the only thing left for the editor is a 3-hour invoice.",
+  "lines": [
+    {"who": "h", "text": "Baba, AI se wedding video edit karwaya."},
+    {"who": "b", "text": "Ho gaya. Teen ghante ka, tees second."},
+    {"who": "h", "text": "Tees second? Dulha dikha?"},
+    {"who": "b", "text": "Haan. Dulhan bhi. Ek frame."},
+    {"who": "h", "text": "Aur pheras? Saat the!"},
+    {"who": "b", "text": "Teen rakhe. Baaki repeat lag rahe the."},
+    {"who": "h", "text": "Uncle ka dance toh hoga?"},
+    {"who": "b", "text": "Kaat diya. Viral hone ka risk."},
+    {"who": "h", "text": "Client ko bhej diya?"},
+    {"who": "b", "text": "Bheja. Feedback aaya: thoda lamba karo."},
+    {"who": "h", "text": "Kitna lamba?"},
+    {"who": "b", "text": "Teen ghante. Saara raw footage."},
+    {"who": "h", "text": "Toh mera kaam kya bacha?"},
+    {"who": "b", "text": "Invoice. Woh bhi teen ghante ka."}
+  ],
+  "laptop_texts": ["RAW HI BHEJ DO", "EXPORT 99 PERCENT", "UNCLE KA DANCE SAFE"],
+  "caption": "AI ne 3 ghante ki shaadi 30 second mein edit kar di. Client bola: thoda lamba karo.\n\nTeen phere, ek frame dulhan, uncle ka dance gayab.\nAur end mein client ko chahiye saara raw footage.\n\nYe apne video editor dost ko bhejo, jiska client har baar thoda lamba maangta hai.\n\n#videoeditor #editorlife #weddingvideo #clientsbelike #aitools #claycomedy #technibaba #reelsindia",
+  "comment_question": "Aapke client ka sabse ajeeb feedback kya tha? Ek line likho.",
+  "share_ask": "Ye apne video editor dost ko bhejo",
+  "notes": "Queued by the 9 Dec 5 PM scheduled run (Wednesday). Role rotation: last queued HR recruiter (5 Dec), QA tester (2 Dec); video editor not used yet. 14 lines, each under 8 words, alternating host and coin Baba; escalation 30 s -> 3 pheras -> uncle cut; twist = client wants all 3 hours raw, punch = the 3-hour invoice."
+}

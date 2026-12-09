@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "Badminton mein 21 point khatam?" BWF 3x15 scoring from 4 Jan 2027, World Tour Finals Hangzhou (plain split layout, old look, 9 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',DARK='#1b1d2a',PAPER='#f4f1e8';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const myth=(x,y,p,a,b)=>p<=0?'':box(x,y,820,150,'#fff',p,T(-380,-12,34,a,{a:'start',w:800,fill:GREY})+T(-380,46,46,b,{a:'start',fill:BLUE}),{rot:-1.2});
+
+// score tile like a hall scoreboard digit
+const tile=(x,y,s,p,num,col,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.08,p)}) rotate(${(1-p)*-6})"><rect x="-116" y="-106" width="240" height="220" rx="26" fill="#000" opacity=".2"/><rect x="-120" y="-110" width="240" height="220" rx="26" fill="${DARK}" stroke="${col}" stroke-width="10"/>`+T(0,48,num.length>2?96:140,num,{font:'Mono',w:700,fill:col})+(o.lab?T(0,160,34,o.lab,{fill:o.labc||NAVY}):'')+`</g>`;
+const shuttle=(x,y,s,rot=0,p=1)=>p<=0?'':`<g transform="translate(${x},${y}) rotate(${rot}) scale(${s*Math.min(1.1,p)})"><path d="M-34,-10 L-70,-120 L70,-120 L34,-10 z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`+[-46,-16,16,46].map(a=>`<line x1="${a*.55}" y1="-10" x2="${a}" y2="-120" stroke="#c9ccd8" stroke-width="4"/>`).join('')+`<rect x="-38" y="-20" width="76" height="16" rx="6" fill="${RD}" stroke="${INK}" stroke-width="4"/><path d="M-38,-4 Q0,58 38,-4 z" fill="#f3e2c0" stroke="${INK}" stroke-width="6"/></g>`;
+const arrow=(x1,y,x2,p,col=NAVY)=>p<=0?'':`<g opacity="${clamp(p)}"><line x1="${x1}" y1="${y}" x2="${x1+(x2-x1)*clamp(p)}" y2="${y}" stroke="${col}" stroke-width="12" stroke-linecap="round"/><path d="M${x1+(x2-x1)*clamp(p)-6},${y-26} l30,26 l-30,26" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const watch=(x,y,s,p,frac,label)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.08,p)})"><rect x="-22" y="-188" width="44" height="40" rx="8" fill="${NAVY}"/><circle r="150" fill="#fff" stroke="${INK}" stroke-width="10"/><path d="M0,0 L0,-130 A130,130 0 ${frac>.5?1:0},1 ${130*Math.sin(frac*2*Math.PI)},${-130*Math.cos(frac*2*Math.PI)} z" fill="${RD}" opacity=".85"/><line x1="0" y1="0" x2="${120*Math.sin(frac*2*Math.PI)}" y2="${-120*Math.cos(frac*2*Math.PI)}" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><circle r="14" fill="${INK}"/>`+T(0,220,54,label,{font:'Mono',w:700,fill:RD})+`</g>`;
+const bar=(x,y,w,p,col,lab,val)=>p<=0?'':`<g opacity="${clamp(p)}">`+T(x,y-18,36,lab,{a:'start',fill:NAVY})+`<rect x="${x}" y="${y}" width="${w*clamp(p)}" height="62" rx="16" fill="${col}" stroke="${INK}" stroke-width="5"/>`+T(x+w*clamp(p)+18,y+46,40,val,{a:'start',font:'Mono',w:700,fill:col==RD?RD:MD})+`</g>`;
+
+// Facts: BWF members approved 3x15 at the 87th AGM (25 Apr 2026), effective Monday 4 Jan 2027 (bwfbadminton.com; USA Badminton). 3 games to 15, at 14-all lead by 2, at 20-all next point wins (max 21-20) ("3 x 15 (setting to 21)": Wikipedia; Tonament 11 Nov 2026).
+// 3x15 tested against 3x21 and 5x11 (BWF 6 Apr 2026). Reasons: tighter, high-pressure moments earlier, consistent match length (BWF). Chen Yu Fei: 21-point matches "can sometimes last 80 or even 90 minutes" (BWF).
+// World Tour Finals Hangzhou 9-13 Dec 2026 is the last major event on 21-point scoring (The Bridge). Lakshya Sen beat World No. 1 Kunlavut Vitidsarn 21-10, 21-12 in 35 min, 9 Dec (IANS; DT Next).
+const q={c0:F(1),jan:WF(1,'january'),na21:WF(1,'21'),n11:WF(1,'11'),
+ m0:F(2),m15:WF(2,'15'),teen:WF(2,'teen'),jeeto:WF(2,'jeeto'),
+ s0:F(3),dost:WF(3,'dost'),sun:WF(3,'sunday'),
+ h0:F(4),lak:WF(4,'lakshya'),no1:WF(4,'no'),g1:WF(4,'2110'),g2:WF(4,'2112'),aak:WF(4,'aakhri'),
+ a0:F(5),a21:WF(5,'21'),dik:WF(5,'dikkat'),
+ e0:F(6),e80:WF(6,'8090'),pres:WF(6,'pressure'),jal:WF(6,'jaldi'),
+ r0:F(7),lead:WF(7,'lead'),r20:WF(7,'2020'),agla:WF(7,'agla'),
+ z0:F(8),zap:WF(8,'aapko'),zya:WF(8,'ya')};
+[[q.c0+4,'pop'],[q.jan,'tick'],[q.na21,'crack'],[q.n11,'crack'],
+ [q.m0+3,'swish'],[q.m15,'ding'],[q.teen,'tick'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.sun,'glitch'],[q.sun+16,'ding'],
+ [q.h0+3,'pop'],[q.lak,'tick'],[q.g1,'tick'],[q.g2,'tick'],[q.aak,'cash'],
+ [q.a0+3,'swish'],[q.a21,'blip'],[q.dik,'blip'],
+ [q.e0+3,'pop'],[q.e80,'tick'],[q.pres,'swish'],[q.jal,'ding'],
+ [q.r0+3,'swish'],[q.lead,'tick'],[q.r20,'tick'],[q.agla,'crack'],
+ [q.z0+3,'pop'],[q.zya,'type'],[q.zya+8,'type']].forEach(([f,t])=>sfx(f,t));
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||n=='claim'){o+=head(0,'BADMINTON SCORING',YEL,'#eef4ff');
+  if(f<q.c0){o+=tile(540,540,1.5,pop(f,F(0)+3,9),'21',YEL,{lab:'POINT GAME'})+shuttle(840,360,.9,30,pop(f,F(0)+8,9));}
+  else if(f<q.m0){
+   o+=tile(250,520,1,pop(f,q.c0+3,8),'21',YEL)+tile(540,520,1,pop(f,q.c0+8,8),'11',BLUE)+tile(830,520,1,pop(f,q.c0+13,8),'?',MINT);
+   if(f>=q.na21)o+=cross(330,420,1,pop(f,q.na21,7));
+   if(f>=q.n11)o+=cross(620,420,1,pop(f,q.n11,7));
+   o+=stamp(540,820,'4 JANUARY 2027 SE',pop(f,q.jan,8),RD,-3,58);
+  } else {
+   o+=tile(540,470,1.35,pop(f,q.m0+4,8),'15',MINT,{lab:'POINT GAME',labc:MD});
+   if(f>=q.m15)o+=tick(760,340,1,pop(f,q.m15,7));
+   if(f>=q.teen)o+=box(540,820,820,130,'#fff',pop(f,q.teen,8),T(-370,16,46,'BEST OF 3',{a:'start',font:'Mono',w:700})+T(370,16,46,'2 game jeeto',{a:'end',fill:MD}),{rot:-1});}}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,840,170,'#fff',pop(f,q.s0+3,9),T(-390,-10,40,'Woh dost jo har Sunday:',{a:'start'})+T(-390,52,50,'"21 KA GAME, CHAL!"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.sun)o+=stamp(540,560,'AB 15!',pop(f,q.sun,8),RD,-6,60);
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,720,1.3,pb)+stamp(540,880,'BHEJO',pb,MD,-6,56)}}
+ if(n=='how'){
+  if(f<q.a0){o+=head(1,'AAJ: WORLD TOUR FINALS',BLUE,'#eef4ff');
+   o+=board(540,350,1,pop(f,q.h0+3,9),'LAKSHYA vs WORLD NO. 1',[['Game 1','21-10',MINT],['Game 2','21-12',MINT],['Time','35 min']],{rp:[pop(f,q.g1,6),pop(f,q.g2,6),pop(f,q.g2+10,6)]});
+   if(f>=q.aak)o+=stamp(540,860,'AAKHRI BADA 21 WALA',pop(f,q.aak,8),YEL,-3,56);}
+  else {o+=head(2,'15 KYUN?',BLUE,'#fff7e6');
+   o+=tile(540,500,1.3,pop(f,q.a0+3,8),'21',YEL,{lab:'DIKKAT KYA?',labc:RD});
+   o+=T(820,420,200,'?',{fill:BLUE,extra:`opacity="${clamp(pop(f,q.a21,8))}"`});
+   o+=shuttle(250,420,.7,-25,pop(f,q.dik,8));}}
+ if(n=='end'){
+  if(f<q.r0){o+=head(3,'LAMBE MATCH',BLUE,'#eef4ff');
+   o+=watch(300,520,1,pop(f,q.e0+3,9),.25+.25*clamp((f-q.e0)/40),'80-90 MIN');
+   o+=bar(560,420,240,pop(f,q.e80,10),RD,'21 point','LAMBA');
+   o+=bar(560,600,130,pop(f,q.pres,10),MINT,'15 point','CHHOTA');
+   if(f>=q.jal)o+=stamp(540,890,'PRESSURE JALDI',pop(f,q.jal,8),YEL,-3,56);}
+  else if(f<q.z0){o+=head(3,'NAYE NIYAM: 3 x 15',BLUE,'#fff7e6');
+   o+=board(540,350,1,pop(f,q.r0+3,9),'GAME KAB KHATAM?',[['14-14','+2 LEAD',YEL],['20-20','AGLA POINT',MINT],['Max score','21-20']],{rp:[pop(f,q.lead,6),pop(f,q.r20,6),pop(f,q.agla,6)]});
+   if(f>=q.agla)o+=stamp(540,880,'21-20 = GAME',pop(f,q.agla,8),RD,-3,56);}
+  else {const pc=pop(f,q.z0+3,9),word='15',typed=word.slice(0,clamp(Math.floor((f-q.zya)/4),0,word.length)),cur=Math.floor(t*3)%2?'|':'';
+   o+=head(0,'AAPKA FAISLA',YEL,'#eef4ff');
+   o+=tile(330,420,1,1,'21',YEL)+arrow(470,420,590,pop(f,q.z0+6,10))+tile(750,420,1,pop(f,q.z0+10,8),'15',MINT);
+   o+=box(540,780,820,190,'#fff',pc,T(-370,-50,30,'Aapko kya pasand: 15 ya 21?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,typed+cur,{a:'start',font:'Mono',w:700})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1})}}
+ return o}
+// bottom strip: indoor badminton hall, green court, white lines, net
+function strip(f){let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#26304f"/>`;
+ [[140,1000],[940,1000]].forEach(([x,y])=>{o+=`<rect x="${x-50}" y="${y}" width="100" height="10" rx="4" fill="#ffe9a8"/><path d="M${x-50},${y+10} L${x-110},${y+260} L${x+110},${y+260} L${x+50},${y+10} z" fill="#ffe9a8" opacity=".12"/>`});
+ o+=`<rect x="-700" y="1190" width="2500" height="980" fill="#2f8a5b"/>`;
+ o+=`<path d="M-200,1260 L1280,1260 L1500,2170 L-420,2170 z" fill="none" stroke="#f4f4f4" stroke-width="10"/><line x1="540" y1="1260" x2="540" y2="2170" stroke="#f4f4f4" stroke-width="8"/><line x1="-260" y1="1500" x2="1340" y2="1500" stroke="#f4f4f4" stroke-width="8"/>`;
+ o+=`<line x1="-300" y1="1120" x2="1380" y2="1120" stroke="#e8e8e8" stroke-width="6"/><rect x="-300" y="1120" width="1680" height="90" fill="url(#none)" opacity="0"/>`;
+ for(let k=0;k<44;k++)o+=`<line x1="${-300+k*40}" y1="1120" x2="${-300+k*40}" y2="1210" stroke="#cfd3e6" stroke-width="2" opacity=".6"/>`;
+ for(let k=0;k<3;k++)o+=`<line x1="-300" y1="${1140+k*25}" x2="1380" y2="${1140+k*25}" stroke="#cfd3e6" stroke-width="2" opacity=".6"/>`;
+ o+=`<rect x="-310" y="1100" width="20" height="200" fill="#ddd"/><rect x="1370" y="1100" width="20" height="200" fill="#ddd"/>`;
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,210,'BADMINTON: 21 POINT KHATAM?',p,YEL,-3,40)
+  +tile(330,560,1.2,p,'21',YEL)+cross(430,440,1.1,p)+arrow(500,560,610,p,'#fff')+tile(780,560,1.2,p,'15',MINT)+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
