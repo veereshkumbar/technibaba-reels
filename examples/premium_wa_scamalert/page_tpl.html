@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "WhatsApp Scam Alert: OFF aata hai" (premium, tutorial 9 Dec 2026) =================
+ICONS.gear='<circle cx="0" cy="0" r="14"/><path d="M0,-38 V-26 M0,26 V38 M-38,0 H-26 M26,0 H38 M-27,-27 L-18,-18 M18,18 L27,27 M-27,27 L-18,18 M18,-18 L27,-27"/>';
+ICONS.out='<path d="M-6,-30 H-30 V30 H-6"/><path d="M-12,0 H30 M16,-14 L30,0 L16,14"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),h1:F(1),off:WF(1,'off'),khud:WF(1,'khud'),
+ sh:F(2),papa:WF(2,'papa'),stock:WF(2,'stock'),q3:F(3),
+ a0:F(4),upd:WF(4,'update'),set:WF(4,'settings'),acc:WF(4,'account'),
+ b0:F(5),sa:WF(5,'scam'),tog:WF(5,'toggle'),opt:WF(5,'option'),
+ c0:F(6),anj:WF(6,'anjaan'),ruk:WF(6,'ruk'),
+ e0:F(7),blk:WF(7,'block'),eng:WF(7,'english'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.off+6,'tick'],[q.khud,'pop'],
+ [q.sh+2,'blip'],[q.papa,'ding'],[q.stock,'tick'],[q.q3+2,'blip'],
+ [q.upd,'click'],[q.set,'tick'],[q.acc,'ding'],
+ [q.sa,'click'],[q.tog,'ding'],[q.opt,'tick'],
+ [q.c0+4,'blip'],[q.anj,'glitch'],
+ [q.blk,'click'],[q.eng,'tick'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function toggle(x,y,on,s=1){const w=110*s,h=60*s;return `<g transform="translate(${x},${y})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${on?PR.good:PR.card2}" stroke="${on?PR.good:PR.line2}" stroke-width="2"/><circle cx="${on?w/2-h/2:-w/2+h/2}" cy="0" r="${h/2-7}" fill="${on?PR.hlText:PR.muted}"/></g>`}
+function crumbs(y,list,f,a,hiIdx,hiF,lab){const ws=list.map(c=>tw(c,28,700)+40),tot=ws.reduce((s,w)=>s+w,0)+40*(list.length-1);let x=-tot/2,cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="62" rx="31" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,27,28,c,{w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?40:0);if(k<list.length-1)cr+=PARROW(x-36,17,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+function sarow(y,p,on,hl){return PCARD(CX,y,800,140,p,PBADGE('shield',-330,0,on?PR.good:PR.text,34)+PT(-270,-6,38,'Scam Alert',{a:'start',w:700})+PT(-270,36,24,on?'On':'Default: off',{a:'start',w:500,fill:on?PR.good:PR.bad})+toggle(300,0,on),{h:140,state:on?'good':'',on:hl})}
+// sample scam chat (EXAMPLE) with the alert
+function chat(y,f,a,paused){let o=PCARD(CX,y,800,190,pin(f,a,8),PBADGE('chat',-330,-20,PR.text,32)+PT(-270,-40,26,'Anjaan number (EXAMPLE)',{a:'start',w:600,fill:PR.muted})+PT(-270,6,32,'VIP stock group join karo,',{a:'start',w:700})+PT(-270,48,32,'roz 30% return pakka',{a:'start',w:700,fill:paused?PR.dim:PR.text}),{h:190,state:paused?'bad':''});
+ return o}
+function warnCard(y,p,blockOn){return PCARD(CX,y,800,230,p,PBADGE('warn',-330,-46,PR.bad,34)+PT(-270,-36,36,'This may be a scam',{a:'start',w:800,fill:PR.bad})+PT(-270,4,24,'Chat paused · sender ki details',{a:'start',w:500,fill:PR.muted})
+  +PPILL(-150,76,'Block',1,{solid:blockOn,size:30,col:blockOn?PR.good:PR.line2})+PPILL(130,76,'Chat for now',1,{size:30}),{h:230,state:'bad',on:blockOn})}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'WhatsApp > Settings > Account');
+  o+=sarow(360,pin(f,q.h1-6,8),false,f>=q.off);
+  o+=PPILL(CX,500,'DEFAULT: OFF',pin(f,q.off,8),{size:34,col:PR.bad});
+  o+=PCARD(CX,680,800,160,pin(f,q.khud-2,8),PBADGE('check',-330,0,PR.good,32)+PT(-270,-10,40,'Khud on karna hai',{a:'start',w:800})+PT(-270,36,24,'India launch: 8 Dec, SEBI ke saath',{a:'start',w:500,fill:PR.muted}),{h:160,on:f>=q.khud});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Papa ko, jinhe WhatsApp',{a:'start',w:700})
+    +PT(-250,60,40,'pe stock tips aati hain',{a:'start',w:700,fill:PR.bad}),{on:f>=q.papa});
+  o+=PPILL(CX,650,'VIP GROUP · 30% RETURN · LINK',pin(f,q.stock),{size:28,col:PR.bad});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'On *kahan* se?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · Update + Settings');
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('app',-330,0,PR.text,30)+PT(-270,0,36,'WhatsApp update karo',{a:'start',w:700})+PT(-270,38,24,'Play Store / App Store',{a:'start',w:500,fill:PR.muted}),{h:130,on:f>=q.upd&&f<q.acc});
+  o+=crumbs(580,['WhatsApp','Settings','Account'],f,[q.upd+4,q.set,q.acc],2,q.acc+4,'PATH');
+  o+=PT(CX,730,26,'iPhone: neeche Settings tab · Android: ⋮ > Settings',{w:500,fill:PR.muted,op:pin(f,q.acc+6)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · Scam Alert');
+  o+=crumbs(370,['Account','Scam Alert'],f,[q.b0+2,q.sa],1,q.sa+4,'PATH');
+  const on=f>=q.tog+4;
+  o+=sarow(560,pin(f,q.sa+2,8),on,f>=q.tog);
+  o+=PT(CX,690,26,'Option nahi dikha? Rollout phases mein hai',{w:500,fill:PR.muted,op:pin(f,q.opt)});
+  o+=PPILL(CX,780,'UPDATE · KUCH DIN BAAD PHIR DEKHO',pin(f,q.opt+6),{size:26});}
+ if(n=='alert'){o+=PLABEL(CX,226,'Scam Alert on hone ke baad');
+  const paused=f>=q.ruk;
+  o+=chat(370,f,q.anj-4,paused);
+  o+=warnCard(620,pin(f,q.ruk,8),false);}
+ if(n=='end'){o+=PLABEL(CX,226,'Step 3 · Block');
+  o+=warnCard(360,pin(f,q.e0,6),f>=q.blk);
+  o+=PT(CX,540,26,'Abhi sirf English messages · Hindi scam pe khud nazar',{w:500,fill:PR.muted,op:pin(f,q.eng)});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,730,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'WhatsApp *Scam Alert*',f,-14,{step:2})+PHEAD(540,386,56,'Papa ke phone mein OFF?',f,-6,{step:2})+
+  PPILL(540,500,'SCAM ALERT CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

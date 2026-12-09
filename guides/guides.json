@@ -1,6 +1,53 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "guides": [
+  {
+   "slug": "whatsapp-scam-alert-turn-on",
+   "date": "2026-12-09",
+   "title": "WhatsApp Scam Alert is off by default: turn it on in 3 steps",
+   "lane": "Tutorial",
+   "summary": "WhatsApp launched Scam Alert in India on 8 December 2026 together with SEBI. It warns you when a message from an unknown number looks like a scam, but it is optional and you have to switch it on yourself. Do it on your phone and on your parents' phones.",
+   "steps": [
+    {
+     "title": "Update WhatsApp, then open Settings > Account",
+     "body": "Update WhatsApp from the Play Store or App Store. Open WhatsApp and go to Settings (iPhone: the Settings tab at the bottom; Android: the three-dot menu > Settings), then tap Account."
+    },
+    {
+     "title": "Turn on Scam Alert",
+     "body": "In Account, tap Scam Alert and switch the toggle on. Turning it on downloads a small model to the phone; the check runs on the device and your chats stay end-to-end encrypted. If you do not see Scam Alert yet, the feature is rolling out in phases: keep WhatsApp updated and check again in a few days or weeks."
+    },
+    {
+     "title": "When a chat is paused, tap Block",
+     "body": "If a message from an unknown number looks like a scam, WhatsApp pauses the chat and shows 'This may be a scam' with details such as whether the sender is a saved contact, groups you share and the country of the sender's SIM. Tap Block (and report). If it is someone you know, you can choose Chat for now or mark the chat as trusted."
+    }
+   ],
+   "tip": "Typical messages it is meant to catch: 'join our VIP stock group', 'guaranteed 30% returns', fake job or investment offers from unknown numbers. Set it up on Papa's and Mummy's phones while you are with them.",
+   "caution": "For now Scam Alert reads English messages only; scams written in Hindi or other Indian languages may not be flagged, and it does not cover normal phone calls. No alert does not mean a message is safe. Never send money or share an OTP because of a WhatsApp message. If you lose money, call 1930 or report at cybercrime.gov.in.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "MacRumors: WhatsApp rolls out Scam Alert that runs entirely on-device (8 Dec 2026)",
+     "url": "https://www.macrumors.com/2026/12/08/whatsapp-rolls-out-scam-alert-on-device/"
+    },
+    {
+     "title": "Beebom: WhatsApp Scam Alert rolls out in India (8 Dec 2026)",
+     "url": "https://gadgets.beebom.com/news/whatsapp-scam-alert-rolls-out-in-india"
+    },
+    {
+     "title": "Free Press Journal: WhatsApp launches Scam Alert with SEBI (8 Dec 2026)",
+     "url": "https://www.freepressjournal.in/tech/whatsapp-launches-scam-alert-with-sebi-to-flag-suspicious-chats-potential-threats-how-to-turn-it-on"
+    },
+    {
+     "title": "The Hans India: WhatsApp rolls out optional Scam Alert feature (8 Dec 2026)",
+     "url": "https://www.thehansindia.com/tech/whatsapp-rolls-out-optional-scam-alert-feature-5-things-users-should-know-1149591"
+    },
+    {
+     "title": "The Modems: WhatsApp Scam Alert, how to turn it on",
+     "url": "https://themodems.com/tech/whatsapp-scam-alert-how-to-turn-on/"
+    }
+   ]
+  },
   {
    "slug": "google-account-your-devices-sign-out-stolen-phone",
    "date": "2026-12-08",
