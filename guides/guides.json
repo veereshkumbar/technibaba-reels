@@ -1,6 +1,53 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "guides": [
+  {
+   "slug": "whatsapp-silence-unknown-callers",
+   "date": "2026-12-10",
+   "title": "WhatsApp calls skip your phone's spam filter: turn on Silence unknown callers in 3 steps",
+   "lane": "Tutorial",
+   "summary": "Your phone's spam filter works on normal mobile calls. WhatsApp voice and video calls come over the internet and have their own switch inside WhatsApp, which you have to turn on yourself. With it on, calls from numbers you have not saved do not ring; they still show in your Calls list.",
+   "steps": [
+    {
+     "title": "Open WhatsApp Settings > Privacy",
+     "body": "Android: open WhatsApp, tap the three-dot menu at the top right, then Settings > Privacy. iPhone: tap the Settings tab at the bottom right, then Privacy."
+    },
+    {
+     "title": "Tap Calls",
+     "body": "In Privacy, scroll down and tap Calls."
+    },
+    {
+     "title": "Turn on Silence unknown callers",
+     "body": "Switch on Silence unknown callers. Calls from unknown numbers will no longer ring your phone. They still appear in the WhatsApp Calls tab (and may show a silent notification), so you can check them later and block or report the number from there."
+    }
+   ],
+   "tip": "Do this on Papa's and Mummy's phones too. A video call from an unknown number where the caller says he is from the police, a courier company or a bank is a common scam pattern; real police do not question or 'arrest' anyone over a WhatsApp video call. Cut the call and report suspected fraud at 1930 or cybercrime.gov.in.",
+   "caution": "This silences every caller who is not in your contacts, including a genuine delivery person or a new colleague. Save numbers you expect calls from, and check the Calls tab now and then. The caller is not blocked and can still send you messages.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "WhatsApp blog: New privacy features, Silence Unknown Callers and Privacy Checkup",
+     "url": "https://blog.whatsapp.com/new-privacy-features-silence-unknown-callers-and-privacy-checkup?lang=en"
+    },
+    {
+     "title": "Newspoint: Silence unknown WhatsApp calls, a step-by-step guide (22 Jul 2026)",
+     "url": "https://www.newspointapp.com/english/tech/silence-unknown-whatsapp-calls-a-step-by-step-guide/articleshow/132553909.cms"
+    },
+    {
+     "title": "MacRumors: How to silence unknown callers in WhatsApp",
+     "url": "https://www.macrumors.com/how-to/silence-unknown-callers-whatsapp/"
+    },
+    {
+     "title": "FutureTechTrendz: How to stop WhatsApp spam calls and messages (6 Aug 2026)",
+     "url": "https://www.futuretechtrendz.com/2026/08/stop-whatsapp-spam-calls-unknown-messages-2026.html"
+    },
+    {
+     "title": "Digit: Truecaller to offer spam protection for WhatsApp calls",
+     "url": "https://www.digit.in/news/general/truecaller-to-offer-spam-protection-for-whatsapp-calls-67951.html"
+    }
+   ]
+  },
   {
    "slug": "whatsapp-scam-alert-turn-on",
    "date": "2026-12-09",
