@@ -1,0 +1,106 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "Test match, aur DRS hi nahi?" SA women vs India women one-off Test, Gqeberha: first women's Test in SA with DRS (plain split layout, old look, 10 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',DARK='#1b1d2a',GRASS='#3f9a5a';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||52,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+// broadcast TV showing the DRS screen; on=true green "DRS ON", false red "NO DRS"
+const tv=(x,y,s,p,on,lab)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.08,p)}) rotate(${(1-p)*-5})"><rect x="-246" y="-156" width="500" height="320" rx="26" fill="#000" opacity=".2"/><rect x="-250" y="-160" width="500" height="310" rx="26" fill="${DARK}" stroke="${INK}" stroke-width="8"/><rect x="-224" y="-136" width="448" height="240" rx="14" fill="${on?'#123d2a':'#3a1420'}"/>`
+ +`<path d="M-200,90 L-60,-60 L60,-60 L200,90 z" fill="${GRASS}" opacity=".55"/><rect x="-8" y="-40" width="6" height="56" fill="#f3e2c0"/><rect x="4" y="-40" width="6" height="56" fill="#f3e2c0"/>`
+ +T(0,-70,64,'DRS',{font:'Mono',w:700,fill:on?MINT:RD})+T(0,70,38,lab,{fill:'#fff'})+`<rect x="-60" y="150" width="120" height="26" rx="8" fill="${NAVY}"/></g>`;
+const ball=(x,y,s,p=1)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><circle r="40" fill="#c62f3a" stroke="${INK}" stroke-width="5"/><path d="M-28,-28 Q0,0 -28,28 M28,-28 Q0,0 28,28" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 6"/></g>`;
+const coin=(x,y,s,p)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><circle r="70" fill="#ffd23f" stroke="${INK}" stroke-width="7"/><circle r="52" fill="none" stroke="#c9a21a" stroke-width="5"/>`+T(0,30,80,'R',{fill:'#8a6a00'})+`</g>`;
+const arrow=(x1,y,x2,p,col=NAVY)=>p<=0?'':`<g opacity="${clamp(p)}"><line x1="${x1}" y1="${y}" x2="${x1+(x2-x1)*clamp(p)}" y2="${y}" stroke="${col}" stroke-width="12" stroke-linecap="round"/><path d="M${x1+(x2-x1)*clamp(p)-6},${y-26} l30,26 l-30,26" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+
+// Facts: first women's Test in South Africa to use DRS, funded by CSA (ESPNcricinfo; ANI via The Tribune, 4 Dec 2026). The 2024 one-off SA women v England Test was played without DRS: the only one of 21 internationals that season without it; CSA cited finances and prioritising white-ball formats (ESPNcricinfo; ANI/Tribune).
+// Test: St George's Park, Gqeberha, 9-12 Dec 2026 (Daily Maverick; Outlook). Day 1: Candler lbw to Satghare on review (gsport4girls), on-field not out, overturned, ball tracking hitting leg stump (Outlook live blog). SA 276 all out.
+const q={c0:F(1),y24:WF(1,'2024'),bina:WF(1,'bina'),
+ m0:F(2),ind:WF(2,'india'),pehli:WF(2,'pehli'),
+ s0:F(3),dost:WF(3,'dost'),tst:WF(3,'test'),
+ h0:F(4),ky:WF(4,'kyun'),
+ p0:F(5),paisa:WF(5,'paisa'),odi:WF(5,'odi'),diya:WF(5,'diya'),
+ g0:F(6),g21:WF(6,'21'),sirf:WF(6,'sirf'),gb:WF(6,'bina'),
+ r0:F(7),khud:WF(7,'khud'),pe:WF(7,'pehle'),rev:WF(7,'review'),rout:WF(7,'kiya'),
+ z0:F(8),zz:WF(8,'zaroori'),zk:WF(8,'kharcha')};
+[[q.c0+4,'pop'],[q.y24,'tick'],[q.bina,'crack'],
+ [q.m0+3,'swish'],[q.ind,'tick'],[q.pehli,'ding'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.tst,'glitch'],[q.tst+16,'ding'],
+ [q.h0+3,'swish'],[q.ky,'blip'],
+ [q.p0+3,'pop'],[q.paisa,'cash'],[q.odi,'tick'],[q.diya,'tick'],
+ [q.g0+3,'swish'],[q.g21,'tick'],[q.sirf,'crack'],
+ [q.r0+3,'pop'],[q.khud,'cash'],[q.rev,'tick'],[q.rout,'ding'],
+ [q.z0+3,'pop'],[q.zz,'type'],[q.zz+8,'type']].forEach(([f,t])=>sfx(f,t));
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||n=='claim'){
+  if(f<q.m0){o+=head(0,"SA WOMEN'S TEST, 2024",YEL,'#fff0f0');
+   o+=tv(540,500,1.15,pop(f,q.c0+3,9),false,'vs ENGLAND · 2024');
+   if(f>=q.bina)o+=stamp(540,850,'BINA DRS',pop(f,q.bina,8),RD,-4,66);}
+  else {o+=head(0,"SA WOMEN vs INDIA · 9 DEC",YEL,'#eefaf2');
+   o+=tv(540,480,1.15,pop(f,q.m0+4,9),true,'GQEBERHA · 2026');
+   if(f>=q.ind)o+=tick(790,340,1.1,pop(f,q.ind,7));
+   if(f>=q.pehli)o+=stamp(540,840,'PEHLI BAAR DRS',pop(f,q.pehli,8),MD,-3,62);}}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,840,170,'#fff',pop(f,q.s0+3,9),T(-390,-10,40,'Woh dost jo bolta hai:',{a:'start'})+T(-390,52,48,'"TEST HAI TOH DRS HAI!"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.tst)o+=stamp(540,560,'HAR BAAR NAHI',pop(f,q.tst,8),RD,-6,56);
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,730,1.3,pb)+stamp(540,890,'BHEJO',pb,MD,-6,56)}}
+ if(n=='how'){
+  if(f<q.p0){o+=head(1,'PEHLE KYUN NAHI?',BLUE,'#eef4ff');
+   o+=tv(540,480,1,pop(f,q.h0+3,9),false,'2024');
+   o+=T(860,420,200,'?',{fill:BLUE,extra:`opacity="${clamp(pop(f,q.ky,8))}"`})+T(220,420,160,'?',{fill:BLUE,extra:`opacity="${clamp(pop(f,q.ky+6,8))}"`});}
+  else {o+=head(1,'WAJAH: PAISA (REPORT)',BLUE,'#fffbe8');
+   o+=coin(200,400,1,pop(f,q.paisa,8));
+   o+=board(600,330,.82,pop(f,q.p0+3,9),'DRS KISKO MILA? (2024)',[['ODI','DRS',MINT],['T20','DRS',MINT],['Test','NAHI',RD]],{rp:[pop(f,q.odi,6),pop(f,q.odi+6,6),pop(f,q.diya,6)]});
+   if(f>=q.diya)o+=stamp(540,880,'WHITE-BALL PEHLE',pop(f,q.diya,8),YEL,-3,54);}}
+ if(n=='end'){
+  if(f<q.r0){o+=head(2,'2024-25: 21 MATCH',BLUE,'#eef4ff');
+   for(let k=0;k<21;k++){const cx=180+(k%7)*120,cy=340+Math.floor(k/7)*140,pk=pop(f,q.g0+3+k*1.2,6),bad=k==20;
+    if(pk>0)o+=`<g transform="translate(${cx},${cy}) scale(${Math.min(1.08,pk)})"><rect x="-50" y="-55" width="100" height="110" rx="16" fill="${bad&&f>=q.sirf?'#ffe3e3':'#fff'}" stroke="${bad&&f>=q.sirf?RD:INK}" stroke-width="${bad&&f>=q.sirf?8:4}"/>`+T(0,-12,bad?24:30,bad?'TEST':String(k+1),{fill:GREY})+`</g>`+(bad?(f>=q.sirf?cross(cx,cy+28,.6,pop(f,q.sirf,7)):''):tick(cx,cy+28,.55,pop(f,q.g21+k,6)))}
+   if(f>=q.sirf)o+=stamp(540,870,'SIRF TEST BINA DRS',pop(f,q.sirf,8),RD,-3,52);}
+  else if(f<q.z0){
+   if(f<q.pe){o+=head(3,'IS BAAR: CSA KA KHARCHA',BLUE,'#fffbe8');
+    o+=tv(540,430,1,pop(f,q.r0+3,9),true,'2026-27');
+    o+=coin(820,330,1,pop(f,q.khud,8));
+    if(f>=q.khud)o+=stamp(540,820,'BOARD KHUD DE RAHA',pop(f,q.khud,8),MD,-3,54);}
+   else {o+=head(3,'DAY 1, GQEBERHA',BLUE,'#eefaf2');
+    o+=board(540,330,1,pop(f,q.pe+2,9),'CANDLER, LBW (SATGHARE)',[['Umpire','NOT OUT',RD],['Review','BALL TRACKING',BLUE,40],['Faisla','OUT',MINT]],{rp:[pop(f,q.pe+8,6),pop(f,q.rev,6),pop(f,q.rout,6)]});
+    o+=ball(170,860,1.5,pop(f,q.rev,8));
+    if(f>=q.rout)o+=stamp(590,860,'DRS NE PALTA',pop(f,q.rout,8),MD,-3,56);}}
+  else {const pc=pop(f,q.z0+3,9),word='ZAROORI',typed=word.slice(0,clamp(Math.floor((f-q.zz)/3),0,word.length)),cur=Math.floor(t*3)%2?'|':'';
+   o+=head(0,'AAPKA FAISLA',YEL,'#eef4ff');
+   o+=tv(540,430,.85,1,true,'HAR MATCH?');
+   o+=box(540,800,820,190,'#fff',pc,T(-370,-50,30,'Har match mein DRS: ZAROORI ya KHARCHA?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,typed+cur,{a:'start',font:'Mono',w:700})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1})}}
+ return o}
+// bottom strip: night cricket ground, floodlights, crowd, green outfield
+function strip(f){const t=f/FPS;let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#14183e"/>`;
+ [[60,960],[1020,960]].forEach(([x,y])=>{o+=`<rect x="${x-6}" y="${y}" width="12" height="300" fill="#2a2f66"/><rect x="${x-60}" y="${y-50}" width="120" height="60" rx="8" fill="#2a2f66"/>`+[0,1,2].map(k=>`<circle cx="${x-36+k*36}" cy="${y-20}" r="13" fill="#fff6c8"/>`).join('')+`<circle cx="${x}" cy="${y-20}" r="${150+8*Math.sin(t*2)}" fill="#fff6c8" opacity=".08"/>`});
+ o+=`<rect x="-700" y="1080" width="2500" height="200" fill="#232a62"/>`+[...Array(40)].map((_,k)=>`<circle cx="${-30+k*30}" cy="${1110+(k%3)*40}" r="9" fill="${['#ff6fa8','#5de0b0','#ffd23f','#4aa8ff'][(k+Math.floor(t*2))%4]}" opacity=".55"/>`).join('');
+ o+=`<rect x="-700" y="1270" width="2500" height="30" fill="${GRASS}"/><rect x="-700" y="1300" width="2500" height="900" fill="#2f7a47"/>`+[...Array(8)].map((_,k)=>`<rect x="${-700+k*320}" y="1300" width="160" height="900" fill="#34834d"/>`).join('');
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,200,'TEST MATCH, DRS NAHI?',p,YEL,-3,56)
+  +tv(540,400,1.0,p,false,"WOMEN'S TEST")+cross(770,265,1.1,p)+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
