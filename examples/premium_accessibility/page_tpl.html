@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "Accessibility permission check" (premium, tutorial 11 Dec 2026) =================
+ICONS.gear='<circle cx="0" cy="0" r="14"/><path d="M0,-38 V-26 M0,26 V38 M-38,0 H-26 M26,0 H38 M-27,-27 L-18,-18 M18,18 L27,27 M-27,27 L-18,18 M18,-18 L27,-27"/>';
+ICONS.hand='<path d="M-14,40 V-6 a8,8 0 0 1 16,0 V-34 a8,8 0 0 1 16,0 V0 M18,-6 a8,8 0 0 1 16,0 V18 C34,34 22,42 6,42 H-6 C-20,42 -30,30 -34,18 L-40,2 a8,8 0 0 1 14,-6 L-14,10"/>';
+ICONS.eye='<path d="M-40,0 C-24,-26 24,-26 40,0 C24,26 -24,26 -40,0Z"/><circle cx="0" cy="0" r="11"/>';
+ICONS.bug='<ellipse cx="0" cy="6" rx="18" ry="26"/><path d="M-18,0 H-36 M18,0 H36 M-16,20 L-32,32 M16,20 L32,32 M-14,-14 L-28,-28 M14,-14 L28,-28"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),khud:WF(0,'khud'),h1:F(1),vir:WF(1,'virus'),hack:WF(1,'hacker'),acc:WF(1,'accessibility'),
+ sh:F(2),papa:WF(2,'papa'),har:WF(2,'har'),q3:F(3),
+ a0:F(4),set:WF(4,'settings'),acc2:WF(4,'accessibility'),
+ b0:F(5),dl:WF(5,'downloaded'),sam:WF(5,'samsung'),kis:WF(5,'kiske'),on:WF(5,'on'),
+ c0:F(6),scr:WF(6,'screen'),otp:WF(6,'otp'),pay:WF(6,'pay'),
+ e0:F(7),off:WF(7,'off'),un:WF(7,'uninstall'),n1930:WF(7,'1930'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.vir,'tick'],[q.hack,'tick'],
+ [q.sh+2,'blip'],[q.papa,'ding'],[q.har,'tick'],[q.q3+2,'blip'],
+ [q.set,'click'],[q.acc2,'ding'],
+ [q.dl,'click'],[q.sam,'tick'],[q.on,'glitch'],
+ [q.scr,'popin'],[q.otp,'type'],
+ [q.off,'click'],[q.un,'ding'],[q.n1930,'tick'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function toggle(x,y,on,s=1){const w=110*s,h=60*s;return `<g transform="translate(${x},${y})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${on?PR.bad:PR.card2}" stroke="${on?PR.bad:PR.line2}" stroke-width="2"/><circle cx="${on?w/2-h/2:-w/2+h/2}" cy="0" r="${h/2-7}" fill="${on?'#fff':PR.muted}"/></g>`}
+function crumbs(y,list,f,a,hiIdx,hiF,lab){const ws=list.map(c=>tw(c,28,700)+40),tot=ws.reduce((s,w)=>s+w,0)+40*(list.length-1);let x=-tot/2,cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="62" rx="31" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,27,28,c,{a:'middle',w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?40:0);if(k<list.length-1)cr+=PARROW(x-36,17,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+// one app row in the Accessibility list
+function arow(y,p,name,sub,on,hl,bad){return PCARD(CX,y,800,130,p,PBADGE('app',-330,0,bad?PR.bad:PR.text,32)+PT(-270,-4,34,name,{a:'start',w:700})+PT(-270,34,22,sub,{a:'start',w:500,fill:PR.muted})+PT(170,10,30,on?'ON':'OFF',{a:'middle',w:800,fill:on?PR.bad:PR.muted})+toggle(300,0,on),{h:130,state:bad&&on?'bad':'',on:hl})}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Phone khud chal raha hai. Kyun?');
+  const r=(y,ic,t,a,strike)=>PCARD(CX,y,800,120,pin(f,a-2,8),PBADGE(ic,-330,0,PR.muted,30)+PT(-270,12,40,t,{a:'start',w:700,fill:strike?PR.dim:PR.text})+PSTRIKE(-280,0,-280+tw(t,40,700)+20,strike?Math.min(1,(f-a-4)/8):0),{h:120});
+  o+=r(340,'bug','Virus',q.vir,f>=q.vir+4);
+  o+=r(480,'hacker','Hacker',q.hack,f>=q.hack+4);
+  o+=PCARD(CX,660,800,170,pin(f,q.acc-2,8),PBADGE('hand',-330,0,PR.bad,36)+PT(-270,-8,42,'Accessibility',{a:'start',w:800})+PT(-270,38,24,'permission, us app ko di gayi',{a:'start',w:500,fill:PR.muted}),{h:170,state:'bad',on:f>=q.acc});
+  o+=PT(CX,800,24,'MHA, 10 Dec: 26,268 shikayatein, ~Rs 133 crore (2026)',{w:500,fill:PR.muted,op:pin(f,q.acc+10)});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Papa ko, jo har',{a:'start',w:700})
+    +PT(-250,60,40,'app daal lete hain',{a:'start',w:700,fill:PR.bad}),{on:f>=q.papa});
+  o+=PPILL(CX,650,'YOJANA.APK · UPDATE.APK · BILL.APK',pin(f,q.har),{size:28,col:PR.bad});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'Ek *permission* se itna?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · Settings');
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('gear',-330,0,PR.text,30)+PT(-270,0,36,'Settings kholo',{a:'start',w:700})+PT(-270,38,24,'Phone ki apni Settings app',{a:'start',w:500,fill:PR.muted}),{h:130,on:f>=q.set&&f<q.acc2});
+  o+=crumbs(580,['Settings','Accessibility'],f,[q.set+2,q.acc2],1,q.acc2+4,'PATH');
+  o+=PT(CX,730,26,'Android phones · naam thoda alag ho sakta hai',{w:500,fill:PR.muted,op:pin(f,q.acc2+8)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · Downloaded apps');
+  o+=PCARD(CX,330,800,110,pin(f,q.b0+2,8),PT(-360,-8,34,'Downloaded apps',{a:'start',w:800})+PT(-360,30,22,'Pixel / stock Android',{a:'start',w:500,fill:PR.muted})+PT(360,-8,34,'Installed apps',{a:'end',w:800,fill:f>=q.sam?PR.text:PR.dim})+PT(360,30,22,'Samsung',{a:'end',w:500,fill:PR.muted}),{h:110,on:f>=q.dl});
+  o+=arow(500,pin(f,q.dl+12,8),'Yojana Seva','EXAMPLE · WhatsApp se aaya APK',true,f>=q.on,true);
+  o+=arow(650,pin(f,q.sam+4,8),'Password manager','Aapne khud on kiya ho',false,false,false);
+  o+=PPILL(CX,790,'ANJAAN APP + ON = KHATRA',pin(f,q.on+4),{size:30,col:PR.bad});}
+ if(n=='why'){o+=PLABEL(CX,226,'Accessibility se app kya kar sakta hai');
+  const c=(y,ic,t,a,bad)=>PCARD(CX,y,800,140,pin(f,a,8),PBADGE(ic,-330,0,bad?PR.bad:PR.text,34)+PT(-270,12,42,t,{a:'start',w:800,fill:bad?PR.bad:PR.text}),{h:140,state:bad?'bad':'',on:bad&&f>=a});
+  o+=c(360,'eye','Screen padhta hai',q.scr-2,false);
+  o+=c(520,'pin','OTP khud bharta hai',q.otp-2,false);
+  o+=c(680,'rupee','Pay khud dabata hai',q.pay-2,true);
+  o+=PT(CX,800,24,'Source: I4C/MHA advisory, 2026',{w:500,fill:PR.muted,op:pin(f,q.pay+12)});}
+ if(n=='end'){o+=PLABEL(CX,226,'Step 3 · OFF, phir uninstall');
+  const offd=f>=q.off+4;
+  o+=arow(340,pin(f,q.e0,6),'Yojana Seva',offd?'Off · ab uninstall karo':'EXAMPLE',!offd,f>=q.off,true);
+  o+=PPILL(CX-180,470,'Uninstall',pin(f,q.un),{solid:1,size:30,col:PR.good});
+  o+=PPILL(CX+180,470,'1930 · cybercrime.gov.in',pin(f,q.n1930),{size:28});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,680,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'Phone *khud* chal raha?',f,-14,{step:2})+PHEAD(540,386,56,'Yojana wala app daala tha',f,-6,{step:2})+
+  PPILL(540,500,'ACCESSIBILITY CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

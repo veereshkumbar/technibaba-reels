@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "guides": [
+  {
+   "slug": "accessibility-permission-check-fake-apk",
+   "date": "2026-12-11",
+   "title": "Fake 'government scheme' app taking over the phone? Check Accessibility permission in 3 steps",
+   "lane": "Tutorial",
+   "summary": "Fake APK apps sent on WhatsApp (government schemes, bill payments, 'updates') ask for Accessibility permission. With it, an app can read your screen, type OTPs and PINs and press Pay by itself. Check which downloaded apps have it, turn off any app you do not recognise, then uninstall it.",
+   "steps": [
+    {
+     "title": "Open Settings, then Accessibility",
+     "body": "Open your phone's Settings app and tap Accessibility. Menu names can differ a little between Android brands."
+    },
+    {
+     "title": "Open the list of downloaded apps",
+     "body": "On Pixel and most Android phones, look under 'Downloaded apps' (some phones say 'Installed apps' or 'Installed services'). On Samsung Galaxy phones: Settings > Accessibility > Installed apps. Look at every app marked On."
+    },
+    {
+     "title": "Turn off and uninstall any app you do not recognise",
+     "body": "Tap the unknown app, switch its toggle Off and tap Stop. Then uninstall it from Settings > Apps. If it will not uninstall, check Device admin apps and remove it there first. Screen readers or password managers you turned on yourself are fine."
+    }
+   ],
+   "tip": "Never grant Accessibility permission to an app that came as a link or an APK file. Real government and bank apps come from the Play Store and do not need it to work.",
+   "caution": "If money was taken or you see unknown UPI payments, call 1930 immediately or report at cybercrime.gov.in, and inform your bank. Use a different, clean phone to change your banking and email passwords.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "India TV: 49 held across 8 states in crackdown on fake government apps (10 Dec 2026)",
+     "url": "https://www.indiatvnews.com/news/india/49-held-across-8-states-in-major-cybercrime-crackdown-on-fake-govt-apps-shah-issues-advisory-for-citizens-2026-12-10-1061526"
+    },
+    {
+     "title": "NewsDive: 26,268 complaints and Rs 133 crore lost through fraudulent government apps (10 Dec 2026)",
+     "url": "https://newsdive.net/2026/12/10/26-268-complaints-and-133-crore-lost-how-fraudulent-government-apps-drained-bank-accounts/"
+    },
+    {
+     "title": "The Pioneer: I4C advisory on Accessibility permission malware",
+     "url": "https://dailypioneer.com/news/slug-lite/mha-warns-of-fake-porn-apps-that-can-take-over-your-phone?year=2026"
+    },
+    {
+     "title": "Google Accessibility Help: Settings > Accessibility > Downloaded apps",
+     "url": "https://support.google.com/accessibility/android/answer/13174855?hl=en"
+    },
+    {
+     "title": "Beebom: How to disable Accessibility on Android",
+     "url": "https://gadgets.beebom.com/guides/how-to-disable-accessibility-on-android"
+    },
+    {
+     "title": "Samsung Community: Accessibility > Installed apps",
+     "url": "https://us.community.samsung.com/t5/Samsung-Apps-and-Services/How-can-I-check-if-my-system-is-compromised-by-some-3rd-party/m-p/2807116"
+    }
+   ]
+  },
   {
    "slug": "whatsapp-silence-unknown-callers",
    "date": "2026-12-10",
