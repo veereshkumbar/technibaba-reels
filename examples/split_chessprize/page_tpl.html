@@ -1,0 +1,112 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "Gukesh title haara. Khaali haath?" World Chess Championship 2026 prize split (plain split layout, old look, 11 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',GRASS='#3f9a5a',DEW='#7fd3ff';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const drop=(x,y,s,p,col=DEW)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><path d="M0,-44 C18,-14 30,2 30,18 A30,30 0 1 1 -30,18 C-30,2 -18,-14 0,-44 z" fill="${col}" stroke="${INK}" stroke-width="5"/><ellipse cx="-10" cy="12" rx="7" ry="11" fill="#fff" opacity=".7"/></g>`;
+const blades=(x0,x1,yb,h,col,f,sway=1)=>{let o='';for(let x=x0;x<x1;x+=26){const w=Math.sin(f/18+x*.05)*6*sway;o+=`<path d="M${x-7},${yb} Q${x+w},${yb-h*.6} ${x+w*1.6},${yb-h-(x%3)*8} Q${x+4},${yb-h*.5} ${x+9},${yb} z" fill="${col}"/>`}return o};
+
+// Facts: Sindarov beat Gukesh 7.5-5.5; title clinched by a draw in Game 13, 10 Dec 2026, Geneva (Chess.com, The Tribune, myKhel, ESPN).
+// Wins: Sindarov 3 (G5, G6, G12), Gukesh 1 (G11), 9 draws. Prize: Sindarov $1,450,000, Gukesh $1,050,000 (Chess.com 10 Dec 2026).
+// Rule: fund $2.5M; $200,000 per game won; remainder split equally (Wikipedia, WCC 2026 regulations). 2.5M-0.8M=1.7M -> 850K each.
+const q={k0:F(1),khaali:WF(1,'khaali'),rep:WF(1,'report'),das:WF(1,'das'),
+ m0:F(2),champ:WF(2,'champion'),chaud:WF(2,'chaudah'),farak:WF(2,'farak'),chaar:WF(2,'chaar'),
+ s0:F(3),dost:WF(3,'dost'),kuch:WF(3,'kuch'),
+ r0:F(4),har:WF(4,'har'),do4:WF(4,'do'),
+ w0:F(5),teen:WF(5,'teen'),chhah:WF(5,'chhah'),gk5:WF(5,'gukesh'),do5:WF(5,'do'),
+ b0:F(6),
+ e0:F(7),satrah:WF(7,'satrah'),aadha:WF(7,'aadhaaadha'),aath:WF(7,'aath'),
+ z0:F(8),das8:WF(8,'das'),ye:WF(8,'ye'),zt:WF(8,'sahi')};
+[[q.k0+4,'pop'],[q.khaali,'crack'],[q.rep,'blip'],[q.das+10,'cash'],
+ [q.m0+3,'swish'],[q.chaud,'ding'],[q.farak,'tick'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.kuch,'glitch'],[q.kuch+16,'ding'],
+ [q.r0+3,'pop'],[q.har,'tick'],[q.do4,'cash'],
+ [q.w0+3,'swish'],[q.teen,'tick'],[q.teen+5,'tick'],[q.teen+10,'tick'],[q.chhah,'ding'],[q.gk5,'tick'],[q.do5,'ding'],
+ [q.b0+3,'pop'],
+ [q.e0+3,'pop'],[q.satrah,'ding'],[q.aadha,'swish'],[q.aath,'cash'],
+ [q.z0+3,'pop'],[q.das8,'ding'],[q.zt,'type'],[q.zt+8,'type']].forEach(([f,t])=>sfx(f,t));
+const pawn=(x,y,s,col)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cy="-46" r="20" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-14,-28 L14,-28 L22,16 L-22,16 z" fill="${col}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><rect x="-32" y="14" width="64" height="18" rx="6" fill="${col}" stroke="${INK}" stroke-width="5"/></g>`;
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const prize=(x,y,p,nm,role,val,col,w=380)=>p<=0?'':box(x,y,w,260,col,p,T(0,-70,36,nm,{fill:INK})+T(0,-24,26,role,{w:600,fill:'#3a3a55'})+T(0,64,w>400?72:54,val,{font:'Mono',w:700,fill:INK}),{rot:0,r:24});
+const chip=(x,y,p,top,val,col)=>p<=0?'':box(x,y,170,150,col,p,T(0,-22,30,top,{fill:col==NAVY?'#fff':INK})+T(0,40,44,val,{font:'Mono',w:700,fill:col==NAVY?'#fff':INK}),{rot:0,r:20});
+const myth=(x,y,p,a,b)=>p<=0?'':box(x,y,820,150,'#fff',p,T(-380,-12,34,a,{a:'start',w:800,fill:GREY})+T(-380,46,46,b,{a:'start',fill:BLUE}),{rot:-1.2});
+const src=(txt)=>T(540,968,24,txt,{w:600,fill:GREY});
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||(n=='claim'&&f<q.m0)){o+=head(0,'PRIZE MONEY · GENEVA',YEL,'#eef4ff');
+  o+=myth(540,340,pop(f,q.k0+2,8),'Dost:','"Haara = khaali haath"');
+  if(f>=q.khaali)o+=cross(900,340,1.1,pop(f,q.khaali,7));
+  const pv=clamp((f-q.das)/14);
+  o+=prize(540,620,pop(f,q.rep,8),'GUKESH','Runner-up · 5.5 point',f>=q.das?money(1050000*pv):'$ ?',f>=q.das?MINT:'#fff',600);
+  if(f>=q.das+16)o+=stamp(540,850,'$1.05 MILLION',pop(f,q.das+16,8),YEL,-3,58);
+  o+=src('Source: Chess.com, 10 Dec 2026');}
+ else if(n=='claim'){o+=head(0,'CHAMPION vs RUNNER-UP',YEL,'#eef4ff');
+  o+=prize(320,420,pop(f,q.m0+3,8),'SINDAROV','Champion · 7.5',f>=q.chaud?'$1.45M':'$ ?',YEL);
+  o+=prize(760,420,pop(f,q.m0+8,8),'GUKESH','Runner-up · 5.5','$1.05M',MINT);
+  if(f>=q.farak){const pf=pop(f,q.farak,8);o+=`<g opacity="${clamp(pf)}"><path d="M320,580 L320,640 L760,640 L760,580" fill="none" stroke="${RD}" stroke-width="8" stroke-linecap="round"/></g>`}
+  if(f>=q.chaar)o+=stamp(540,780,'FARAK SIRF $400K',pop(f,q.chaar,8),RD,-3,60);
+  o+=src('Source: Chess.com, 10 Dec 2026');}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,860,170,'#fff',pop(f,q.s0+3,9),T(-400,-10,40,'Woh dost jo bole:',{a:'start'})+T(-400,52,44,'"HAARE KO KUCH NAHI"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.kuch)o+=cross(910,300,1.1,pop(f,q.kuch,7));
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,640,1.6,pb)+stamp(540,830,'BHEJO',pb,MD,-6,60)}}
+ if(n=='how'){
+  if(f<q.w0){o+=head(1,'NIYAM: HAR JEET',BLUE,'#eef4ff');
+   o+=board(540,340,1,pop(f,q.r0+3,9),'PRIZE FUND $2.5 MILLION',[['Har jeeti game','?',YEL]].map(r=>f>=q.do4?['Har jeeti game','$200K',YEL]:r));
+   if(f>=q.har)o+=pawn(540,700,1.2,'#fff');
+   if(f>=q.do4)o+=stamp(540,860,'1 JEET = $200K',pop(f,q.do4,8),YEL,-3,60);
+   o+=src('FIDE match rules (via Wikipedia)');}
+  else if(f<q.b0){o+=head(2,'KISNE KITNI JEETI',BLUE,'#fff7e6');
+   o+=T(130,330,38,'SINDAROV',{a:'start',fill:NAVY});
+   ['G5','G6','G12'].forEach((g,k)=>{o+=chip(215+k*190,450,pop(f,q.teen+k*5,7),g,'JEET',YEL)});
+   if(f>=q.chhah)o+=T(950,470,54,'$600K',{a:'end',font:'Mono',w:700,fill:INK});
+   if(f>=q.gk5){o+=T(130,620,38,'GUKESH',{a:'start',fill:NAVY});o+=chip(215,740,pop(f,q.gk5,7),'G11','JEET',MINT)}
+   if(f>=q.do5)o+=T(950,760,54,'$200K',{a:'end',font:'Mono',w:700,fill:INK});
+   if(f>=q.gk5)o+=T(540,900,30,'Baaki 9 game draw',{w:800,fill:GREY});}
+  else {o+=head(2,'BAAKI PAISA?',BLUE,'#fff7e6');
+   o+=board(540,380,1,pop(f,q.b0+3,9),'$2.5M MEIN SE',[['Jeet ka paisa','$800K',MINT],['Baaki','?',YEL]]);}}
+ if(n=='end'){
+  if(f<q.z0){o+=head(3,'BAAKI AADHA-AADHA',BLUE,'#eef4ff');
+   o+=board(540,330,1,1,'$2.5M MEIN SE',[['Jeet ka paisa','$800K',MINT],['Baaki',f>=q.satrah?'$1.7M':'?',YEL]]);
+   if(f>=q.aadha){const pa=pop(f,q.aadha,8);o+=prize(320,700,pa,'SINDAROV','Aadha','$850K','#fff')+prize(760,700,pa,'GUKESH','Aadha','$850K','#fff')}
+   if(f>=q.aath)o+=stamp(540,900,'DONO KO $850K',pop(f,q.aath,8),YEL,-3,50);}
+  else {const pc=pop(f,q.ye,9),word='SAHI',typed=word.slice(0,clamp(Math.floor((f-q.zt)/3),0,word.length)),cur=Math.floor(t*3)%2?'|':'';
+   o+=head(3,'TOTAL',BLUE,'#eef4ff');
+   o+=board(540,390,.9,pop(f,q.z0+3,9),'PRIZE MONEY',[['Gukesh · 200K + 850K',f>=q.das8?'$1.05M':'?',MINT],['Sindarov · 600K + 850K','$1.45M',YEL]],{rp:[1,clamp((f-q.das8)/8)]});
+   if(f>=q.ye)o+=box(540,770,820,190,'#fff',pc,T(-370,-50,30,'Ye niyam: SAHI ya ZYADA?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,typed+cur,{a:'start',font:'Mono',w:700})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1})}}
+ return o}
+// bottom strip: tournament hall with a chessboard floor
+function strip(f){let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#2b3150"/>`;
+ [[140,1000],[940,1000]].forEach(([x,y])=>{o+=`<rect x="${x-50}" y="${y}" width="100" height="10" rx="4" fill="#ffe9a8"/><path d="M${x-50},${y+10} L${x-110},${y+260} L${x+110},${y+260} L${x+50},${y+10} z" fill="#ffe9a8" opacity=".12"/>`});
+ o+=`<rect x="-700" y="1080" width="2500" height="190" fill="#3a4168"/>`+[...Array(9)].map((_,k)=>pawn(-20+k*140,1210,.9,k%2?'#f4f1e8':'#4a4f6e')).join('');
+ o+=`<rect x="-700" y="1270" width="2500" height="900" fill="#e9e2cf"/>`;
+ for(let r=0;r<8;r++)for(let c=0;c<20;c++)if((r+c)%2)o+=`<rect x="${-700+c*120}" y="${1270+r*120}" width="120" height="120" fill="#8a6a4a"/>`;
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,210,'HAAR KE BHI $1.05M?',p,YEL,-3,50)
+  +board(540,400,.82,p,'WORLD CHAMPIONSHIP · FINAL',[['Sindarov · champion','7.5',YEL],['Gukesh','5.5',MINT]])+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
