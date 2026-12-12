@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "DP copy / naya number check" (premium, tutorial 12 Dec 2026) =================
+ICONS.gear='<circle cx="0" cy="0" r="14"/><path d="M0,-38 V-26 M0,26 V38 M-38,0 H-26 M26,0 H38 M-27,-27 L-18,-18 M18,18 L27,27 M-27,27 L-18,18 M18,-18 L27,-27"/>';
+ICONS.copy='<rect x="-30" y="-22" width="40" height="50" rx="6"/><path d="M-14,-22 V-34 H30 V16 H10"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),urg:WF(0,'urgent'),h1:F(1),nahi:WF(1,'nahi'),copy:WF(1,'copy'),
+ sh:F(2),papa:WF(2,'papa'),sab:WF(2,'sabko'),q3:F(3),
+ a0:F(4),wa:WF(4,'whatsapp'),set:WF(4,'settings'),pri:WF(4,'privacy'),pro:WF(4,'profile'),
+ b0:F(5),ev:WF(5,'everyone'),my:WF(5,'my'),anj:WF(5,'anjaan'),
+ c0:F(6),ph:WF(6,'photo'),isl:WF(6,'isliye'),pur:WF(6,'purane'),call:WF(6,'call'),
+ e0:F(7),haan:WF(7,'haan'),dh:WF(7,'dhokha'),n1930:WF(7,'1930'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.nahi,'tick'],
+ [q.sh+2,'blip'],[q.papa,'ding'],[q.sab,'tick'],[q.q3+2,'blip'],
+ [q.set,'click'],[q.pri,'tick'],[q.pro,'ding'],
+ [q.ev,'glitch'],[q.my,'click'],[q.anj,'ding'],
+ [q.ph,'popin'],[q.pur,'tick'],
+ [q.haan,'ding'],[q.n1930,'tick'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+// generic avatar (no real face): circle + head/shoulders line drawing
+function avatar(x,y,r,col,p=1){return `<g opacity="${p}" transform="translate(${x},${y})"><circle r="${r}" fill="${PR.card2}" stroke="${col}" stroke-width="3"/><circle cy="${-r*.2}" r="${r*.32}" fill="none" stroke="${col}" stroke-width="3"/><path d="M${-r*.6},${r*.62} C${-r*.5},${r*.2} ${r*.5},${r*.2} ${r*.6},${r*.62}" fill="none" stroke="${col}" stroke-width="3"/></g>`}
+function crumbs(y,list,f,a,hiIdx,hiF,lab){const ws=list.map(c=>tw(c,28,700)+40),tot=ws.reduce((s,w)=>s+w,0)+40*(list.length-1);let x=-tot/2,cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="62" rx="31" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,27,28,c,{a:'middle',w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?40:0);if(k<list.length-1)cr+=PARROW(x-36,17,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+function radio(y,p,label,sel,col){return PCARD(CX,y,800,100,p,`<circle cx="-330" cy="0" r="20" fill="none" stroke="${sel?col:PR.line2}" stroke-width="3"/>`+(sel?`<circle cx="-330" cy="0" r="11" fill="${col}"/>`:'')+PT(-280,12,36,label,{a:'start',w:700,fill:sel?PR.text:PR.muted}),{h:100,state:sel?(col==PR.bad?'bad':'good'):''})}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Papa ki DP = Papa?');
+  // real contact vs the new number, same avatar
+  o+=PCARD(CX,360,800,130,pin(f,q.h1,8),avatar(-330,0,40,PR.good)+PT(-270,-4,34,'Papa',{a:'start',w:700})+PT(-270,34,22,'Saved number · purana',{a:'start',w:500,fill:PR.muted})+PPILL(270,8,'ASLI',1,{size:24,col:PR.good}),{h:130});
+  const cp=pin(f,q.copy-6,10);
+  o+=`<g opacity="${cp}">`+PICON('copy',CX,470,.7,PR.bad,4)+`</g>`;
+  o+=PCARD(CX,600,800,190,pin(f,q.copy-2,8),avatar(-330,-28,40,PR.bad)+PT(-270,-30,32,'+91 9XXXX XXX21',{a:'start',w:700})+PT(-270,6,22,'EXAMPLE · naya number',{a:'start',w:500,fill:PR.muted})+PT(-360,62,30,'"Beta, urgent 20,000 bhejo"',{a:'start',w:700,fill:PR.bad}),{h:190,state:'bad',on:f>=q.copy});
+  o+=PT(CX,760,24,'Chennai Police, 11 Dec: Boss scam, 16 cases, ~Rs 17.57 crore',{w:500,fill:PR.muted,op:pin(f,q.copy+10)});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Papa ko, jinki DP',{a:'start',w:700})
+    +PT(-250,60,40,'sabko dikhti hai',{a:'start',w:700,fill:PR.bad}),{on:f>=q.papa});
+  o+=PPILL(CX,650,'DP: EVERYONE = KOI BHI COPY KARE',pin(f,q.sab),{size:28,col:PR.bad});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'DP kaise *bachayein*?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · Profile photo');
+  o+=PCARD(CX,360,800,130,pin(f,q.a0+2,8),PBADGE('chat',-330,0,PR.text,30)+PT(-270,0,36,'WhatsApp kholo',{a:'start',w:700})+PT(-270,38,24,'Android: upar 3 dots · iPhone: neeche',{a:'start',w:500,fill:PR.muted}),{h:130,on:f>=q.wa&&f<q.set});
+  o+=crumbs(580,['Settings','Privacy','Profile photo'],f,[q.set,q.pri,q.pro],2,q.pro+4,'PATH');
+  o+=PT(CX,730,26,'Same jagah: About aur Status bhi',{w:500,fill:PR.muted,op:pin(f,q.pro+12)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · Kaun dekh sakta hai');
+  const mySel=f>=q.my+2;
+  o+=radio(340,pin(f,q.b0+2,8),'Everyone',!mySel,PR.bad);
+  o+=radio(460,pin(f,q.b0+6,8),'My contacts',mySel,PR.good);
+  o+=radio(580,pin(f,q.b0+10,8),'My contacts except...',false,PR.good);
+  o+=radio(700,pin(f,q.b0+14,8),'Nobody',false,PR.good);
+  o+=PPILL(CX,820,'ANJAAN NUMBER KO DP NAHI DIKHEGI',pin(f,q.anj),{size:28,col:PR.good});}
+ if(n=='why'){o+=PLABEL(CX,226,'Step 3 · Asli test');
+  o+=PCARD(CX,360,800,130,pin(f,q.ph-2,8),PBADGE('warn',-330,0,PR.muted,32)+PT(-270,0,34,'Photo kahin aur se bhi',{a:'start',w:700,fill:PR.muted})+PT(-270,38,22,'social media, office website, family group',{a:'start',w:500,fill:PR.dim}),{h:130});
+  o+=PCARD(CX,560,800,200,pin(f,q.isl,8),PBADGE('call',-320,0,PR.good,44)+PT(-250,-30,28,'NAYA NUMBER NAHI',{a:'start',w:600,fill:PR.muted,ls:3})+PT(-250,24,44,'Purane number',{a:'start',w:800})+PT(-250,74,44,'pe call karo',{a:'start',w:800,fill:PR.good}),{h:200,state:f>=q.call?'good':'',on:f>=q.pur});
+  o+=PT(CX,720,24,'I4C advisory: verify by a direct phone call',{w:500,fill:PR.muted,op:pin(f,q.call+10)});}
+ if(n=='end'){o+=PLABEL(CX,226,'Rule · Haan suno, tabhi paise');
+  o+=PPILL(CX-200,330,'Papa ne haan bola',pin(f,q.haan),{solid:1,size:30,col:PR.good});
+  o+=PPILL(CX+210,330,'1930 · cybercrime.gov.in',pin(f,q.n1930),{size:28});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,560,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'Papa ki DP, *naya* number',f,-14,{step:2})+PHEAD(540,386,56,'"Urgent paise bhejo"',f,-6,{step:2})+
+  PPILL(540,500,'DP COPY CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

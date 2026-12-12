@@ -1,6 +1,61 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "guides": [
+  {
+   "slug": "whatsapp-profile-photo-my-contacts-new-number-scam",
+   "date": "2026-12-12",
+   "title": "New number, familiar photo: hide your WhatsApp profile photo and verify before you pay",
+   "lane": "Tutorial",
+   "summary": "Scammers copy a family member's or boss's photo onto a new WhatsApp number and ask for urgent money. Limit who can see your profile photo, and always confirm on the old number before paying.",
+   "steps": [
+    {
+     "title": "Open the profile photo setting",
+     "body": "WhatsApp > Settings > Privacy > Profile photo. On Android, Settings is in the three-dot menu at the top right; on iPhone, Settings is in the bottom bar."
+    },
+    {
+     "title": "Change Everyone to My contacts",
+     "body": "If it says Everyone, choose My contacts (or Nobody). People who are not in your contacts, including a scammer's new number, can no longer see or copy your photo from WhatsApp. Do the same for About in the same Privacy menu."
+    },
+    {
+     "title": "New number asking for money? Call the old number",
+     "body": "Do not reply on the new number. Call the person on the number you already have saved, or meet them. Pay only after they confirm in their own voice."
+    },
+    {
+     "title": "If you were cheated",
+     "body": "Call 1930 or report at cybercrime.gov.in as soon as possible. Suspicious messages can also be reported on Chakshu at sancharsaathi.gov.in."
+    }
+   ],
+   "tip": "Do this on your parents' phones too: their photo is the one scammers use to message you.",
+   "caution": "Hiding your photo is not full protection: photos can also be copied from social media or an office website. The call to the saved number is the real check. Menu names can differ slightly between WhatsApp versions.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "DT Next (11 Dec 2026): Chennai Police warn of Boss Scam, Rs 17 crore lost in 16 cases this year",
+     "url": "https://www.dtnext.in/news/chennai/boss-scam-targeting-private-firms-on-rise-warns-chennai-police-rs-17-crore-lost-in-16-cases-this-year"
+    },
+    {
+     "title": "ETV Bharat (11 Dec 2026): Chennai Police Boss Scam warning",
+     "url": "https://www.etvbharat.com/ta/state/boss-scam-over-rs-17-crore-duped-from-firms-by-impersonating-senior-official-chennai-police-warning-tns26121100812"
+    },
+    {
+     "title": "UCO Bank security advisory: WhatsApp impersonation scam",
+     "url": "https://www.ucobank.com/documents/d/guest/security-advisory-whatsapp-impersonation-scam"
+    },
+    {
+     "title": "Business Standard (23 Jun 2026): I4C advisory on Boss Scam",
+     "url": "https://www.business-standard.com/india-news/boss-scam-ceo-impersonation-fraud-govt-advisory-i4c-126062300353_1.html"
+    },
+    {
+     "title": "WhatsApp Help Center: How to change your privacy settings",
+     "url": "https://whatsapp.com/faq/en/android/23225461"
+    },
+    {
+     "title": "MakeTechEasier (19 Oct 2026): WhatsApp profile photo privacy settings",
+     "url": "https://maketecheasier.com/whatsapp-profile-photo-privacy-settings/"
+    }
+   ]
+  },
   {
    "slug": "accessibility-permission-check-fake-apk",
    "date": "2026-12-11",
