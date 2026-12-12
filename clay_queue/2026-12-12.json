@@ -1,0 +1,26 @@
+{
+  "role": "designer",
+  "wall_joke": "LOGO BADA KARO",
+  "premise": "A designer lets AI make 50 logo options overnight; the client asks for the logo bigger, then bigger again, then smaller, then 'the first colour' and finally picks option one, the logo the designer drew by hand three weeks earlier, so the AI admits its job was only to pass the time.",
+  "lines": [
+    {"who": "h", "text": "Baba, client ko logo chahiye. Kal tak."},
+    {"who": "b", "text": "Main AI hoon. Pachaas option, ek minute."},
+    {"who": "h", "text": "Pachaas? Client ko koi pasand aaya?"},
+    {"who": "b", "text": "Haan. Bola, logo bada karo."},
+    {"who": "h", "text": "Bada kar diya. Ab?"},
+    {"who": "b", "text": "Aur bada. Thoda aur."},
+    {"who": "h", "text": "Ab toh poora card hi logo hai!"},
+    {"who": "b", "text": "Client khush. Bola, ab chhota karo."},
+    {"who": "h", "text": "Wapas wahi size?"},
+    {"who": "b", "text": "Haan. Aur colour thoda pop karo."},
+    {"who": "h", "text": "Kaunsa colour?"},
+    {"who": "b", "text": "Pehle wala. Option number ek."},
+    {"who": "h", "text": "Option ek toh maine haath se banaya!"},
+    {"who": "b", "text": "Haan. Mera kaam bas time pass tha."}
+  ],
+  "laptop_texts": ["LOGO BADA KARO", "50 OPTION READY", "FINAL_V1_ASLI"],
+  "caption": "AI ne ek minute mein 50 logo bana diye. Client ne chuna option 1, jo designer ne haath se banaya tha.\n\nPehle bada karo, phir aur bada, phir chhota, phir woh pehle wala colour.\nTeen hafte baad wapas wahi logo.\n\nYe apne designer dost ko bhejo, jiska client har baar logo bada karwata hai.\n\n#designerlife #graphicdesign #logodesign #clientsbelike #aitools #claycomedy #technibaba #reelsindia",
+  "comment_question": "Aapke client ka sabse ajeeb design feedback kya tha? Ek line likho.",
+  "share_ask": "Ye apne designer dost ko bhejo",
+  "notes": "Queued by the 12 Dec 5 PM scheduled run (Saturday). Role rotation: last queued video editor (9 Dec), HR recruiter (5 Dec), QA tester (2 Dec); designer not used yet. 14 lines, each under 8 words, alternating host and coin Baba; escalation bada -> aur bada -> chhota; twist = client picks the hand-made option 1, punch = AI's job was only time pass."
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "Kohli ka Vizag average 108. Har match mein 108?" (plain split layout, old look, 12 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',GRASS='#3f9a5a',DEW='#7fd3ff';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const drop=(x,y,s,p,col=DEW)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><path d="M0,-44 C18,-14 30,2 30,18 A30,30 0 1 1 -30,18 C-30,2 -18,-14 0,-44 z" fill="${col}" stroke="${INK}" stroke-width="5"/><ellipse cx="-10" cy="12" rx="7" ry="11" fill="#fff" opacity=".7"/></g>`;
+const blades=(x0,x1,yb,h,col,f,sway=1)=>{let o='';for(let x=x0;x<x1;x+=26){const w=Math.sin(f/18+x*.05)*6*sway;o+=`<path d="M${x-7},${yb} Q${x+w},${yb-h*.6} ${x+w*1.6},${yb-h-(x%3)*8} Q${x+4},${yb-h*.5} ${x+9},${yb} z" fill="${col}"/>`}return o};
+
+// Facts: Kohli Vizag ODIs: 8 innings, 652 runs, avg 108.66, 3 hundreds (News24, 6 Dec 2026). Before Dec 2025: 7 inn, 587, avg 97.83 (NewsBytes, Navbharat Live) -> 6 outs;
+// 157* vs WI 2018 (Navbharat Live); 65 off 45 in India's 271/1, 9-wicket win vs SA, 6 Dec 2025 (Al Jazeera, ESPNcricinfo). 652/6 = 108.67, 652/8 = 81.5.
+// 1st ODI IND v SL: 13 Dec 2026, ACA-VDCA Stadium, Visakhapatnam, 2 PM IST (IANS 12 Dec 2026).
+const q={k0:F(1),nahi:WF(1,'nahi'),kul:WF(1,'kul'),har1:WF(1,'har'),
+ c0:F(2),teen:WF(2,'teen'),asli:WF(2,'asli'),out2:WF(2,'out'),
+ s0:F(3),dost:WF(3,'dost'),avg3:WF(3,'average'),
+ r0:F(4),inn4:WF(4,'innings'),out4:WF(4,'out'),
+ n0:F(5),not5:WF(5,'not'),ek5:WF(5,'ek'),pich:WF(5,'pichhle'),
+ b0:F(6),
+ e0:F(7),bhaag:WF(7,'bhaag'),aath7:WF(7,'aath'),har7:WF(7,'har'),iky:WF(7,'ikyaasi'),
+ z0:F(8),kohli:WF(8,'kohli'),zt:WF(8,'fifty')};
+[[q.k0+3,'pop'],[q.nahi,'crack'],[q.kul,'ding'],[q.har1,'blip'],
+ [q.c0+3,'swish'],[q.teen,'ding'],[q.asli,'tick'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.avg3,'glitch'],
+ [q.r0+3,'pop'],[q.inn4,'crack'],[q.out4,'ding'],
+ [q.n0+3,'swish'],[q.not5+6,'ding'],[q.ek5,'tick'],[q.pich,'tick'],
+ [q.b0+3,'pop'],
+ [q.e0+3,'pop'],[q.aath7,'cash'],[q.har7,'swish'],[q.iky,'ding'],
+ [q.z0+3,'pop'],[q.kohli,'blip'],[q.zt,'type'],[q.zt+8,'type']].forEach(([f,t])=>sfx(f,t));
+const myth=(x,y,p,a,b)=>p<=0?'':box(x,y,820,150,'#fff',p,T(-380,-12,34,a,{a:'start',w:800,fill:GREY})+T(-380,46,44,b,{a:'start',fill:BLUE}),{rot:-1.2});
+const src=(txt)=>T(540,968,24,txt,{w:600,fill:GREY});
+// innings tiles: 8 boxes, state per tile
+const tile=(x,y,p,top,val,col)=>p<=0?'':box(x,y,190,150,col,p,T(0,-26,26,top,{w:800,fill:col==NAVY||col==RD?'#fff':INK})+T(0,top?36:12,val.length>5?30:40,val,{font:'Mono',w:700,fill:col==NAVY||col==RD?'#fff':INK}),{rot:0,r:18});
+const grid=(f,fn)=>{let o='';for(let k=0;k<8;k++){const x=195+(k%4)*230,y=k<4?420:620;o+=fn(k,x,y)}return o};
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||(n=='notab'&&f<q.c0)){o+=head(0,'KOHLI · VIZAG ODIs',YEL,'#eef4ff');
+  o+=myth(540,330,pop(f,q.k0+2,8),'Dost:','"Average 108 = har match"');
+  if(f>=q.nahi)o+=cross(900,330,1.1,pop(f,q.nahi,7));
+  o+=board(540,560,1,pop(f,q.nahi+4,8),'VIZAG ODI RECORD',[['Innings','8',MINT],['Total runs',f>=q.kul?'652':'?',YEL]]);
+  if(f>=q.har1)o+=stamp(540,870,'HAR BAAR 100? NAHI',pop(f,q.har1,8),RD,-3,54);
+  o+=src('Source: News24, 6 Dec 2026');}
+ else if(n=='notab'){o+=head(0,'TOH HAR BAAR CENTURY?',YEL,'#fff7e6');
+  o+=grid(f,(k,x,y)=>tile(x,y,pop(f,q.c0+3+k*2,7),'INN '+(k+1),k<3&&f>=q.teen?'100+':'',k<3&&f>=q.teen?YEL:'#fff'));
+  if(f>=q.teen)o+=T(540,790,40,'Century sirf 3',{fill:NAVY});
+  if(f>=q.out2)o+=stamp(540,880,'SIRF 6 BAAR OUT',pop(f,q.out2,8),RD,-3,62);}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,860,170,'#fff',pop(f,q.s0+3,9),T(-400,-10,40,'Woh dost jo bole:',{a:'start'})+T(-400,52,44,'"AVERAGE = HAR MATCH"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.avg3)o+=cross(910,300,1.1,pop(f,q.avg3,7));
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,640,1.6,pb)+stamp(540,830,'BHEJO',pb,MD,-6,60)}}
+ if(n=='how'){
+  if(f<q.n0){o+=head(1,'AVERAGE KA FORMULA',BLUE,'#eef4ff');
+   const pr=pop(f,q.r0+3,9);
+   o+=box(540,420,840,300,'#fff',pr,T(0,-80,40,'AVERAGE =',{fill:NAVY})+T(0,10,64,'RUNS',{font:'Mono',w:700})+`<rect x="-260" y="34" width="520" height="8" rx="4" fill="${INK}"/>`
+     +(f>=q.out4?T(0,116,64,'OUT',{font:'Mono',w:700,fill:RD}):T(0,116,64,'INNINGS',{font:'Mono',w:700,fill:GREY})),{rot:0});
+   if(f>=q.inn4&&f<q.out4)o+=cross(860,530,1,pop(f,q.inn4,7));
+   if(f>=q.out4)o+=stamp(540,760,'INNINGS NAHI, OUT',pop(f,q.out4,8),YEL,-3,54);
+   o+=src('Batting average = runs / times out');}
+  else if(f<q.b0){o+=head(2,'8 INNINGS, 6 OUT',BLUE,'#fff7e6');
+   o+=grid(f,(k,x,y)=>{const show=f>=q.not5;const no2=k>=6;return tile(x,y,pop(f,q.n0+3+k*2,7),'',no2&&show?'NOT OUT':'OUT',no2&&show?MINT:(no2?'#fff':'#ffd9d9'))});
+   if(f>=q.ek5)o+=T(770,790,36,'157* · 2018',{fill:NAVY,font:'Mono',w:700});
+   if(f>=q.pich)o+=T(770,845,36,'65* · 2025',{fill:NAVY,font:'Mono',w:700});
+   if(f>=q.pich)o+=T(400,815,28,'Not out: run jude,',{w:800,fill:GREY})+T(400,855,28,'OUT nahi juda',{w:800,fill:GREY});
+   o+=src('Navbharat Live, Al Jazeera, ESPNcricinfo');}
+  else {o+=head(3,'ASLI HISAAB',BLUE,'#eef4ff');
+   o+=board(540,400,1,pop(f,q.b0+3,9),'VIZAG ODI RECORD',[['Runs','652',YEL],['Kitni baar OUT','6',RD],['Average','?',MINT]]);}}
+ if(n=='end'){
+  if(f<q.z0){o+=head(3,'ASLI HISAAB',BLUE,'#eef4ff');
+   o+=board(540,330,1,1,'VIZAG ODI RECORD',[['652 / 6 OUT',f>=q.aath7?'108':'?',YEL],['652 / 8 innings',f>=q.iky?'81.5':'?',MINT]],{rp:[1,clamp((f-q.har7)/8)]});
+   if(f>=q.aath7&&f<q.iky)o+=stamp(540,720,'AVERAGE 108',pop(f,q.aath7,8),YEL,-3,64);
+   if(f>=q.iky)o+=stamp(540,720,'PER INNINGS ~81',pop(f,q.iky,8),MD,-3,60);
+   o+=src('652 / 6 = 108.67 · 652 / 8 = 81.5');}
+  else {const pc=pop(f,q.kohli,9),word='FIFTY',typed=word.slice(0,clamp(Math.floor((f-q.zt)/3),0,word.length)),cur=Math.floor(t*3)%2?'|':'';
+   o+=head(0,'KAL · PEHLA ODI',YEL,'#eef4ff');
+   o+=box(540,350,820,200,'#fff',pop(f,q.z0+3,9),T(0,-30,46,'IND vs SL · VIZAG',{fill:NAVY})+T(0,40,36,'13 Dec · 2 PM',{font:'Mono',w:700,fill:INK}),{rot:0});
+   if(f>=q.kohli)o+=box(540,680,820,190,'#fff',pc,T(-370,-50,30,'Kohli ke: FIFTY ya HUNDRED?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,typed+cur,{a:'start',font:'Mono',w:700})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1});
+   o+=src('Match details: IANS, 12 Dec 2026');}}
+ return o}
+// bottom strip: cricket stadium at dusk
+function strip(f){const t=f/FPS;let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#14183e"/>`;
+ [[60,960],[1020,960]].forEach(([x,y])=>{o+=`<rect x="${x-6}" y="${y}" width="12" height="300" fill="#2a2f66"/><rect x="${x-60}" y="${y-50}" width="120" height="60" rx="8" fill="#2a2f66"/>`+[0,1,2].map(k=>`<circle cx="${x-36+k*36}" cy="${y-20}" r="13" fill="#fff6c8"/>`).join('')+`<circle cx="${x}" cy="${y-20}" r="${150+8*Math.sin(t*2)}" fill="#fff6c8" opacity=".08"/>`});
+ o+=`<rect x="-700" y="1080" width="2500" height="200" fill="#232a62"/>`+[...Array(40)].map((_,k)=>`<circle cx="${-30+k*30}" cy="${1110+(k%3)*40}" r="9" fill="${['#ff6fa8','#5de0b0','#ffd23f','#4aa8ff'][(k+Math.floor(t*2))%4]}" opacity=".55"/>`).join('');
+ o+=`<rect x="-700" y="1270" width="2500" height="30" fill="${GRASS}"/><rect x="-700" y="1300" width="2500" height="900" fill="#2f7a47"/>`+[...Array(8)].map((_,k)=>`<rect x="${-700+k*320}" y="1300" width="160" height="900" fill="#34834d"/>`).join('');
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,210,'AVERAGE 108, KAISE?',p,YEL,-3,52)
+  +board(540,400,.82,p,'KOHLI · VIZAG · ODI',[['Average','108.66',YEL],['Innings','8',MINT]])+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
