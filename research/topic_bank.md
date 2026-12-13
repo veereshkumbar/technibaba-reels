@@ -44,3 +44,16 @@ Verdict: OLD LOOK WINS (skip about half, views >= every premium reel). Per SCHED
 10. Safety: Sanchar Saathi fake job call / loan scam awareness sheets as a "3 signs" reel - https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/FakeJobCalls.pdf
 - 2026-12-06 next-week rules: see research/weekly-2026-12-06.md (suggest old-look test for 9 AM; symptom-first safety topics; clay comments).
 
+
+## Added 2026-12-13 (weekly brief)
+1. Creator Guide: Edits "Check copyright" before posting (iOS first): stops the muted-reel problem before it happens; follow-up to our 17 Nov muted-reel guide - https://www.threads.com/@jonahmanzano/post/DgGC9cNEzMA · https://socialbee.com/blog/instagram-updates-news-features/
+2. Creator Guide: Stories can now be edited within 15 minutes of posting (typo fix without deleting) - https://socialbee.com/blog/instagram-updates-news-features/
+3. Creator Guide: AI label Part 2, "Captured with a camera" label for real footage (verify how to get it) - https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/
+4. Creator Guide: Content protection (flags reposts and AI-modified copies of your videos; small group first, verify India) - https://postd.ai/blog/news/instagram-new-features-december-2026
+5. Safety: Instagram barcode authentication test (backup codes alternative; for when the account is hacked) - https://socialbee.com/blog/instagram-updates-news-features/
+6. Safety: Saved posts search (iOS) - low urgency, only as a tip inside another reel - https://socialbee.com/blog/instagram-updates-news-features/
+7. Safety: "Happy New Year" greeting-link scam (window 25-31 Dec) - https://www.digit.in/news/general/new-year-2026-scam-alert-fake-whatsapp-or-telegram-greeting-links-can-drain-your-bank-account-how-to-stay-safe.html
+8. Safety: "Boss scam" Part 2, office version (finance staff, "meeting mein hoon") - follow-up to our 12 Dec breakout; Chennai Police 11 Dec 2026 (DT Next)
+9. Creator Guide: Instagram for TV in India, horizontal reels (wait for launch steps) - https://postd.ai/blog/news/instagram-new-features-december-2026
+10. Safety: fake mobile pop-up warnings (Kerala police) with a family-symptom hook - https://theprint.in/india/keralam-police-warn-public-against-cyber-fraud-through-fake-mobile-pop-ups/3083174/
+- 2026-12-13 next-week rules: see research/weekly-2026-12-13.md (quoted family-message hooks at 9 AM; rule-change angles at 7 PM; Creator Guides only for reach-at-stake pains).
