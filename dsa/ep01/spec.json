@@ -1,0 +1,579 @@
+{
+ "episode": 1,
+ "title": "Computer Memory Explained with School Lockers",
+ "short_title": "Memory",
+ "level": 1,
+ "voices": {
+  "b": [
+   "hm_psi",
+   "en-us",
+   1.0,
+   1.0,
+   1.0
+  ],
+  "c": [
+   "hm_omega",
+   "en-us",
+   1.1,
+   1.22,
+   1.06
+  ]
+ },
+ "links": [
+  {
+   "n": 1480,
+   "title": "Running Sum of 1d Array",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/running-sum-of-1d-array/"
+  },
+  {
+   "n": 1929,
+   "title": "Concatenation of Array",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/concatenation-of-array/"
+  },
+  {
+   "n": 1470,
+   "title": "Shuffle the Array",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/shuffle-the-array/"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "m_hook",
+   "chip": "EPISODE 1",
+   "head": "Memory",
+   "sfx": [
+    [
+     "lockers",
+     "pop"
+    ],
+    [
+     "open",
+     "blip"
+    ],
+    [
+     "eighteen",
+     "thud"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Namaste friends! Welcome back to Episode 1 of DSA. Yesterday we learned that arrangement decides speed.",
+     "cap": "Welcome to *Episode 1*",
+     "pose": "wave",
+     "expr": "happy",
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Today we visit the computer's kitchen. Its name is memory. But first, a story about Chotu's school.",
+     "cap": "Chotu's *school*",
+     "pose": "point",
+     "expr": "smug",
+     "cues": {
+      "lockers": "school"
+     }
+    },
+    {
+     "who": "c",
+     "tts": "Baba, my lunch box is in one of these lockers. But none of the lockers have numbers!",
+     "cap": "No *numbers* on lockers!",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "shocked",
+     "cues": {
+      "open": "none"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "So Chotu opens them one by one. Knock, knock, knock. In the worst case, he opens all eighteen lockers. Eighteen tries, and lunch time is over!",
+     "cap": "All *eighteen*?",
+     "pose": "count",
+     "expr": "sideeye",
+     "cues": {
+      "eighteen": "eighteen"
+     }
+    }
+   ]
+  },
+  {
+   "id": "m_numbers",
+   "chip": "STEP 1: GHAR",
+   "head": "Give every locker a number",
+   "sfx": [
+    [
+     "paint",
+     "pop"
+    ],
+    [
+     "seven",
+     "ding"
+    ],
+    [
+     "jump",
+     "whoosh"
+    ],
+    [
+     "addr",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Now the principal paints a number on every locker. Zero, one, two, and so on.",
+     "cap": "Number on *every locker*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "paint": "paints"
+     }
+    },
+    {
+     "who": "c",
+     "tts": "Baba, my lunch is in locker number seven!",
+     "cap": "Locker *seven*!",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "happy",
+     "cues": {
+      "seven": "seven"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Now Chotu does not search at all. He walks straight to locker seven. One step!",
+     "cap": "*One step*!",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "jump": "straight"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "A number on the door is called an address. With an address, you never search. You just go.",
+     "cap": "Address = *number*",
+     "pose": "up",
+     "expr": "explaining",
+     "cues": {
+      "addr": "address"
+     }
+    }
+   ]
+  },
+  {
+   "id": "m_naam",
+   "chip": "STEP 3: NAAM",
+   "head": "Now the proper names",
+   "sfx": [
+    [
+     "mem",
+     "pop"
+    ],
+    [
+     "addr",
+     "pop"
+    ],
+    [
+     "val",
+     "pop"
+    ],
+    [
+     "three",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Computer memory is exactly like this locker wall. Millions and millions of tiny lockers. We call each locker a box.",
+     "cap": "Memory = *boxes*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "mem": "Computer"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "The number on the door is its address. And what is inside the box is its value.",
+     "cap": "Address and *value*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "addr": "address",
+      "val": "value"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Memory, address, value. Three names, and you already understand them!",
+     "cap": "Three names, *done*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "three": "Three"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "m_computer",
+   "chip": "STEP 4: COMPUTER",
+   "head": "Python in the boxes",
+   "sfx": [
+    [
+     "code",
+     "type"
+    ],
+    [
+     "box",
+     "pop"
+    ],
+    [
+     "label",
+     "pop"
+    ],
+    [
+     "jump",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Let us write one line of Python. Age equals ten.",
+     "cap": "Age = *10*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "code": "Let"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Python picks a free box, say box one thousand, and puts ten inside it.",
+     "cap": "Box *1000* holds 10",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "box": "picks"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Then it sticks a name label on the box. The label says, age. This label is called a variable.",
+     "cap": "Label = *variable*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "label": "sticks",
+      "var": "variable"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Now when you say age, the computer reads the label and jumps straight to the box. No searching!",
+     "cap": "No *searching*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "jump": "jumps"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "m_list",
+   "chip": "STEP 4: COMPUTER",
+   "head": "Many boxes in a row",
+   "sfx": [
+    [
+     "row",
+     "pop"
+    ],
+    [
+     "fill0",
+     "pop"
+    ],
+    [
+     "fill1",
+     "pop"
+    ],
+    [
+     "fill2",
+     "pop"
+    ],
+    [
+     "skip",
+     "tick"
+    ],
+    [
+     "jump",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "What if you have many values? Python keeps the boxes side by side, in a row. This is called a list.",
+     "cap": "Boxes in a *row*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "row": "keeps"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Marks equals forty, fifty five, ninety. Three boxes, standing together, numbered zero, one, two.",
+     "cap": "Boxes *0, 1, 2*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "fill0": "forty",
+      "fill1": "fifty",
+      "fill2": "ninety"
+     }
+    },
+    {
+     "who": "c",
+     "tts": "Baba, why does counting start from zero?",
+     "cap": "Why *zero*?",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "confused"
+    },
+    {
+     "who": "b",
+     "tts": "Good question, Chotu! The number tells how many boxes to skip from the start. The first box skips nothing, so it is zero.",
+     "cap": "Number = *boxes to skip*",
+     "pose": "explain",
+     "expr": "smug",
+     "cues": {
+      "skip": "skip"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "So marks of two means skip two boxes. And there is ninety. One jump, no searching!",
+     "cap": "Jump to *ninety*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "jump": "jump"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "m_quiz",
+   "chip": "STEP 5: CHECK",
+   "head": "Quick quiz",
+   "sfx": [
+    [
+     "q",
+     "riser"
+    ],
+    [
+     "a",
+     "pop"
+    ],
+    [
+     "b",
+     "pop"
+    ],
+    [
+     "c",
+     "pop"
+    ],
+    [
+     "answer",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Quiz time! You can pause the video. A list has one hundred boxes, and you know the number of the box you want. How many steps to reach it?",
+     "cap": "Quiz *time*!",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "q": 0
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Is it A, one step? B, fifty steps? Or C, one hundred steps? You have five seconds. Go!",
+     "cap": "Pick *A, B or C*",
+     "pose": "count",
+     "expr": "smug",
+     "cues": {
+      "a": "A",
+      "b": "B",
+      "c": "C",
+      "go": "Go"
+     },
+     "gap_after": 5.2
+    },
+    {
+     "who": "b",
+     "tts": "The answer is A, one step! If you know the address, you jump straight there. Did you get it right? Tell me in the comments!",
+     "cap": "Answer: *1 step*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "answer": 0
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "m_recap",
+   "chip": "RECAP",
+   "head": "Three lines to remember",
+   "sfx": [
+    [
+     "r1",
+     "ding"
+    ],
+    [
+     "r2",
+     "ding"
+    ],
+    [
+     "r3",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Let us recap in three lines. One. Memory is a huge row of numbered boxes.",
+     "cap": "Memory = *numbered boxes*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "r1": "One"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Two. The number on a box is called its address.",
+     "cap": "Number = *address*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "r2": "Two"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Three. If you know the address, you reach the box in one step.",
+     "cap": "Address = *1 step*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "r3": "Three"
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "chip": "PRACTICE",
+   "head": "Your homework",
+   "sfx": [
+    [
+     "card",
+     "pop"
+    ],
+    [
+     "p1",
+     "pop"
+    ],
+    [
+     "p2",
+     "pop"
+    ],
+    [
+     "p3",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Now the fun part! Open the description of this video. I have put three LeetCode problems there, easiest first. They use lists, which are rows of boxes.",
+     "cap": "Solve them in the *description*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "card": "description",
+      "p1": "three",
+      "p2": "easiest",
+      "p3": "first"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Try them one by one. Do not worry if you get stuck. Everyone gets stuck. That is how we learn.",
+     "cap": "Everyone gets *stuck*",
+     "pose": "explain",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "m_outro",
+   "chip": "SEE YOU TOMORROW",
+   "head": "Next: Array",
+   "sfx": [
+    [
+     "tomorrow",
+     "pop"
+    ],
+    [
+     "sub",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Tomorrow, we meet the Array. What happens when you need one more box, but the next box is already taken? Come back and find out.",
+     "cap": "Tomorrow: *Array*",
+     "pose": "explain",
+     "expr": "smug",
+     "cues": {
+      "tomorrow": 0
+     }
+    },
+    {
+     "who": "b",
+     "tts": "If you liked this, press subscribe, so you never miss an episode. See you tomorrow. Namaste!",
+     "cap": "Press *Subscribe*",
+     "pose": "wave",
+     "expr": "happy",
+     "cues": {
+      "sub": "subscribe",
+      "bye": "Namaste"
+     },
+     "big": 1
+    }
+   ]
+  }
+ ]
+}
