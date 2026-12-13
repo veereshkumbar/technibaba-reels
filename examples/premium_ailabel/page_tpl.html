@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "AI label rule" (premium, Sunday Creator Guide 13 Dec 2026) =================
+ICONS.spark='<path d="M0,-40 C4,-12 12,-4 40,0 C12,4 4,12 0,40 C-4,12 -12,4 -40,0 C-12,-4 -4,-12 0,-40Z"/>';
+ICONS.film='<rect x="-38" y="-28" width="76" height="56" rx="8"/><path d="M-12,-14 L14,0 L-12,14Z"/>';
+ICONS.eye='<path d="M-40,0 C-20,-30 20,-30 40,0 C20,30 -20,30 -40,0Z"/><circle cx="0" cy="0" r="10"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),h1:F(1),ulta:WF(1,'ulta'),bina:WF(1,'bina'),naye:WF(1,'naye'),rec:WF(1,'recommend'),
+ sh:F(2),dost:WF(2,'dost'),ai2:WF(2,'ai'),q3:F(3),
+ a0:F(4),reel:WF(4,'reel'),next:WF(4,'next'),aak:WF(4,'aakhri'),on:WF(4,'on'),
+ b0:F(5),cart:WF(5,'cartoon'),nahi5:WF(5,'nahi'),asli:WF(5,'asli'),awaaz:WF(5,'awaaz'),
+ c0:F(6),notice:WF(6,'notice'),jodo:WF(6,'jodo'),galat:WF(6,'galat'),rev:WF(6,'review'),
+ e0:F(7),girti:WF(7,'girti'),bina7:WF(7,'bina'),prof:WF(7,'profile'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.bina,'tick'],
+ [q.sh+2,'blip'],[q.dost,'ding'],[q.q3+2,'blip'],
+ [q.reel,'tick'],[q.next,'click'],[q.on,'ding'],
+ [q.cart,'popin'],[q.nahi5,'ding'],[q.awaaz,'tick'],
+ [q.notice,'glitch'],[q.jodo,'click'],[q.rev,'ding'],
+ [q.girti,'ding'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function toggle(x,y,on,p=1){const k=Math.max(0,Math.min(1,on));return `<g opacity="${p}" transform="translate(${x},${y})"><rect x="-44" y="-26" width="88" height="52" rx="26" fill="${k>.5?PR.good:PR.card2}" stroke="${PR.line2}" stroke-width="2"/><circle cx="${-18+36*k}" cy="0" r="20" fill="${PR.text}"/></g>`}
+function crumbs(y,list,f,a,hiIdx,hiF,lab){const ws=list.map(c=>tw(c,28,700)+40),tot=ws.reduce((s,w)=>s+w,0)+40*(list.length-1);let x=-tot/2,cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="62" rx="31" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,27,28,c,{a:'middle',w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?40:0);if(k<list.length-1)cr+=PARROW(x-36,17,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Instagram · 2 Dec 2026 se');
+  o+=PCARD(CX-205,420,380,300,pin(f,q.ulta,8),PBADGE('spark',0,-80,PR.good,40)+PT(0,10,34,'AI label ON',{w:700})+PT(0,60,26,'Reach: normal',{w:500,fill:PR.muted})+PT(0,100,22,'(Instagram ke mutabik)',{w:500,fill:PR.dim}),{h:300,state:'good',on:f>=q.girti});
+  o+=PCARD(CX+205,420,380,300,pin(f,q.bina,8),PBADGE('eye',0,-80,PR.bad,40)+PT(0,10,34,'Bina label',{w:700})+PT(0,60,26,'Naye logon ko:',{w:500,fill:PR.muted})+PT(0,104,36,'Recommend nahi',{w:800,fill:PR.bad}),{h:300,state:f>=q.rec?'bad':'',on:f>=q.rec});
+  o+=PPILL(CX,650,'SIRF ASLI JAISI AI PHOTO / VIDEO / AWAAZ',pin(f,q.naye),{size:26});
+  o+=PT(CX,740,22,'Source: TechCrunch, Digital Trends, 2 Dec 2026',{w:500,fill:PR.muted,op:pin(f,q.rec+10)});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Us dost ko, jo',{a:'start',w:700})
+    +PT(-250,60,40,'AI se reels banata hai',{a:'start',w:700,fill:PR.good}),{on:f>=q.dost});
+  if(f>=q.q3-2)o+=PHEAD(CX,720,60,'Label *kaise* lagaun?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · Post karte waqt');
+  o+=crumbs(370,['Reel banao','Next','Last screen'],f,[q.reel,q.next,q.aak],2,q.aak+4,'PATH');
+  const tp=pin(f,q.aak,8),k=f<q.on?0:Math.min(1,(f-q.on)/6);
+  o+=PCARD(CX,600,800,180,tp,PBADGE('spark',-330,0,PR.text,34)+PT(-270,-8,36,'Add AI label',{a:'start',w:700})+PT(-270,36,22,'kuch phones pe: Label as made with AI',{a:'start',w:500,fill:PR.muted})+toggle(300,0,k),{h:180,state:k>.5?'good':'',on:k>.5});
+  o+=PT(CX,760,24,'Post pe "AI info" dikhega',{w:500,fill:PR.muted,op:pin(f,q.on+12)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · Label kab zaroori');
+  o+=PCARD(CX,380,800,170,pin(f,q.cart,8),PBADGE('film',-330,0,PR.text,36)+PT(-270,-10,36,'Cartoon, animation',{a:'start',w:700})+PT(-270,34,24,'ya chhota AI edit',{a:'start',w:500,fill:PR.muted})+PPILL(250,0,'ZAROORI NAHI',pin(f,q.nahi5),{size:24,col:PR.good}),{h:170,state:f>=q.nahi5?'good':''});
+  o+=PCARD(CX,590,800,170,pin(f,q.asli,8),PBADGE('eye',-330,0,PR.bad,36)+PT(-270,-10,36,'Asli jaisi photo,',{a:'start',w:700})+PT(-270,34,24,'video ya AI awaaz',{a:'start',w:500,fill:PR.muted})+PPILL(270,0,'ZAROORI',pin(f,q.awaaz+6),{size:24,col:PR.bad}),{h:170,state:f>=q.awaaz?'bad':'',on:f>=q.awaaz});
+  o+=PT(CX,740,24,'Test: koi isse asli samajh sakta hai?',{w:500,fill:PR.muted,op:pin(f,q.awaaz+12)});}
+ if(n=='why'){o+=PLABEL(CX,226,'Step 3 · Notice aaya?');
+  o+=PCARD(CX,370,800,150,pin(f,q.notice,8),PBADGE('bell',-330,0,PR.bad,34)+PT(-270,-6,32,'Is post ko recommend',{a:'start',w:700})+PT(-270,34,32,'nahi kiya jayega',{a:'start',w:700,fill:PR.bad}),{h:150,state:'bad'});
+  o+=PCARD(CX-205,580,380,180,pin(f,q.jodo,8),PBADGE('check',0,-40,PR.good,32)+PT(0,30,32,'Label jodo',{w:700})+PT(0,66,22,'eligible wapas',{w:500,fill:PR.muted}),{h:180,state:'good',on:f>=q.jodo&&f<q.galat});
+  o+=PCARD(CX+205,580,380,180,pin(f,q.galat,8),PBADGE('warn',0,-40,PR.text,32)+PT(0,30,30,'Request a review',{w:700})+PT(0,66,22,'galat flag ho toh',{w:500,fill:PR.muted}),{h:180,on:f>=q.rev});}
+ if(n=='end'){o+=PLABEL(CX,226,'Instagram ke mutabik');
+  o+=PPILL(CX,320,'Label se reach nahi girti',pin(f,q.e0+4),{solid:1,size:32,col:PR.good});
+  o+=PPILL(CX,410,'Baar baar bina label = poori profile',pin(f,q.prof-4),{size:28,col:PR.bad});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,610,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'AI reel pe *label*?',f,-14,{step:2})+PHEAD(540,386,56,'"Reach gir jayegi"',f,-6,{step:2})+
+  PPILL(540,500,'ULTA · BINA LABEL = RECOMMEND NAHI',pin(f,-3,5),{solid:1,size:36})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

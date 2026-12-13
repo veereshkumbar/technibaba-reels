@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "guides": [
+  {
+   "slug": "instagram-ai-label-realistic-ai-reels",
+   "date": "2026-12-13",
+   "title": "AI-made reel? Add the AI label, or Instagram stops recommending it",
+   "lane": "Creator Guide",
+   "summary": "Since 2 December 2026, Instagram makes realistic AI photos, videos and audio without an AI label ineligible for recommendations to new audiences. Instagram says the label itself does not reduce reach.",
+   "steps": [
+    {
+     "title": "Turn on the AI label when you post",
+     "body": "Create your reel as usual and tap Next. On the last screen (where you write the caption), turn on Add AI label (on some phones it reads Label as made with AI), then tap Share. The post then shows an AI info tag."
+    },
+    {
+     "title": "Know when the label is needed",
+     "body": "Needed: AI content someone could mistake for a real photo, video or recording, including realistic AI voices. Not needed: clearly stylised content such as cartoons and animation, or minor AI edits."
+    },
+    {
+     "title": "Got a notice? Add the label or request a review",
+     "body": "If Instagram tells you a post will not be recommended because a label is missing, add the label from that notice to restore eligibility. If your content is real and was flagged by mistake, tap Request a review."
+    },
+    {
+     "title": "Do not skip it repeatedly",
+     "body": "Instagram says profiles that repeatedly post unlabeled realistic AI content can lose recommendation eligibility for the whole profile, not just one post."
+    }
+   ],
+   "tip": "Instagram also warns you before you publish if your file carries industry-standard AI signals. If you see that warning, turn the label on.",
+   "caution": "Menu wording can differ by app version and phone. The rule is about realistic AI; when in doubt whether someone could mistake it for real, label it.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "TechCrunch: Instagram cracks down on undisclosed realistic AI-generated content (2 Dec 2026)",
+     "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/"
+    },
+    {
+     "title": "Digital Trends: Instagram unlabeled AI posts and recommendations",
+     "url": "https://www.digitaltrends.com/social-media/instagram-unlabeled-ai-posts-recommendations/"
+    },
+    {
+     "title": "Gizmodo: Instagram is coming for unlabeled AI content",
+     "url": "https://gizmodo.com/instagram-is-coming-for-unlabeled-ai-slop-2000848155"
+    },
+    {
+     "title": "Instagram Help Center: label content made with AI",
+     "url": "https://help.instagram.com/761121959519495"
+    },
+    {
+     "title": "Geekman: how to add the Instagram AI label (8 Dec 2026)",
+     "url": "https://www.geekman.in/instagram-ai-label/"
+    }
+   ]
+  },
   {
    "slug": "whatsapp-profile-photo-my-contacts-new-number-scam",
    "date": "2026-12-12",
