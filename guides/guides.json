@@ -2,6 +2,57 @@
  "updated": "2026-12-13",
  "guides": [
   {
+   "slug": "remote-access-app-check",
+   "date": "2026-12-14",
+   "title": "Screen-share app check: is someone else watching your phone?",
+   "lane": "Tutorial",
+   "summary": "Fraudsters posing as bank, KYC, refund or courier staff ask you to install a remote access or screen-sharing app. Once it runs, they see your whole screen, including OTPs and UPI PIN entry. Check your phone and your parents' phone in 2 minutes.",
+   "steps": [
+    {
+     "title": "Open the full app list",
+     "body": "Android: Settings > Apps > See all apps (on some phones: All apps). Samsung Galaxy: Settings > Apps (the list opens directly)."
+    },
+    {
+     "title": "Search for remote access apps",
+     "body": "Use the search icon and type desk, support, remote, screen and share. Look for any remote control or screen-sharing app that you did not install yourself, or that a caller asked you to install."
+    },
+    {
+     "title": "Uninstall it",
+     "body": "Tap the app > Uninstall > OK. Or: Play Store > Profile icon > Manage apps & devices > Manage > select the app > Uninstall."
+    },
+    {
+     "title": "Follow the rule",
+     "body": "Banks, KYC teams and refund desks never ask you to install an app or share your screen. Cut the call and call your bank yourself on the number printed on the back of your card or on its official website."
+    }
+   ],
+   "tip": "If a session is running right now, turn off mobile data and Wi-Fi first, then uninstall the app, then change your UPI PIN and net banking password.",
+   "caution": "Remote access apps are legal tools used for genuine IT support; the danger is installing one because a stranger asked. Never share the access code, OTP, PIN or CVV. If money was taken, call 1930 immediately and report at cybercrime.gov.in, then call your bank's fraud helpline.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Maharashtra Cyber Police warn citizens against four major online frauds (Free Press Journal, 13 Dec 2026)",
+     "url": "https://www.freepressjournal.in/mumbai/maharashtra-cyber-police-warn-citizens-against-four-major-online-frauds-issue-safety-tips-to-prevent-financial-losses"
+    },
+    {
+     "title": "NPCI cautions consumers against remote access app fraud, RBI alert 1/2019 (Outlook Business)",
+     "url": "https://www.outlookbusiness.com/personal-finance-news/npci-cautions-consumers-against-downloading-anydesk-app-2886"
+    },
+    {
+     "title": "SBI Card cautions customers about screen sharing fraud (Zee News)",
+     "url": "https://zeenews.india.com/personal-finance/sbi-fraud-alert-bank-cautions-customers-of-screen-sharing-fraud-check-how-to-stay-safe-2449800.html"
+    },
+    {
+     "title": "How to uninstall or disable apps on Galaxy smartphones (Samsung India)",
+     "url": "https://www.samsung.com/in/support/mobile-devices/how-to-remove-or-disable-embedded-apps/"
+    },
+    {
+     "title": "Delete, disable and manage apps on Android (Google Help)",
+     "url": "https://support.google.com/pixelphone/answer/2521768?hl=en"
+    }
+   ]
+  },
+  {
    "slug": "instagram-ai-label-realistic-ai-reels",
    "date": "2026-12-13",
    "title": "AI-made reel? Add the AI label, or Instagram stops recommending it",
