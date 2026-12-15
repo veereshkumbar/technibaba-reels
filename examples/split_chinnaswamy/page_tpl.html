@@ -1,0 +1,100 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "Bengaluru mein chakke aasaan kyun" IND v SL 2nd ODI Chinnaswamy 16 Dec 2026 (plain split layout, old look, 15 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',GRASS='#3f9a5a';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const ball=(x,y,s,p,col='#c8262b')=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><circle r="20" fill="${col}" stroke="${INK}" stroke-width="4"/><path d="M-12,-14 Q-4,0 -12,14 M12,-14 Q4,0 12,14" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></g>`;
+const wkt=(x,y,s,p,fallen)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)}) rotate(${fallen?-28*Math.min(1,p):0})">`+[-14,0,14].map(dx=>`<rect x="${dx-4}" y="-50" width="8" height="70" rx="3" fill="#f3e2b3" stroke="${INK}" stroke-width="3"/>`).join('')+`<rect x="-20" y="-56" width="40" height="7" rx="3" fill="#f3e2b3" stroke="${INK}" stroke-width="2"/></g>`;
+
+const oval=(x,y,rx,ry,p,col,lab,len)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${Math.min(1.1,p)})"><ellipse rx="${rx}" ry="${ry}" fill="${GRASS}" stroke="${INK}" stroke-width="6"/><ellipse rx="${rx-14}" ry="${ry-14}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10" opacity=".8"/><rect x="-12" y="-38" width="24" height="76" rx="4" fill="#e9d9a6" stroke="${INK}" stroke-width="3"/><line x1="0" y1="-38" x2="0" y2="${-ry+16}" stroke="${col}" stroke-width="8" stroke-linecap="round"/><path d="M-14,${-ry+30} L0,${-ry+12} L14,${-ry+30}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`+T(0,ry+56,40,lab,{fill:INK})+`<rect x="${-rx*0.55}" y="${-ry*0.45-40}" width="${rx*1.1}" height="76" rx="20" fill="#fff" stroke="${INK}" stroke-width="5"/>`+T(0,-ry*0.45+12,50,len,{font:'Mono',w:700,fill:col})+`</g>`;
+// cue frames (0 hook,1-2 notab,3 share,4-6 how,7-9 end)
+const q={a0:F(1),taakat:WF(1,'taakat'),nahi1:WF(1,'nahi'),pitch:WF(1,'pitch'),woh:WF(1,'woh'),
+ b0:F(2),chhota:WF(2,'chhota'),hawa:WF(2,'hawa'),
+ s0:F(3),dost:WF(3,'dost'),chin:WF(3,'chinnaswamy'),bada:WF(3,'bada'),
+ h0:F(4),bnd:WF(4,'boundary'),n65:WF(4,'65'),ah0:F(5),ahm:WF(5,'ahmedabad'),n75:WF(6,'75'),n10:WF(6,'10'),
+ e0:F(7),n900:WF(7,'900'),hw:WF(7,'hawa'),ruk:WF(7,'rukawat'),
+ c0:F(8),zy:WF(8,'zyada'),
+ z0:F(9),sc:WF(9,'score'),zh:WF(9,'300')};
+[[q.a0+3,'swish'],[q.taakat,'blip'],[q.nahi1,'crack'],[q.pitch,'blip'],[q.woh,'crack'],
+ [q.b0+3,'swish'],[q.chhota,'ding'],[q.hawa,'ding'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.bada,'glitch'],[q.bada+16,'ding'],
+ [q.h0+3,'pop'],[q.bnd,'tick'],[q.n65,'ding'],[q.ahm,'pop'],[q.n75,'tick'],
+ [q.e0+3,'pop'],[q.hw,'blip'],[q.ruk,'tick'],
+ [q.c0+3,'swish'],[q.zy,'ding'],
+ [q.z0+3,'pop'],[q.sc,'blip'],[q.zh,'type'],[q.zh+8,'type']].forEach(([f,t])=>sfx(f,t));
+const ROWS=[['Seedhi boundary','65 m',MINT],['Ahmedabad','75 m',GREY],['Samundar se','~900 m',YEL]];
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||n=='notab'){o+=head(0,'IND vs SL · 2nd ODI · BENGALURU',YEL,'#eef4ff');
+  if(n=='q'||f<q.b0){
+   if(f<q.a0){o+=board(540,330,1,pop(f,F(0)+3,9),'CHINNASWAMY · BENGALURU',ROWS.slice(0,1).concat([ROWS[2]]));
+     o+=ball(540,800,2.2,pop(f,F(0)+20,8))}
+   else{
+   o+=box(540,380,760,150,'#fff',pop(f,q.a0+3,8),T(0,22,56,'Sirf TAAKAT?',{fill:BLUE}),{rot:-1.5});
+   if(f>=q.nahi1)o+=cross(880,330,1.2,pop(f,q.nahi1,7));
+   if(f>=q.pitch)o+=box(540,640,760,150,'#fff',pop(f,q.pitch,8),T(0,22,56,'Sirf PITCH?',{fill:BLUE}),{rot:1.5});
+   if(f>=q.woh)o+=cross(880,590,1.2,pop(f,q.woh,7))+stamp(540,860,'DONO NAHI',pop(f,q.woh+6,8),RD,-4,60);}
+  } else {
+   o+=T(540,330,52,'ASLI WAJAH: 2',{fill:NAVY});
+   if(f>=q.b0+6){const p=pop(f,q.b0+6,9);o+=box(310,600,400,330,'#fff',p,T(0,-100,40,'1',{font:'Mono',w:700,fill:MD})+T(0,10,46,'CHHOTA',{fill:INK})+T(0,70,46,'GROUND',{fill:INK}),{rot:-2})+tick(160,450,1,p)}
+   if(f>=q.hawa){const p=pop(f,q.hawa,9);o+=box(770,600,400,330,'#fff',p,T(0,-100,40,'2',{font:'Mono',w:700,fill:MD})+T(0,10,46,'PATLI',{fill:INK})+T(0,70,46,'HAWA',{fill:INK}),{rot:2})+tick(920,450,1,p)}}}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,880,170,'#fff',pop(f,q.s0+3,9),T(-400,-10,40,'Woh dost jo bole:',{a:'start'})+T(-400,52,40,'"CHAKKA = BADA PLAYER"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.bada)o+=cross(920,300,1.1,pop(f,q.bada,7));
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,640,1.6,pb)+stamp(540,830,'BHEJO',pb,MD,-6,60)}}
+ if(n=='how'){o+=head(1,'BOUNDARY KA NAAP',BLUE,'#eef4ff');
+  const two=f>=q.ahm;
+  o+=oval(two?290:540,570,two?180:240,two?220:250,pop(f,q.h0+3,9),MINT,'BENGALURU',f>=q.n65?'65 m':'? m');
+  if(two)o+=oval(765,570,210,250,pop(f,q.ahm,9),RD,'AHMEDABAD',f>=q.n75?'75 m':'? m');
+  o+=T(540,302,30,'Seedhi boundary, average (Wisden)',{w:800,fill:GREY});
+  if(f>=q.n10)o+=stamp(540,935,'10 m KA FARAK',pop(f,q.n10,8),YEL,-3,46);}
+ if(n=='end'){o+=head(2,'HAWA KA KHEL',MINT,'#fff7e6');
+  if(f<q.c0){const pa=pop(f,q.e0+3,9);
+   // altitude gauge
+   o+=`<g opacity="${clamp(pa)}"><rect x="140" y="860" width="800" height="16" rx="8" fill="${BLUE}"/>`+T(150,920,30,'Samundar · 0 m',{a:'start',w:800,fill:BLUE})+`<path d="M260,860 L470,${860-460*clamp((f-q.e0)/40)} L680,860 z" fill="#8a9bb3" stroke="${INK}" stroke-width="5"/></g>`;
+   if(f>=q.n900)o+=box(720,360,380,130,'#fff',pop(f,q.n900,8),T(0,24,52,'BLR ~900 m',{font:'Mono',w:700,fill:NAVY}),{rot:2});
+   if(f>=q.hw){const p=clamp((f-q.hw)/10);for(let k=0;k<14;k++){const x=200+(k*137)%680,y=470+((k*53)%300);o+=`<circle cx="${x}" cy="${y}" r="9" fill="${GREY}" opacity="${p*.7}"/>`}o+=T(720,600,40,'Hawa patli',{a:'start',fill:INK,extra:`opacity="${p}"`})}
+   if(f>=q.ruk)o+=stamp(540,700,'RUKAWAT KAM',pop(f,q.ruk,8),MD,-4,56);}
+  else if(f<q.z0){const pa=clamp((f-q.c0-3)/20);
+   const arc=(x1,peak,col,dash,pp)=>`<path d="M160,860 Q${(160+x1)/2},${peak} ${x1},860" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round" ${dash?'stroke-dasharray="20 16"':''} opacity="${pp}"/>`;
+   o+=`<rect x="120" y="860" width="840" height="14" rx="7" fill="${GRASS}"/>`+arc(700,340,GREY,1,pa)+T(560,910,30,'Samundar ke paas',{w:800,fill:GREY,extra:`opacity="${pa}"`});
+   if(f>=q.zy){const p=clamp((f-q.zy)/12);o+=arc(900,300,RD,0,p)+ball(900,850,1.4,pop(f,q.zy,8))+T(880,910,30,'Bengaluru',{w:800,fill:RD})+stamp(540,420,'ZYADA DOOR',pop(f,q.zy+4,8),YEL,-3,56)}
+   o+=T(540,980,24,'Illustration, scale nahi',{w:800,fill:GREY});}
+  else {const pc=pop(f,q.z0+3,9),word='300',typed=word.slice(0,clamp(Math.floor((f-q.zh)/4),0,word.length)),cur=Math.floor(t*3)%2?'|':'';
+   o+=board(540,330,.9,1,'2nd ODI · BENGALURU · 16 DEC',[['Shuru','2 PM',YEL],['Series','SL 1-0',RD]],{hc:YEL});
+   o+=box(540,780,820,190,'#fff',pc,T(-370,-50,30,'Kal ka score: 300 ya 350?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,typed+cur,{a:'start',font:'Mono',w:700})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1})}}
+ return o}
+// bottom strip: stadium with floodlights
+function strip(f){const t=f/FPS;let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#9cc7e8"/>`;
+ [[120,960],[960,960]].forEach(([x,y])=>{o+=`<rect x="${x-6}" y="${y}" width="12" height="140" fill="#5d6472"/><rect x="${x-50}" y="${y-40}" width="100" height="44" rx="6" fill="#fff8d0" stroke="#5d6472" stroke-width="5"/>`});
+ o+=`<rect x="-700" y="1080" width="2500" height="200" fill="#5d7fa3"/>`+[...Array(40)].map((_,k)=>`<rect x="${-30+k*30}" y="${1100+(k%3)*40}" width="16" height="16" rx="4" fill="${['#8fb0d0','#ffd23f','#ff8a5c'][k%3]}" opacity=".7"/>`).join('');
+ o+=`<rect x="-700" y="1270" width="2500" height="30" fill="${GRASS}"/><rect x="-700" y="1300" width="2500" height="900" fill="#2f7a47"/>`+[...Array(8)].map((_,k)=>`<rect x="${-700+k*320}" y="1300" width="160" height="900" fill="#34834d"/>`).join('');
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,210,'CHAKKE ITNE AASAAN KYUN?',p,YEL,-3,44)
+  +board(540,400,.82,p,'CHINNASWAMY · BENGALURU',ROWS)+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
