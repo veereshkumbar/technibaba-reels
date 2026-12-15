@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "guides": [
+  {
+   "slug": "sponsored-fake-shopping-ad-chrome-enhanced-protection",
+   "date": "2026-12-15",
+   "title": "Top of Google is not proof: fake 'Sponsored' shopping ads and the Chrome setting that warns you",
+   "lane": "Tutorial",
+   "summary": "Police in Maharashtra have warned about fake 'Sponsored' search ads that promise big discounts (up to 50% off new phones) and lead to cloned shopping sites that steal card details. Turn on Chrome's strongest Safe Browsing level on your phone and your parents' phone, and never buy through the ad itself.",
+   "steps": [
+    {
+     "title": "Open Chrome's privacy settings",
+     "body": "Android: open Chrome > tap the three dots (More) at the top right > Settings > Privacy and security. Do the same on your parents' phone."
+    },
+    {
+     "title": "Turn on Enhanced protection",
+     "body": "Tap Safe Browsing > select Enhanced protection. Google describes it as protection from known and potential new dangers (Standard covers known dangers only), and says Enhanced users are about twice as safe from phishing as Standard users. It warns you before many dangerous sites, but no setting catches every new fake site."
+    },
+    {
+     "title": "Never buy through the ad",
+     "body": "Saw a big discount in a search ad or a 'Sponsored' result? Do not tap it. Open the shop's official app, or type its address yourself, and look for the same offer there. On any payment page, check the spelling of the web address and that it starts with https."
+    },
+    {
+     "title": "If money was taken",
+     "body": "Call your bank to block the card, then call 1930 or report at cybercrime.gov.in at once. Reporting within the first hour gives the best chance of freezing the money."
+    }
+   ],
+   "tip": "A 'Sponsored' label means someone paid to show the result. It is not a check that the shop is genuine.",
+   "caution": "Too-good discounts on the newest phones are the most common bait. If the price is half of every other store, treat it as fake until proven otherwise.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Maharashtra Cyber warns of search engine fraud as fake shopping ads target online buyers (Free Press Journal, 8 Dec 2026)",
+     "url": "https://www.freepressjournal.in/mumbai/maharashtra-cyber-warns-of-search-engine-fraud-as-fake-shopping-ads-target-online-buyers"
+    },
+    {
+     "title": "Maharashtra Cyber Police warn citizens against four major online frauds (Free Press Journal, 13 Dec 2026)",
+     "url": "https://www.freepressjournal.in/mumbai/maharashtra-cyber-police-warn-citizens-against-four-major-online-frauds-issue-safety-tips-to-prevent-financial-losses"
+    },
+    {
+     "title": "Choose your Safe Browsing protection level in Chrome (Google Chrome Help)",
+     "url": "https://support.google.com/chrome/answer/9890866"
+    },
+    {
+     "title": "How to enable Safe Browsing in Google Chrome on Android (Help Net Security)",
+     "url": "https://www.helpnetsecurity.com/2024/10/24/how-to-enable-safe-browsing-in-google-chrome-on-android/"
+    },
+    {
+     "title": "Defending 1 billion Chrome users with Enhanced Protection (Google blog, Feb 2025)",
+     "url": "https://blog.google/products/chrome/google-chrome-safe-browsing-one-billion-users/"
+    }
+   ]
+  },
   {
    "slug": "remote-access-app-check",
    "date": "2026-12-14",
