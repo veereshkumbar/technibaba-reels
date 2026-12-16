@@ -1,0 +1,26 @@
+{
+  "role": "freelancer",
+  "wall_joke": "ADVANCE KAB AAYEGA",
+  "premise": "A client (coin Baba) refuses the freelancer's advance because 'AI free mein bana dega'; the AI-made furniture website orders pizza, the client asks for a quick fix, and the twist: the AI itself tells the client to hire a freelancer, so the advance arrives at double rate and the AI subscription is cancelled.",
+  "lines": [
+    {"who": "h", "text": "Project shuru karein? Pehle advance bhejo."},
+    {"who": "b", "text": "Advance? AI free mein bana dega."},
+    {"who": "h", "text": "Theek hai. AI se bana lo."},
+    {"who": "b", "text": "Dekho, AI ne website bana di."},
+    {"who": "h", "text": "Badhai ho. Chal rahi hai?"},
+    {"who": "b", "text": "Button dabao, pizza order hota hai."},
+    {"who": "h", "text": "Aapka business toh furniture ka hai!"},
+    {"who": "b", "text": "Haan. Thoda sa fix kar doge?"},
+    {"who": "h", "text": "Kar dunga. Pehle advance."},
+    {"who": "b", "text": "AI bolta hai, freelancer mehenga hai."},
+    {"who": "h", "text": "Toh AI se hi fix karwao."},
+    {"who": "b", "text": "Usne bola, kisi freelancer ko bulao."},
+    {"who": "h", "text": "Ab rate double. Advance pehle."},
+    {"who": "b", "text": "Bhej diya. AI subscription cancel."}
+  ],
+  "laptop_texts": ["ADVANCE PEHLE", "PIZZA.EXE", "INVOICE_V2_FINAL"],
+  "caption": "Client bola, advance kyun do, AI free mein website bana dega. AI ne bana bhi di.\n\nFurniture ki website pe button dabao toh pizza order hota tha.\nAur fix ke liye AI ne khud bola: kisi freelancer ko bulao.\n\nYe apne freelancer dost ko bhejo, jiska advance abhi tak nahi aaya.\n\n#freelancerlife #freelancer #clientsbelike #webdesign #aitools #claycomedy #technibaba #reelsindia",
+  "comment_question": "Aapka sabse lamba pending payment kitne din ka? Ek number likho.",
+  "share_ask": "Ye apne freelancer dost ko bhejo",
+  "notes": "Queued by the 16 Dec 5 PM scheduled run (Wednesday). Role rotation: designer (12 Dec), video editor (9 Dec), HR recruiter (5 Dec), developer (ep8, 4 Dec), QA tester (2 Dec); freelancer not used yet. 14 lines, each under 8 words, alternating host and coin Baba (here the client). Escalation: no advance -> broken AI site -> fix without advance; twist = the AI itself sends the client to a freelancer, so the host was right; punch = double rate and AI subscription cancelled. No real company, person or product names."
+}

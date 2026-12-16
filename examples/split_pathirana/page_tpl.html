@@ -1,0 +1,113 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "28 crore ki boli, milenge 18" IPL 2027 auction Goa 16 Dec 2026 (plain split layout, old look, 16 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',GRASS='#3f9a5a';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const ball=(x,y,s,p,col='#c8262b')=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><circle r="20" fill="${col}" stroke="${INK}" stroke-width="4"/><path d="M-12,-14 Q-4,0 -12,14 M12,-14 Q4,0 12,14" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></g>`;
+const wkt=(x,y,s,p,fallen)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)}) rotate(${fallen?-28*Math.min(1,p):0})">`+[-14,0,14].map(dx=>`<rect x="${dx-4}" y="-50" width="8" height="70" rx="3" fill="#f3e2b3" stroke="${INK}" stroke-width="3"/>`).join('')+`<rect x="-20" y="-56" width="40" height="7" rx="3" fill="#f3e2b3" stroke="${INK}" stroke-width="2"/></g>`;
+
+
+// cue frames (0 hook,1-2 notab,3 share,4-5 how,6-8 end)
+const q={a0:F(1),boli:WF(1,'boli'),par:WF(1,'par'),n18:WF(1,'18'),
+ b0:F(2),n10:WF(2,'10'),mum:WF(2,'mumbai'),
+ s0:F(3),dost:WF(3,'dost'),bl:WF(3,'boli'),kam:WF(3,'kamai'),
+ h0:F(4),r28:WF(4,'28'),naya:WF(4,'naya'),
+ l0:F(5),vid:WF(5,'videshi'),lim:WF(5,'limit'),l18:WF(5,'18'),
+ e0:F(6),pur:WF(6,'purse'),bq:WF(6,'baaki'),wel:WF(6,'welfare'),
+ c0:F(7),bada:WF(7,'bada'),cho:WF(7,'chhote'),zy:WF(7,'zyada'),
+ z0:F(8),sahi:WF(8,'sahi'),ek:WF(8,'ek')};
+[[q.a0+3,'swish'],[q.par,'crack'],
+ [q.b0+3,'swish'],[q.n10,'blip'],[q.mum,'tick'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.kam,'glitch'],[q.kam+16,'ding'],
+ [q.h0+3,'pop'],[q.r28,'cash'],[q.naya,'ding'],
+ [q.l0+3,'swish'],[q.lim,'tick'],[q.l18+4,'ding'],
+ [q.e0+3,'pop'],[q.pur,'tick'],[q.bq,'blip'],
+ [q.c0+3,'swish'],[q.bada,'blip'],[q.cho,'crack'],
+ [q.z0+3,'pop'],[q.sahi,'blip'],[q.ek,'type'],[q.ek+8,'type']].forEach(([f,t])=>sfx(f,t));
+const ROWS=[['Boli','28 Cr',YEL],['Milenge','18 Cr',MINT],['Baaki','10 Cr ?',RD]];
+// horizontal money bar 0..28 Cr
+const BX0=150,BW=780,cr=v=>BX0+BW*v/28;
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||n=='notab'){o+=head(0,'IPL 2027 AUCTION · GOA',YEL,'#eef4ff');
+  if(f<q.a0){o+=board(540,360,1,pop(f,F(0)+3,9),'BOLI vs KAMAI',ROWS.slice(0,2));
+    o+=T(540,800,150,'28?',{font:'Mono',w:700,fill:NAVY,extra:`opacity="${clamp(pop(f,F(0)+20,8))}"`});}
+  else if(f<q.b0){
+   o+=box(540,380,780,170,'#fff',pop(f,q.a0+3,8),T(0,-20,36,'BOLI',{fill:GREY,w:800})+T(0,44,70,'28 CRORE',{font:'Mono',w:700,fill:BLUE}),{rot:-1.5});
+   if(f>=q.n18)o+=box(540,680,780,190,MINT,pop(f,q.n18,8),T(0,-24,36,'MILENGE SIRF',{fill:INK,w:800})+T(0,52,84,'18 CRORE',{font:'Mono',w:700,fill:INK}),{rot:1.5});
+  } else {
+   o+=T(540,330,48,'28 − 18 = ?',{font:'Mono',w:700,fill:NAVY});
+   o+=box(540,580,700,260,'#fff',pop(f,q.b0+4,9),T(0,-50,40,'BAAKI',{fill:GREY,w:800})+T(0,60,110,'10 CR',{font:'Mono',w:700,fill:RD}),{rot:-2});
+   if(f>=q.mum)o+=stamp(540,880,'MUMBAI KI BACHAT?',pop(f,q.mum,8),YEL,-3,50);}}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,880,170,'#fff',pop(f,q.s0+3,9),T(-400,-10,40,'Woh dost jo bole:',{a:'start'})+T(-400,52,40,'"BOLI JITNI = KAMAI UTNI"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.kam)o+=cross(920,300,1.1,pop(f,q.kam,7));
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,640,1.6,pb)+stamp(540,830,'BHEJO',pb,MD,-6,60)}}
+ if(n=='how'){
+  if(f<q.l0){o+=head(1,'AUCTION KA RECORD',BLUE,'#eef4ff');
+   o+=board(540,360,1,pop(f,q.h0+3,9),'SABSE MEHENGI BOLI',[['Pathirana (MI), IPL 2027','28 Cr',f>=q.r28?YEL:GREY],['Pant (LSG), IPL 2025','27 Cr',GREY]],{rp:[clamp((f-q.r28+6)/8),clamp((f-q.r28-6)/8)]});
+   o+=T(540,700,30,'Source: ESPN, 16 Dec 2026',{w:800,fill:GREY});
+   if(f>=q.naya)o+=stamp(540,840,'NAYA RECORD',pop(f,q.naya,8),YEL,-3,64);}
+  else {o+=head(2,'FEES KI LIMIT',RD,'#fff7e6');
+   o+=T(540,320,40,'Videshi khiladi · mini auction',{fill:NAVY});
+   const pa=clamp((f-q.l0-3)/18);
+   o+=`<g opacity="${pa}"><rect x="${BX0}" y="520" width="${BW}" height="110" rx="18" fill="#dfe3ee" stroke="${INK}" stroke-width="5"/>`+T(cr(28),490,36,'28 Cr boli',{a:'end',font:'Mono',w:700,fill:GREY})+`</g>`;
+   if(f>=q.l18){const p=clamp((f-q.l18)/14);o+=`<rect x="${BX0}" y="520" width="${(cr(18)-BX0)*p}" height="110" rx="18" fill="${MINT}" stroke="${INK}" stroke-width="5"/>`}
+   if(f>=q.lim){const p=clamp((f-q.lim)/10);o+=`<line x1="${cr(18)}" y1="${700-260*p}" x2="${cr(18)}" y2="700" stroke="${RD}" stroke-width="10" stroke-dasharray="22 14" stroke-linecap="round"/>`;
+    if(p>=1)o+=stamp(cr(18),790,'LIMIT 18 Cr',pop(f,q.lim+10,8),RD,-3,52);}
+   o+=T(540,960,24,'Indian khiladi pe ye limit nahi (reports)',{w:800,fill:GREY});}}
+ if(n=='end'){o+=head(3,'BAAKI 10 KAHAN?',MINT,'#eef4ff');
+  if(f<q.c0){const pa=clamp((f-q.e0-3)/14),split=f>=q.bq;
+   o+=T(540,320,40,'MI ke purse se kate: 28 Cr',{fill:NAVY,extra:`opacity="${pa}"`});
+   if(!split)o+=`<rect x="${BX0}" y="430" width="${BW*pa}" height="140" rx="20" fill="${YEL}" stroke="${INK}" stroke-width="6"/>`+T(540,522,60,'28 Cr',{font:'Mono',w:700,fill:INK,extra:`opacity="${pa}"`});
+   else{const p=clamp((f-q.bq)/10),gap=30*p;
+    o+=`<rect x="${BX0}" y="430" width="${cr(18)-BX0}" height="140" rx="20" fill="${MINT}" stroke="${INK}" stroke-width="6"/>`+T((BX0+cr(18))/2,522,60,'18 Cr',{font:'Mono',w:700,fill:INK});
+    o+=`<rect x="${cr(18)+gap}" y="430" width="${cr(28)-cr(18)}" height="140" rx="20" fill="${YEL}" stroke="${INK}" stroke-width="6"/>`+T((cr(18)+cr(28))/2+gap,522,60,'10 Cr',{font:'Mono',w:700,fill:INK});
+    o+=T((BX0+cr(18))/2,630,34,'Pathirana ko',{w:800,fill:NAVY,extra:`opacity="${p}"`});}
+   if(f>=q.wel){o+=box(700,800,500,200,'#fff',pop(f,q.wel,8),T(0,-28,40,'BCCI',{fill:NAVY})+T(0,40,40,'WELFARE FUND',{fill:MD}),{rot:2});
+    o+=`<path d="M${cr(23)},585 L${cr(23)-40},695" stroke="${INK}" stroke-width="8" stroke-linecap="round" opacity="${clamp((f-q.wel)/8)}"/>`;}
+   o+=T(540,975,24,'Source: The Daily Star, Sunday Guardian (16 Dec 2026)',{w:800,fill:GREY});}
+  else if(f<q.z0){
+   o+=T(540,320,42,'Niyam kyun? (reports)',{fill:NAVY});
+   const p1=pop(f,q.c0+3,9);o+=box(310,560,400,280,'#fff',p1,T(0,-60,34,'BADA',{fill:GREY,w:800})+T(0,0,40,'MEGA',{fill:INK})+T(0,50,40,'AUCTION',{fill:INK}),{rot:-2});
+   if(f>=q.bada)o+=stamp(310,700,'SKIP?',pop(f,q.bada+4,8),RD,-6,44);
+   if(f>=q.cho){const p2=pop(f,q.cho,9);o+=box(770,560,400,280,'#fff',p2,T(0,-60,34,'CHHOTA',{fill:GREY,w:800})+T(0,0,40,'MINI',{fill:INK})+T(0,50,40,'AUCTION',{fill:INK}),{rot:2})+`<path d="M520,560 L640,560 M610,530 L640,560 L610,590" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="${p2}"/>`}
+   if(f>=q.zy)o+=stamp(540,880,'ZYADA KAMAI NAHI',pop(f,q.zy,8),MD,-3,52);}
+  else {const pc=pop(f,q.z0+3,9),cur=Math.floor(t*3)%2?'|':'';
+   o+=board(540,330,.9,1,'IPL 2027 · PATHIRANA',[['Boli','28 Cr',YEL],['Milenge','18 Cr',MINT]],{hc:YEL});
+   o+=box(540,780,820,190,'#fff',pc,T(-370,-50,30,'Ye niyam: SAHI ya GALAT?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,(f>=q.ek?'Ek word...':'')+cur,{a:'start',font:'Mono',w:700,fill:GREY})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1})}}
+ return o}
+// bottom strip: auction hall (navy wall, spotlights, paddles)
+function strip(f){const t=f/FPS;let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#1d2a55"/>`;
+ [[200,960],[540,940],[880,960]].forEach(([x,y])=>{o+=`<path d="M${x-30},${y} L${x+30},${y} L${x+140},1300 L${x-140},1300 z" fill="#fff8d0" opacity=".08"/><rect x="${x-34}" y="${y-30}" width="68" height="34" rx="8" fill="#5d6472"/>`});
+ o+=`<rect x="-700" y="1100" width="2500" height="22" fill="#2c3d75"/>`+[...Array(12)].map((_,k)=>{const x=40+k*92,up=(Math.floor(t*1.3)+k)%5==0;return `<line x1="${x}" y1="1210" x2="${x}" y2="${up?1130:1170}" stroke="#c9b48a" stroke-width="6"/><circle cx="${x}" cy="${up?1120:1160}" r="22" fill="${['#ffd23f','#ff8a5c','#8fb0d0'][k%3]}" stroke="#0b1020" stroke-width="3"/>`}).join('');
+ o+=`<rect x="-700" y="1210" width="2500" height="90" fill="#273463"/><rect x="-700" y="1300" width="2500" height="900" fill="#141c3a"/>`;
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,210,'28 CR KI BOLI. MILENGE 18?',p,YEL,-3,44)
+  +board(540,400,.82,p,'IPL 2027 AUCTION · PATHIRANA',ROWS)+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
