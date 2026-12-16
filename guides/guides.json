@@ -2,6 +2,61 @@
  "updated": "2026-12-15",
  "guides": [
   {
+   "slug": "lock-screen-airplane-mode-stolen-phone",
+   "date": "2026-12-16",
+   "title": "Stop a thief turning on Airplane mode from your lock screen",
+   "lane": "Tutorial",
+   "summary": "A snatched phone can be taken offline from the lock screen in two seconds, which makes tracking it much harder. Block network controls on the lock screen so they need your PIN or fingerprint.",
+   "steps": [
+    {
+     "title": "Samsung Galaxy",
+     "body": "Settings > Lock screen and AOD > Secure lock settings > turn ON Lock network and security. On some One UI versions it is under Settings > Security and privacy > Secure lock settings. Fastest: open Settings, tap the search icon and type Lock network. When ON, turning off mobile data or Wi-Fi or powering off the locked phone asks for your unlock first."
+    },
+    {
+     "title": "iPhone",
+     "body": "Settings > Face ID & Passcode (older iPhones: Touch ID & Passcode) > enter your passcode > scroll to Allow access when locked > turn Control Centre OFF. Control Centre then cannot be opened from the lock screen, so Airplane mode cannot be switched on without unlocking."
+    },
+    {
+     "title": "Redmi / Xiaomi / POCO",
+     "body": "Settings > Notifications & Control center > Items shown on the Lock screen after swiping down > turn Control center OFF. Names can differ slightly by HyperOS/MIUI version; search Settings for lock screen if you do not see it."
+    },
+    {
+     "title": "Test it now (10 seconds)",
+     "body": "Lock the phone, swipe down from the top of the lock screen and try to tap Airplane mode or mobile data. If it works without unlocking, the setting is still off. Do the same on your parents' phones."
+    }
+   ],
+   "tip": "Also keep Find My Device (Android: Settings > Google > All services > Find My Device) or Find My (iPhone) switched on, and on Android turn on Theft protection: Settings > Google > All services > Theft protection (Theft Detection Lock, Offline Device Lock).",
+   "caution": "Some Samsung users report the quick panel tiles are still visible on the lock screen with this setting on; the network and power-off actions should still ask for your unlock. If your phone is stolen, lock it remotely at android.com/lock or icloud.com/find, then block the SIM with your operator and report the phone at sancharsaathi.gov.in (CEIR).",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Gadget Review: 6 phone settings that help thieves steal your device (Aug 2026)",
+     "url": "https://www.gadgetreview.com/phone-settings-that-help-thieves-steal-your-device"
+    },
+    {
+     "title": "Samsung Community: Lock network and security path",
+     "url": "https://eu.community.samsung.com/t5/galaxy-a-series/how-i-turn-on-the-setting-quot-require-password-to-power-off/m-p/12530171"
+    },
+    {
+     "title": "Samsung Community: Lock network and security on a locked S25 Ultra",
+     "url": "https://r1.community.samsung.com/t5/others/able-to-access-qs-tiles-on-locked-s25-ultra/td-p/32797189"
+    },
+    {
+     "title": "Tom's Guide: How to disable Control Center on a locked iPhone",
+     "url": "https://www.tomsguide.com/how-to/how-to-disable-control-center-on-a-locked-iphone"
+    },
+    {
+     "title": "Techbone: Xiaomi access to Control Center from the lock screen",
+     "url": "https://www.techbone.net/xiaomi/smartphone/access-to-control-center-from-the-lock-screen?from=redmi-a1-3706"
+    },
+    {
+     "title": "Samsung India: Theft protection feature in Galaxy devices",
+     "url": "https://www.samsung.com/in/support/mobile-devices/theft-protection-feature-in-galaxy-devices/"
+    }
+   ]
+  },
+  {
    "slug": "sponsored-fake-shopping-ad-chrome-enhanced-protection",
    "date": "2026-12-15",
    "title": "Top of Google is not proof: fake 'Sponsored' shopping ads and the Chrome setting that warns you",

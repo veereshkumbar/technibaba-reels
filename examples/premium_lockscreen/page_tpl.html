@@ -1,0 +1,104 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "Lock screen Airplane mode -> block it" (premium, tutorial 16 Dec 2026) =================
+ICONS.search='<circle cx="-8" cy="-8" r="22"/><path d="M8,8 L32,32"/>';
+ICONS.plane='<path d="M0,-40 C6,-40 8,-32 8,-24 V-8 L38,10 V20 L8,8 V26 L18,34 V42 L0,36 L-18,42 V34 L-8,26 V8 L-38,20 V10 L-8,-8 V-24 C-8,-32 -6,-40 0,-40Z"/>';
+ICONS.data='<path d="M-14,30 V-30 M-14,-30 L-28,-14 M14,-30 V30 M14,30 L28,14"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),find:WF(0,'find'),mil:WF(0,'mil'),h1:F(1),chor:WF(1,'chor'),air:WF(1,'airplane'),off:WF(1,'offline'),
+ sh:F(2),ek:WF(2,'ek'),dost:WF(2,'dost'),trk:WF(2,'tracking'),q3:F(3),
+ a0:F(4),srch:WF(4,'search'),lk:WF(4,'lock'),aon:WF(4,'on'),
+ b0:F(5),face:WF(5,'face'),bn:WF(5,'neeche'),boff:WF(5,'off'),
+ c0:F(6),noti:WF(6,'notifications'),clk:WF(6,'lock'),coff:WF(6,'off'),
+ t0:F(7),tph:WF(7,'phone'),tsw:WF(7,'neeche'),tair:WF(7,'airplane'),zin:WF(7,'zinda'),
+ e0:F(8),com:WF(8,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.air,'click'],
+ [q.sh+2,'popin'],[q.dost,'ding'],[q.q3+2,'blip'],
+ [q.srch,'type'],[q.aon,'click'],
+ [q.face,'tick'],[q.boff,'click'],
+ [q.noti,'tick'],[q.coff,'click'],
+ [q.tsw,'swish'],[q.tair,'click'],
+ [q.e0+2,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function crumbs(y,list,f,a,hiIdx,hiF,lab){const ws=list.map(c=>tw(c,28,700)+40),tot=ws.reduce((s,w)=>s+w,0)+40*(list.length-1);let x=-tot/2,cr='';
+ list.forEach((c,k)=>{const p=pin(f,a[k]),w=ws[k],hi=k==hiIdx&&f>=hiF;cr+=`<g opacity="${p}"><rect x="${x}" y="-14" width="${w}" height="62" rx="31" fill="${hi?PR.hl:PR.card2}" stroke="${PR.line2}" stroke-width="2"/>${PT(x+w/2,27,28,c,{a:'middle',w:700,fill:hi?PR.hlText:PR.text})}</g>`;x+=w+(k<list.length-1?40:0);if(k<list.length-1)cr+=PARROW(x-36,17,x-6,p,PR.dim);});
+ return PCARD(CX,y,800,170,pin(f,a[0]-4,8),PT(-360,-44,26,lab,{a:'start',w:600,fill:PR.muted,ls:3})+cr)}
+// toggle row: want = the safe state (true = ON is safe, false = OFF is safe)
+function tog(y,p,name,sub,isOn,safe){const c=safe?PR.good:PR.muted,x=300;
+ return PCARD(CX,y,800,120,p,PT(-360,-4,34,name,{a:'start',w:700})+PT(-360,34,22,sub,{a:'start',w:500,fill:PR.muted})+
+  `<rect x="${x-40}" y="-22" width="88" height="48" rx="24" fill="${isOn?(safe?PR.good:PR.bad):PR.card2}" stroke="${PR.line2}" stroke-width="2"/><circle cx="${isOn?x+24:x-16}" cy="2" r="18" fill="${isOn?PR.hlText:PR.muted}"/>`,
+  {h:120,state:safe?'good':'',on:safe})}
+function tile(x,y,icon,label,st,p){const col=st=='bad'?PR.bad:st=='good'?PR.good:PR.text;
+ return `<g opacity="${p}"><rect x="${x-80}" y="${y-70}" width="160" height="140" rx="28" fill="${st=='bad'?'rgba(255,90,110,.18)':PR.card2}" stroke="${st?col:PR.line2}" stroke-width="${st?3:2}"/>${PICON(icon,x,y-14,.7,col,4)}${PT(x,y+50,22,label,{w:600,fill:col})}</g>`}
+function lockscr(y,f,a,st){let s=PCARD(CX,y,800,300,pin(f,a,8),PICON('lock',-300,-70,.9,PR.text,4)+PT(-240,-58,30,'Phone LOCKED',{a:'start',w:700})+PT(-240,-22,22,'lock screen · swipe down',{a:'start',w:500,fill:PR.muted}),{h:300,state:st=='bad'?'bad':st=='good'?'good':''});
+ return s}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'EXAMPLE · Papa ka phone chhina');
+  o+=lockscr(420,f,q.h0+2,f>=q.off?'bad':'');
+  const tp=pin(f,q.chor,8);
+  o+=tile(CX-220,490,'wifi','WiFi',f>=q.air?'bad':'',tp)+tile(CX,490,'data','Data',f>=q.air?'bad':'',tp)+tile(CX+220,490,'plane','Airplane',f>=q.air?'bad':'',tp);
+  o+=PPILL(CX,650,'PHONE OFFLINE · LOCATION BAND',pin(f,q.off),{size:28,col:PR.bad});
+  o+=PT(CX,730,24,'Bina password, lock screen se hi',{w:500,fill:PR.muted,op:pin(f,q.off+10)});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('chat',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Us dost ko, jo bole',{a:'start',w:700})
+    +PT(-250,60,40,'"Tracking ON hai"',{a:'start',w:700,fill:PR.bad}),{on:f>=q.dost});
+  o+=PPILL(CX,650,'EK SETTING = FARAK',pin(f,q.ek),{size:30,col:PR.good});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'*Kaunsi* setting?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · Samsung');
+  const ty=Math.max(0,Math.min(12,Math.floor((f-q.srch)/2)));
+  o+=PCARD(CX,340,800,100,pin(f,q.a0+2,8),PICON('search',-330,0,.8,PR.muted,4)+PT(-270,12,34,f>=q.srch?'Lock network'.slice(0,ty):'Settings · search',{a:'start',w:700,fill:f>=q.srch?PR.text:PR.muted}),{h:100,on:f>=q.srch&&f<q.aon});
+  o+=tog(490,pin(f,q.lk,8),'Lock network and security','Network / power off = password',f>=q.aon,f>=q.aon);
+  o+=PT(CX,600,24,'Lock screen and AOD › Secure lock settings',{w:500,fill:PR.muted,op:pin(f,q.lk+6)});
+  o+=PPILL(CX,700,'CHOR AB NETWORK BAND NAHI KAR PAYEGA',pin(f,q.aon+6),{size:26,col:PR.good});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · iPhone');
+  o+=crumbs(380,['Settings','Face ID & Passcode'],f,[q.b0+2,q.face],1,q.face+4,'PATH');
+  o+=PT(CX,500,24,'ALLOW ACCESS WHEN LOCKED',{w:600,fill:PR.muted,ls:3,op:pin(f,q.bn-4)});
+  o+=tog(590,pin(f,q.bn,8),'Control Centre','Lock pe Airplane mode band',f<q.boff,f>=q.boff);
+  o+=PT(CX,710,22,'Older iPhone: Touch ID & Passcode',{w:500,fill:PR.muted,op:pin(f,q.boff+8)});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · Redmi / Xiaomi');
+  o+=crumbs(380,['Settings','Notifications & Control center'],f,[q.c0+2,q.noti],1,q.noti+4,'PATH');
+  o+=PT(CX,500,22,'ITEMS SHOWN ON LOCK SCREEN (SWIPE DOWN)',{w:600,fill:PR.muted,ls:2,op:pin(f,q.clk-4)});
+  o+=tog(590,pin(f,q.clk,8),'Control center','Lock screen pe nahi khulega',f<q.coff,f>=q.coff);
+  o+=PT(CX,710,22,'Doosra phone? Settings mein search: lock screen',{w:500,fill:PR.muted,op:pin(f,q.coff+8)});}
+ if(n=='test'){o+=PLABEL(CX,226,'Ab test karo · 10 second');
+  o+=lockscr(420,f,q.t0+2,f>=q.zin?'good':'');
+  const tp=pin(f,q.tsw,8),bl=f>=q.tair;
+  o+=tile(CX-220,490,'wifi','WiFi','',tp)+tile(CX,490,'data','Data','',tp)+tile(CX+220,490,'plane',bl?'Unlock pehle':'Airplane',bl?'good':'',tp);
+  o+=PPILL(CX,650,'TRACKING ZINDA',pin(f,q.zin),{size:34,col:PR.good,solid:1});
+  o+=PT(CX,730,24,'Chal gaya? Setting abhi bhi OFF hai',{w:500,fill:PR.muted,op:pin(f,q.zin+10)});}
+ if(n=='end'){o+=PLABEL(CX,226,'Papa ka phone bhi, aaj hi');
+  o+=PPILL(CX,330,'Find My Device bhi ON rakho',pin(f,q.e0+2),{size:30});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,560,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'Phone *chhina*?',f,-14,{step:2})+PHEAD(540,386,56,'"Find My Device hai na"',f,-6,{step:2})+
+  PPILL(540,500,'LOCK SCREEN CHECK · 3 PHONES',pin(f,-3,5),{solid:1,size:38})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
