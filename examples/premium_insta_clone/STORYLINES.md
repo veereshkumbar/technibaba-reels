@@ -1,0 +1,4 @@
+# Insta copy account check (9 AM tutorial, 17 Dec 2026, Thu)
+Format 2 (not A: hack, not B: password, actually C: a second account made from copied public photos). Question at 6 s: "Toh pata kaise chale?"
+Storylines: 1 Family DM "Didi ke Insta se: urgent 5,000 bhejo" -> copy account -> search your name, report, story, call the old number (CHOSEN: Instagram-native version of the 12 Dec breakout; viewers are on Instagram right now, so "search your name" is a 10-second run-it-now check; clear send-to person). 2 "Aapki photo se kisi ne naya account banaya" (rejected: no family moment). 3 Police numbers (HP 545 fake-account complaints) (rejected: number without a person).
+Hooks: A "Baba! Didi ke Insta se message aaya. Urgent 5,000 bhejo!" (CHOSEN) · B "Aapke naam ka doosra Insta account ho sakta hai" · C "Hack nahi hua, phir bhi dost ko paise maange".

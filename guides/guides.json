@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "guides": [
+  {
+   "slug": "instagram-copy-account-check",
+   "date": "2026-12-17",
+   "title": "Fake copy of your Instagram asking friends for money: check and report it",
+   "lane": "Tutorial",
+   "summary": "Scammers make a second Instagram account with your (or a family member's) name and public photos, then message your friends for urgent money. Your own account is not hacked and your password is fine. Here is how to find the copy, report it and stop anyone from paying.",
+   "steps": [
+    {
+     "title": "Search your own name",
+     "body": "Open Instagram, tap Search, and type your name and username. Do the same for Papa, Mummy, Didi and other family members. Look for a second account with the same photo and name, often with one letter or a dot changed."
+    },
+    {
+     "title": "Report the copy account",
+     "body": "Open the copy account's profile, tap the three dots (top right), tap Report, then choose the option that it is pretending to be someone else (labels vary slightly by app version, e.g. Something about this account or Report profile), then choose Me or Someone I know and follow the steps. The report is anonymous."
+    },
+    {
+     "title": "Tell your followers",
+     "body": "Post a story: This is not me, do not send money, report @<copy username>. Ask close friends to report it too."
+    },
+    {
+     "title": "Before paying anyone who asks in a DM",
+     "body": "Call the person on the old phone number you already have saved. Pay only if they say yes on that call."
+    }
+   ],
+   "tip": "If you cannot log in or do not use Instagram, Instagram's Help Center has an impersonation report form.",
+   "caution": "If money was already sent, call 1930 or report at cybercrime.gov.in immediately; the first hour matters.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Instagram Help Center: How to report an imposter account",
+     "url": "https://help.instagram.com/iphone-app/1291391774792379"
+    },
+    {
+     "title": "Cyberabad Police: fake social media profiles do's and don'ts (NewsMeter)",
+     "url": "https://newsmeter.in/crime/fake-social-media-profiles-cyberabad-police-issue-dos-and-donts-to-prevent-financial-fraud-761195"
+    },
+    {
+     "title": "Instagram impersonation: how to report (verified 15 Dec 2026)",
+     "url": "https://guptadeepak.com/locked-out/instagram/impersonation/"
+    },
+    {
+     "title": "Daily Jagran: how to report a fake Instagram account",
+     "url": "https://www.thedailyjagran.com/lite/technology/how-to-report-a-fake-instagram-account-and-protect-your-identity-10259871"
+    },
+    {
+     "title": "Himachal Police advisory on Instagram identity theft fraud (The420)",
+     "url": "https://the420.in/himachal-police-fake-instagram-id-fraud/"
+    }
+   ]
+  },
   {
    "slug": "lock-screen-airplane-mode-stolen-phone",
    "date": "2026-12-16",
