@@ -1,0 +1,84 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "SIM in your name check" (premium, tutorial 18 Dec 2026) =================
+ICONS.sim='<path d="M-20,-30 H14 L26,-18 V30 H-20 Z"/><rect x="-10" y="-6" width="26" height="24" rx="3"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),sim:WF(0,'sim'),h1:F(1),pk:WF(1,'pakka'),cr:WF(1,'crore'),bola:WF(1,'bola'),mera:WF(1,'mera'),
+ sh:F(2),papa:WF(2,'papa'),aad:WF(2,'aadhaar'),duk:WF(2,'dukaan'),q3:F(3),
+ a0:F(4),kh:WF(4,'kholo'),know:WF(4,'know'),
+ b0:F(5),otp:WF(5,'otp'),saare:WF(5,'saare'),
+ c0:F(6),not:WF(6,'not'),rep:WF(6,'report'),pur:WF(6,'purana'),req:WF(6,'required'),
+ e0:F(7),uotp:WF(7,'otp'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.pk,'tick'],[q.bola,'tick'],[q.mera,'glitch'],
+ [q.sh+2,'blip'],[q.papa,'ding'],[q.aad,'tick'],[q.q3+2,'blip'],
+ [q.a0+4,'type'],[q.kh,'click'],[q.know,'ding'],
+ [q.b0+4,'type'],[q.otp,'tick'],[q.saare,'popin'],[q.saare+16,'glitch'],
+ [q.not,'click'],[q.pur,'tick'],[q.req,'ding'],
+ [q.uotp,'tick'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function row(y,p,num,tag,col,state,on,extra=''){return PCARD(CX,y,800,110,p,PICON('sim',-330,0,.7,col,4)+PT(-270,10,36,num,{a:'start',w:700})+PT(330,10,24,tag,{a:'end',w:600,fill:col})+extra,{h:110,state,on})}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Sanchar Saathi · official data');
+  o+=PCARD(CX,370,800,130,pin(f,q.h1,8),PBADGE('user',-330,0,PR.text,34)+PT(-270,-6,30,'Papa ka daava',{a:'start',w:600,fill:PR.muted})+PT(-270,36,38,'"Mere naam pe ek hi SIM"',{a:'start',w:700}),{h:130});
+  o+=PCARD(CX,610,800,260,pin(f,q.cr-4,8),PT(0,-40,110,'2.4 crore',{w:800,fill:PR.bad})+PT(0,30,30,'numbers band hue',{w:600})+PT(0,84,26,'"This is not my number" bola, isliye',{w:500,fill:PR.muted,op:pin(f,q.bola)}),{h:260,state:'bad',on:f>=q.cr});
+  o+=PT(CX,800,22,'Source: sancharsaathi.gov.in · 18 Dec 2026',{w:500,fill:PR.muted,op:pin(f,q.mera)});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('user',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Un Papa ko, jinka Aadhaar',{a:'start',w:700})
+    +PT(-250,60,40,'har dukaan pe gaya hai',{a:'start',w:700,fill:PR.bad}),{on:f>=q.papa});
+  o+=PPILL(CX,650,'EK NAAM PE MAX 9 SIM',pin(f,q.duk),{size:30});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'*Check* kaise karein?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · Official site');
+  const ty=Math.max(0,Math.min(20,Math.floor((f-q.a0-4)/2))),txt='sancharsaathi.gov.in'.slice(0,ty);
+  o+=PCARD(CX,350,800,110,pin(f,q.a0+2,8),PBADGE('lock',-330,0,PR.good,26)+PT(-270,12,36,txt||'Search',{a:'start',w:700,fill:txt?PR.text:PR.dim}),{h:110,on:f>=q.a0+4&&f<q.know});
+  o+=PCARD(CX,520,800,120,pin(f,q.kh+4,8),PT(-360,10,32,'Citizen Centric Services',{a:'start',w:600,fill:PR.muted}),{h:120});
+  o+=PCARD(CX,670,800,130,pin(f,q.know-4,8),PT(-360,-12,34,'Know Mobile Connections',{a:'start',w:700})+PT(-360,30,34,'In Your Name',{a:'start',w:700}),{h:130,state:f>=q.know?'good':'',on:f>=q.know});
+  o+=PT(CX,790,24,'App mein bhi yahi option · sirf official site',{w:500,fill:PR.muted,op:pin(f,q.know+16)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · Number + OTP');
+  const ty=Math.max(0,Math.min(6,Math.floor((f-q.otp)/3)));let bx='';
+  for(let k=0;k<6;k++)bx+=`<rect x="${-300+k*100}" y="-34" width="80" height="68" rx="12" fill="${PR.card2}" stroke="${k<ty?PR.good:PR.line2}" stroke-width="2"/>`+PT(-260+k*100,14,36,k<ty?'•':'',{w:800});
+  o+=PCARD(CX,340,800,100,pin(f,q.b0+2,8),PT(-360,12,34,'98XXX XXXXX',{a:'start',w:700})+PT(360,12,22,'EXAMPLE',{a:'end',w:600,fill:PR.muted}),{h:100});
+  o+=PCARD(CX,470,800,110,pin(f,q.otp-2,8),bx,{h:110,on:f>=q.otp&&f<q.saare});
+  o+=row(610,pin(f,q.saare,8),'98XXX XX101','Aapka',PR.good,'',0);
+  o+=row(735,pin(f,q.saare+6,8),'70XXX XX233','Purana',PR.muted,'',0);
+  o+=row(860,pin(f,q.saare+12,8),'63XXX XX478','Ye kaun?',PR.bad,f>=q.saare+16?'bad':'',f>=q.saare+16);}
+ if(n=='why'){o+=PLABEL(CX,226,'Step 3 · Report karo');
+  o+=row(350,pin(f,q.c0+2,8),'63XXX XX478','',PR.bad,f>=q.not?'bad':'',f>=q.not&&f<q.pur,PPILL(150,0,'This is not my number',pin(f,q.not),{size:28,col:PR.bad,solid:f>=q.not}));
+  o+=PPILL(CX,480,'Report',pin(f,q.rep-2),{solid:1,size:40,col:PR.good});
+  o+=row(620,pin(f,q.pur,8),'70XXX XX233','',PR.muted,'',f>=q.req,PPILL(190,0,'Not required',pin(f,q.req),{size:28,solid:f>=q.req}));
+  o+=PT(CX,740,24,'Ticket ID milega · operator re-verify karke band karta hai',{w:500,fill:PR.muted,op:pin(f,q.req+10)});}
+ if(n=='end'){o+=PLABEL(CX,226,'Ab family ki baari');
+  o+=PPILL(CX,330,'Papa · Mummy · Dadi: unke phone pe OTP',pin(f,q.e0+2),{solid:1,size:30,col:PR.good});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,560,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'Papa: sirf *1* SIM?',f,-14,{step:2})+PHEAD(540,386,56,'"Mere naam pe toh ek hi hai"',f,-6,{step:2})+
+  PPILL(540,500,'SIM IN YOUR NAME CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

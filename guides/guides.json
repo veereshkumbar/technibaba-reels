@@ -2,6 +2,53 @@
  "updated": "2026-12-17",
  "guides": [
   {
+   "slug": "sim-in-your-name-not-my-number-check",
+   "date": "2026-12-18",
+   "title": "Is a SIM running in your name without you knowing? Check on Sanchar Saathi in 2 minutes",
+   "lane": "Tutorial",
+   "summary": "Many people believe only one SIM is in their name. The government's Sanchar Saathi site shows every mobile connection issued on your ID across all operators, and over 2.4 crore numbers have already been disconnected after people marked them as not theirs. Here is how to check yours, and your parents'.",
+   "steps": [
+    {
+     "title": "Open the official site",
+     "body": "Type sancharsaathi.gov.in in your browser yourself (do not open links from messages). Under Citizen Centric Services, choose Know Mobile Connections In Your Name. The Sanchar Saathi app (Android and iPhone) has the same option."
+    },
+    {
+     "title": "Log in with your number and OTP",
+     "body": "Enter your 10-digit mobile number and the captcha, then the OTP sent to that number. The page lists every mobile number registered against your identity, across all operators."
+    },
+    {
+     "title": "Report numbers that are not yours",
+     "body": "Next to a number you never took, select This is not my number. For an old number of yours that you no longer use, select Not required. Then press Report and note the ticket ID. The operator re-verifies the connection; per the site, outgoing calls are suspended within 30 days and connections that fail re-verification are disconnected within 60 days."
+    },
+    {
+     "title": "Do the same for Papa, Mummy and Dadi",
+     "body": "Repeat the check with each family member's number, using their phone to receive the OTP. Older family members' documents are often the ones misused."
+    }
+   ],
+   "tip": "One person can have at most 9 mobile connections across all operators (6 in Jammu and Kashmir, Assam and the North-Eastern states). If you see more numbers than you remember taking, check each one.",
+   "caution": "Sanchar Saathi never asks for bank details, card numbers or your UPI PIN. If a number in your name was used for fraud, call 1930 or report at cybercrime.gov.in. Screen labels can change slightly; follow the wording on the official site.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Sanchar Saathi (official): Know Mobile Connections In Your Name, checked 18 Dec 2026",
+     "url": "https://www.sancharsaathi.gov.in/"
+    },
+    {
+     "title": "Gizbot: How to check how many SIM cards are registered in your name (7 Dec 2026)",
+     "url": "https://www.gizbot.com/how-to/tips-tricks/how-to-check-how-many-sim-cards-registered-in-your-name-sanchar-saathi-block-130125.html"
+    },
+    {
+     "title": "Digit: How to check and block unauthorised SIM cards registered under your name (updated 9 Nov 2026)",
+     "url": "https://www.digit.in/how-to/general/how-to-check-and-block-unauthorised-sim-cards-registered-under-your-name.html"
+    },
+    {
+     "title": "Digit: New SIM rules 2026, how to check mobile numbers linked to your Aadhaar (21 Aug 2026)",
+     "url": "https://www.digit.in/news/general/new-sim-rules-2026-how-to-check-mobile-numbers-linked-to-your-aadhaar.html"
+    }
+   ]
+  },
+  {
    "slug": "instagram-copy-account-check",
    "date": "2026-12-17",
    "title": "Fake copy of your Instagram asking friends for money: check and report it",
