@@ -1,0 +1,4 @@
+# SIM in your name check (9 AM tutorial, 18 Dec 2026, Fri)
+Format 3 (common belief 'mere naam pe toh ek hi SIM hai' -> contradicted by the official Sanchar Saathi count: 2,40,12,182 connections disconnected after people marked "This is not my number"). Question at 6 s: "Mere naam pe bhi? Check kaise karein?"
+Storylines: 1 Papa's belief "ek hi SIM hai" + the official 2.4 crore number -> 3 steps -> Papa's check too (CHOSEN: quoted-family hook, the 12 Dec breakout shape; one official number lands by 3.6 s; clear send-to person). 2 Police SIM-racket case (extra SIM on a customer's biometrics) (rejected: crime story, gate 3). 3 "9 SIM limit" rule explainer (rejected: no urgency).
+Hooks: A "Baba! Papa bole, mere naam pe toh ek hi SIM hai." (CHOSEN) · B "2.4 crore log bole: ye number mera nahi" · C "Aapke Aadhaar pe kitni SIM? 2 minute mein dekho".
