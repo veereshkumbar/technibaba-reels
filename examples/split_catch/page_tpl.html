@@ -1,0 +1,104 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+// ================= reel art: "Catch pakda, phir bhi NOT OUT?" AUS v NZ Perth 10 Dec / Adelaide 18 Dec 2026 (plain split layout, old look, 18 Dec 2026 5 PM) =================
+const RD=C.laptopRed,MINT=C.mint,MD=C.mintDark,YEL=C.captionKeyword,NAVY=C.navy,GREY='#7a7f92',BLUE='#4aa8ff',GRASS='#3f9a5a';
+const T=(x,y,s,txt,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-family="${o.font||'Pop'}" font-weight="${o.w||900}" font-size="${s}" fill="${o.fill||INK}" ${o.extra||''}>${txt}</text>`;
+const box=(x,y,w,h,fill,p,inner,o={})=>`<g transform="translate(${x},${y}) rotate(${(o.rot||0)+(1-p)*-6}) scale(${p})"><rect x="${-w/2+6}" y="${-h/2+10}" width="${w}" height="${h}" rx="${o.r||24}" fill="#000" opacity=".18"/><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${o.r||24}" fill="${fill}" stroke="${o.stroke||INK}" stroke-width="${o.sw||6}"/>${inner}</g>`;
+const tick=(x,y,s,p,col=MD)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${col}" stroke="${INK}" stroke-width="5"/><path d="M-16,2 l11,12 l22,-26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const cross=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*(p>0?.6+.4*Math.min(1.15,p):0)})"><circle r="34" fill="${RD}" stroke="${INK}" stroke-width="5"/><path d="M-14,-14 L14,14 M14,-14 L-14,14" stroke="#fff" stroke-width="9" stroke-linecap="round"/></g>`;
+const stamp=(x,y,txt,p,col,rot=-8,size=96)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${p})"><rect x="${-txt.length*size*.36-30}" y="${-size*.72}" width="${txt.length*size*.72+60}" height="${size*1.4}" rx="22" fill="${col}" stroke="#fff" stroke-width="9"/>${T(0,size*.33,size,txt,{fill:col==YEL?INK:'#fff'})}</g>`;
+const F=i=>BT[i].f0,PW=PAN.x1-PAN.x0,PH=PAN.y1-PAN.y0;
+const head=(step,title,col,fill)=>`<rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="${PH}" fill="${fill}"/><rect x="${PAN.x0}" y="${PAN.y0}" width="${PW}" height="112" fill="${NAVY}"/>`+(step?`<rect x="118" y="176" width="190" height="62" rx="31" fill="${col}"/>${T(213,220,34,'STEP '+step,{fill:INK})}`:'')+T(step?332:118,222,40,title,{a:'start',fill:'#fff'})+[1,2,3].map(k=>`<circle cx="${880+k*28}" cy="207" r="9" fill="${step&&k<=step?col:'#4b4a86'}"/>`).join('');
+const send=(x,y,s,p)=>`<g transform="translate(${x},${y}) scale(${s*p})"><circle r="60" fill="${MINT}" stroke="${INK}" stroke-width="6"/><path d="M-28,-4 L30,-26 L10,30 L2,6 z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+const board=(x,y,s,p,title,rows,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*p}) rotate(${(1-p)*-5})"><rect x="-396" y="${-70+10}" width="800" height="${100+rows.length*96}" rx="22" fill="#000" opacity=".2"/><rect x="-400" y="-70" width="800" height="${100+rows.length*96}" rx="22" fill="#10163a" stroke="${INK}" stroke-width="6"/><rect x="-400" y="-70" width="800" height="76" rx="22" fill="${o.hc||YEL}"/>`+T(0,-18,36,title,{fill:INK})+rows.map((r,k)=>`<g opacity="${o.rp?clamp(o.rp[k]):1}">`+T(-360,76+k*96,42,r[0],{a:'start',fill:'#fff',w:800})+T(360,78+k*96,r[3]||58,r[1],{a:'end',font:'Mono',w:700,fill:r[2]||YEL})+`</g>`).join('')+`</g>`;
+const ball=(x,y,s,p,col='#c8262b')=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)})"><circle r="20" fill="${col}" stroke="${INK}" stroke-width="4"/><path d="M-12,-14 Q-4,0 -12,14 M12,-14 Q4,0 12,14" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/></g>`;
+const wkt=(x,y,s,p,fallen)=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.1,p)}) rotate(${fallen?-28*Math.min(1,p):0})">`+[-14,0,14].map(dx=>`<rect x="${dx-4}" y="-50" width="8" height="70" rx="3" fill="#f3e2b3" stroke="${INK}" stroke-width="3"/>`).join('')+`<rect x="-20" y="-56" width="40" height="7" rx="3" fill="#f3e2b3" stroke="${INK}" stroke-width="2"/></g>`;
+
+// cue frames (0 hook,1-3 notab,4 share,5 how,6 why,7 rule,8 end)
+const q={a0:F(1),smi:WF(1,'smith'),c0:F(2),cam:WF(2,'camera'),k0:F(3),kai:WF(3,'kaise'),
+ s0:F(4),dost:WF(4,'dost'),cln:WF(4,'clean'),
+ h0:F(5),per:WF(5,'perth'),con:WF(5,'conway'),gh:WF(5,'ghaas'),
+ w0:F(6),lens:WF(6,'lamba'),dh:WF(6,'dhalaan'),gend:WF(6,'gend'),
+ r0:F(7),soft:WF(7,'soft'),sb:WF(7,'saabit'),fay:WF(7,'fayda'),
+ e0:F(8),ade:WF(8,'adelaide'),seo:WF(8,'seedha'),pw:WF(8,'perth'),ya:WF(8,'ya')};
+[[q.a0+3,'swish'],[q.a0+8,'blip'],[q.smi,'blip'],
+ [q.c0+3,'swish'],
+ [q.k0+3,'pop'],[q.kai,'blip'],
+ [q.s0+3,'pop'],[q.dost,'blip'],[q.cln,'ding'],
+ [q.h0+3,'swish'],[q.con,'tick'],[q.gh,'blip'],
+ [q.w0+3,'swish'],[q.lens,'tick'],[q.dh,'tick'],[q.gend,'glitch'],
+ [q.r0+3,'pop'],[q.soft,'tick'],[q.sb,'blip'],
+ [q.e0+3,'swish'],[q.seo,'ding'],[q.pw,'blip'],[q.ya,'type'],[q.ya+8,'type']].forEach(([f,t])=>sfx(f,t));
+// a TV replay screen
+const tv=(x,y,s,p,label,inner,o={})=>p<=0?'':`<g transform="translate(${x},${y}) scale(${s*Math.min(1.08,p)})"><rect x="-300" y="-170" width="600" height="340" rx="22" fill="#10163a" stroke="${INK}" stroke-width="7"/><rect x="-270" y="-140" width="540" height="250" rx="12" fill="${o.bg||'#2f7a47'}"/>${inner}<rect x="-270" y="118" width="540" height="40" rx="8" fill="${NAVY}"/>${T(0,148,28,label,{fill:'#fff',w:800})}</g>`;
+// low catch: grass line, hand cupping ball just above it
+const lowCatch=(gap,o={})=>`<rect x="-270" y="40" width="540" height="70" fill="#34834d"/>`+[...Array(14)].map((_,k)=>`<path d="M${-262+k*40},44 l8,-${16+(k%3)*6} l8,${16+(k%3)*6}" fill="#4fae66"/>`).join('')+`<path d="M-70,${10-gap} q70,46 140,0 l-14,-24 q-56,30 -112,0 z" fill="#f1c9a5" stroke="${INK}" stroke-width="5"/>`+`<circle cx="0" cy="${-8-gap}" r="24" fill="#c8262b" stroke="${INK}" stroke-width="4"/>`;
+function content(n,f){const t=f/FPS;let o='';
+ if(n=='q'||n=='notab'){o+=head(0,'AUS v NZ · PERTH TEST',YEL,'#eef4ff');
+  if(f<q.a0){o+=tv(540,420,1.1,pop(f,F(0)+3,9),'THIRD UMPIRE',lowCatch(0)+T(0,-80,52,'NOT OUT',{fill:RD}));
+    o+=T(540,800,60,'Catch tha ya nahi?',{fill:NAVY,extra:`opacity="${clamp(pop(f,F(0)+20,8))}"`});}
+  else if(f<q.c0){
+   o+=box(540,380,780,170,'#fff',pop(f,q.a0+3,8),T(-340,20,56,'Umpire andha?',{a:'start'}),{rot:-1.5})+cross(860,380,1.1,pop(f,q.a0+10,7));
+   if(f>=q.smi)o+=box(540,640,780,170,'#fff',pop(f,q.smi,8),T(-340,20,56,'Smith cheating?',{a:'start'}),{rot:1.5})+cross(860,640,1.1,pop(f,q.smi+6,7));
+  } else if(f<q.k0){
+   o+=T(540,330,48,'Asli wajah:',{fill:NAVY});
+   if(f>=q.cam-4)o+=stamp(540,560,'CAMERA',pop(f,q.cam-4,8),YEL,-4,110);
+   o+=T(540,800,48,'saabit nahi kar paaya',{fill:RD,extra:`opacity="${clamp((f-q.cam)/10)}"`});
+  } else {
+   o+=box(540,500,560,460,'#fff',pop(f,q.k0+3,9),`<rect x="-150" y="-80" width="240" height="160" rx="24" fill="${NAVY}" stroke="${INK}" stroke-width="6"/><circle cx="-30" cy="0" r="56" fill="#2a3170" stroke="#fff" stroke-width="6"/><circle cx="-30" cy="0" r="24" fill="${BLUE}"/><rect x="90" y="-50" width="70" height="100" rx="10" fill="${NAVY}" stroke="${INK}" stroke-width="5"/>`+T(0,170,64,'Kaise chooka?',{fill:RD}),{rot:-2});}}
+ if(n=='share'){o+=head(0,'IS DOST KO BHEJO',YEL,'#fff7e6');
+  o+=box(540,360,880,170,'#fff',pop(f,q.s0+3,9),T(-400,-10,40,'Woh dost jo har low catch pe:',{a:'start'})+T(-400,52,44,'"CLEAN THA!"',{a:'start',fill:BLUE}),{rot:-1.5});
+  if(f>=q.dost){const pb=pop(f,q.dost,8);o+=send(540,640,1.6,pb)+stamp(540,830,'BHEJO',pb,MD,-6,60)}}
+ if(n=='how'){o+=head(1,'PERTH · 10 DEC',BLUE,'#eef4ff');
+  o+=board(540,330,1,pop(f,q.h0+3,9),'1st TEST · DAY 2',[['Edge','Conway',f>=q.con?YEL:GREY,48],['Catch','Smith, slip',f>=q.con?YEL:GREY,48],['TV umpire','NOT OUT',f>=q.gh?RD:GREY,48]],{rp:[clamp((f-q.per)/8),clamp((f-q.con)/8),clamp((f-q.gh)/8)]});
+  o+=T(540,925,28,'Source: Wisden, IANS, CricketWinner (10 Dec 2026)',{w:800,fill:GREY});}
+ if(n=='why'){o+=head(2,'CAMERA KA DHOKHA',RD,'#fff7e6');
+  const pz=clamp((f-q.w0-3)/12),sl=clamp((f-q.dh)/12);
+  // slope ground
+  o+=`<g opacity="${pz}"><path d="M110,${760} L970,${760-90*sl} L970,980 L110,980 z" fill="#34834d"/><path d="M110,760 L970,${760-90*sl}" stroke="${INK}" stroke-width="6"/></g>`;
+  // camera far left on a stand
+  o+=`<g transform="translate(190,520) scale(${pop(f,q.w0+3,9)})"><rect x="-70" y="-50" width="140" height="100" rx="16" fill="${NAVY}" stroke="${INK}" stroke-width="5"/><rect x="70" y="-26" width="${f>=q.lens?120:40}" height="52" rx="8" fill="#2a3170" stroke="${INK}" stroke-width="5"/><rect x="-8" y="50" width="16" height="190" fill="#5d6472"/></g>`;
+  if(f>=q.lens)o+=T(260,410,36,'LAMBA LENS',{fill:NAVY,w:900,extra:`opacity="${clamp((f-q.lens)/8)}"`});
+  if(f>=q.dh)o+=T(700,870,40,'DHALAAN',{fill:'#fff',w:900,extra:`opacity="${sl}"`});
+  // sight line + ball above grass
+  const by=700-80*sl;
+  o+=`<line x1="330" y1="520" x2="800" y2="${by}" stroke="${YEL}" stroke-width="5" stroke-dasharray="14 10" opacity="${pz}"/>`+ball(800,by,1.3,pz);
+  if(f>=q.gend)o+=stamp(560,330,'GHAAS PE DIKHI',pop(f,q.gend,8),RD,-3,50);
+  o+=T(540,945,26,'Experts: The Roar · replay illusion',{w:800,fill:'#d8f0de'});}
+ if(n=='rule'){o+=head(3,'CATCH REVIEW KA NIYAM',MINT,'#eef4ff');
+  o+=board(540,330,1,pop(f,q.r0+3,9),'ICC · 1 JUNE 2023 SE',[['Soft signal',f>=q.soft?'KHATAM':'',f>=q.soft?RD:GREY,46],['Faisla','TV umpire',YEL,46],['Saabit nahi',f>=q.sb?'NOT OUT':'',MINT,46]],{rp:[1,clamp((f-q.soft-6)/8),clamp((f-q.sb)/8)]});
+  if(f>=q.fay)o+=stamp(540,830,'FAYDA BATSMAN KO',pop(f,q.fay,8),YEL,-3,56);
+  o+=T(540,925,26,'Source: ESPNcricinfo, Wisden (May 2023)',{w:800,fill:GREY});}
+ if(n=='end'){o+=head(0,'SMITH KE DO CATCH',YEL,'#eef4ff');const pc=pop(f,q.e0+3,9),cur=Math.floor(t*3)%2?'|':'';
+  o+=tv(300,400,.82,pc,'PERTH · 10 DEC',lowCatch(0)+T(0,-80,48,'NOT OUT',{fill:RD}));
+  o+=tv(780,400,.82,f>=q.ade?pop(f,q.ade,8):0,'ADELAIDE · AAJ',lowCatch(40)+T(0,-90,48,f>=q.seo?'OUT':'',{fill:YEL}));
+  if(f>=q.pw)o+=box(540,820,820,190,'#fff',pop(f,q.pw,8),T(-370,-50,30,'Perth wala catch: OUT ya NOT OUT?',{a:'start',w:800,fill:GREY})+`<rect x="-370" y="-24" width="560" height="90" rx="22" fill="#f3f4f8" stroke="${MINT}" stroke-width="6"/>`+T(-345,38,44,(f>=q.ya?'Ek word...':'')+cur,{a:'start',font:'Mono',w:700,fill:GREY})+`<rect x="210" y="-24" width="160" height="90" rx="22" fill="${RD}"/>`+T(290,36,36,'POST',{fill:'#fff'}),{rot:-1});
+  o+=T(540,650,26,'Adelaide: ABC, Stuff (18 Dec 2026)',{w:800,fill:GREY});}
+ return o}
+// bottom strip: stadium (floodlights, stands, grass)
+function strip(f){const t=f/FPS;let o=`<rect x="-700" y="-1500" width="2500" height="3800" fill="#9cc7e8"/>`;
+ [[120,960],[960,960]].forEach(([x,y])=>{o+=`<rect x="${x-6}" y="${y}" width="12" height="140" fill="#5d6472"/><rect x="${x-50}" y="${y-40}" width="100" height="44" rx="6" fill="#fff8d0" stroke="#5d6472" stroke-width="5"/>`});
+ o+=`<rect x="-700" y="1080" width="2500" height="200" fill="#5d7fa3"/>`+[...Array(40)].map((_,k)=>`<rect x="${-30+k*30}" y="${1100+(k%3)*40}" width="16" height="16" rx="4" fill="${['#8fb0d0','#ffd23f','#ff8a5c'][k%3]}" opacity=".7"/>`).join('');
+ o+=`<rect x="-700" y="1270" width="2500" height="30" fill="${GRASS}"/><rect x="-700" y="1300" width="2500" height="900" fill="#2f7a47"/>`+[...Array(8)].map((_,k)=>`<rect x="${-700+k*320}" y="1300" width="160" height="900" fill="#34834d"/>`).join('');
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const p=pop(f,-9,9)*(1-sp);
+ return `<g opacity="${1-sp}">`+stamp(540,230,'CATCH PAKDA. PHIR BHI NOT OUT?',p,YEL,-3,46)
+  +tv(540,520,1.25,p,'THIRD UMPIRE · PERTH TEST',lowCatch(0)+T(0,-80,56,'NOT OUT',{fill:RD}))+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+RIG.impact(f0,HITS,540,600)+caption(f,capY(f));
+ s+=`<rect x="0" y="1904" width="${1080*f0/NF}" height="16" fill="${MINT}"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>
