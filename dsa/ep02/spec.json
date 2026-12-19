@@ -1,0 +1,539 @@
+{
+ "episode": 2,
+ "title": "Arrays Explained with a Train",
+ "short_title": "Arrays",
+ "level": 2,
+ "voices": {
+  "b": [
+   "hm_psi",
+   "en-us",
+   1.0,
+   1.0,
+   1.0
+  ],
+  "c": [
+   "hm_omega",
+   "en-us",
+   1.1,
+   1.22,
+   1.06
+  ]
+ },
+ "links": [
+  {
+   "n": 1431,
+   "title": "Kids With the Greatest Number of Candies",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/"
+  },
+  {
+   "n": 1672,
+   "title": "Richest Customer Wealth",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/richest-customer-wealth/"
+  },
+  {
+   "n": 1512,
+   "title": "Number of Good Pairs",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/number-of-good-pairs/"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "a_hook",
+   "chip": "EPISODE 2",
+   "head": "Arrays",
+   "sfx": [
+    [
+     "train",
+     "whoosh"
+    ],
+    [
+     "nums",
+     "pop"
+    ],
+    [
+     "pinky",
+     "pop"
+    ],
+    [
+     "run",
+     "whoosh"
+    ],
+    [
+     "one",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Namaste friends! Welcome to Episode 2. Yesterday Chotu found his lunch box using locker numbers. Today we go to the railway station!",
+     "cap": "Welcome to *Episode 2*",
+     "pose": "wave",
+     "expr": "happy",
+     "cues": {
+      "train": 0
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Look at this train. Every coach has a number painted on it. Zero, one, two, three, four. And all the coaches are joined together, one after another.",
+     "cap": "Numbered *coaches*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "nums": "number"
+     }
+    },
+    {
+     "who": "c",
+     "tts": "Baba! My friend Pinky is in coach number three. The train leaves in one minute!",
+     "cap": "Pinky is in *coach 3*!",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "shocked",
+     "cues": {
+      "pinky": "Pinky"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "No problem. Chotu does not check every coach. He reads the numbers and runs straight to coach three. One step, and Pinky is found!",
+     "cap": "Straight to *coach 3*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "run": "runs",
+      "one": "One"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "a_play",
+   "chip": "STEP 2: PLAY",
+   "head": "Why the numbers work",
+   "sfx": [
+    [
+     "count",
+     "tick"
+    ],
+    [
+     "same",
+     "pop"
+    ],
+    [
+     "calc",
+     "ding"
+    ],
+    [
+     "fixed",
+     "thud"
+    ],
+    [
+     "cricket",
+     "pop"
+    ],
+    [
+     "newtrain",
+     "whoosh"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "c",
+     "tts": "But Baba, I counted from the engine. One coach, two coaches, three coaches. That is slow!",
+     "cap": "Counting from the *engine*",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "confused",
+     "cues": {
+      "count": "counted"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Ha! That is the classic mistake. You do not need to count. Every coach is exactly the same size, and they stand in one straight line.",
+     "cap": "All coaches *same size*",
+     "pose": "explain",
+     "expr": "smug",
+     "cues": {
+      "same": "same"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "So coach three is always three coach lengths from the start. You can work out where it stops, without walking past the other coaches.",
+     "cap": "Start *+ 3 coaches*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "calc": "always"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "One more rule. This train has five coaches, fixed when it leaves the yard.",
+     "cap": "*5 coaches*, fixed",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "fixed": "five"
+     }
+    },
+    {
+     "who": "c",
+     "tts": "Baba, can we add one more coach for my cricket team?",
+     "cap": "One more *coach*?",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "happy",
+     "cues": {
+      "cricket": "cricket"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Not in the middle of the journey! The station master must bring a new, longer train, and everyone moves into it. Remember that. It is important.",
+     "cap": "New train, *everyone moves*",
+     "pose": "up",
+     "expr": "smug",
+     "cues": {
+      "newtrain": "new"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a_naam",
+   "chip": "STEP 3: NAAM",
+   "head": "Now the proper names",
+   "sfx": [
+    [
+     "array",
+     "ding"
+    ],
+    [
+     "element",
+     "pop"
+    ],
+    [
+     "index",
+     "pop"
+    ],
+    [
+     "size",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "This train has a real name. It is called an Array.",
+     "cap": "This is an *Array*",
+     "pose": "up",
+     "expr": "happy",
+     "cues": {
+      "array": "Array"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Each coach is called an element. The number on the coach is called its index. And the number of coaches is the size. This train has size five.",
+     "cap": "Element, *index*, size",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "element": "element",
+      "index": "index",
+      "size": "size"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "So an array is many elements, standing side by side, each with an index starting from zero.",
+     "cap": "Side by side, *from zero*",
+     "pose": "thumb",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "a_computer",
+   "chip": "STEP 4: COMPUTER",
+   "head": "The train inside memory",
+   "sfx": [
+    [
+     "code",
+     "type"
+    ],
+    [
+     "fill",
+     "pop"
+    ],
+    [
+     "jump",
+     "ding"
+    ],
+    [
+     "formula",
+     "ding"
+    ],
+    [
+     "len",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Let us build this train in Python. Train equals a list of five names. Chotu, Pinky, Raju, Mummy and Baba.",
+     "cap": "Build the *train*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "code": "Let",
+      "fill": "Chotu"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "In memory, Python puts them in boxes side by side. Say the train starts at box two thousand.",
+     "cap": "Starts at box *2000*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "start": "starts"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Now we ask for train of three. The computer does a tiny sum. Two thousand plus three. Box two thousand and three. It jumps there and finds Mummy!",
+     "cap": "*2000 + 3* = Mummy",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "jump": "ask",
+      "formula": "sum"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "And to know the size, we write len of train. The answer is five.",
+     "cap": "len(train) = *5*",
+     "pose": "count",
+     "expr": "smug",
+     "cues": {
+      "len": "len"
+     }
+    }
+   ]
+  },
+  {
+   "id": "a_quiz",
+   "chip": "STEP 5: CHECK",
+   "head": "Quick quiz",
+   "sfx": [
+    [
+     "q",
+     "riser"
+    ],
+    [
+     "a",
+     "pop"
+    ],
+    [
+     "b",
+     "pop"
+    ],
+    [
+     "c",
+     "pop"
+    ],
+    [
+     "answer",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Quiz time! You can pause the video. Our train has five coaches. What is the index of the last coach?",
+     "cap": "Quiz *time*!",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "q": 0
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Is it A, five? B, four? Or C, zero? You have five seconds. Go!",
+     "cap": "Pick *A, B or C*",
+     "pose": "count",
+     "expr": "smug",
+     "cues": {
+      "a": "A",
+      "b": "B",
+      "c": "C",
+      "go": "Go"
+     },
+     "gap_after": 5.2
+    },
+    {
+     "who": "b",
+     "tts": "The answer is B, four! We start counting from zero, so five coaches means zero, one, two, three, four. Did you fall for five? Tell me in the comments!",
+     "cap": "Answer: *4*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "answer": 0
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "a_recap",
+   "chip": "RECAP",
+   "head": "Three lines to remember",
+   "sfx": [
+    [
+     "r1",
+     "ding"
+    ],
+    [
+     "r2",
+     "ding"
+    ],
+    [
+     "r3",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Let us recap in three lines. One. An array is elements side by side, like train coaches.",
+     "cap": "Array = *coaches in a row*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "r1": "One"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Two. Each element has an index, starting from zero.",
+     "cap": "Index *starts at 0*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "r2": "Two"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Three. With the index, the computer jumps straight to the element in one step.",
+     "cap": "Index = *1 step*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "r3": "Three"
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "chip": "PRACTICE",
+   "head": "Your homework",
+   "sfx": [
+    [
+     "card",
+     "pop"
+    ],
+    [
+     "p1",
+     "pop"
+    ],
+    [
+     "p2",
+     "pop"
+    ],
+    [
+     "p3",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Now the fun part! Open the description of this video. I have put three LeetCode problems there, easiest first. All of them use arrays.",
+     "cap": "Solve them in the *description*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "card": "description",
+      "p1": "three",
+      "p2": "easiest",
+      "p3": "first"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Try them one by one. Do not worry if you get stuck. Everyone gets stuck. That is how we learn.",
+     "cap": "Everyone gets *stuck*",
+     "pose": "explain",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "a_outro",
+   "chip": "SEE YOU TOMORROW",
+   "head": "Next: Insert and delete",
+   "sfx": [
+    [
+     "tomorrow",
+     "pop"
+    ],
+    [
+     "sub",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Tomorrow, a new passenger wants to sit in the middle of the train. Who has to move? And how many? Come back and find out.",
+     "cap": "Tomorrow: *Insert and delete*",
+     "pose": "explain",
+     "expr": "smug",
+     "cues": {
+      "tomorrow": 0
+     }
+    },
+    {
+     "who": "b",
+     "tts": "If you liked this, press subscribe, so you never miss an episode. See you tomorrow. Namaste!",
+     "cap": "Press *Subscribe*",
+     "pose": "wave",
+     "expr": "happy",
+     "cues": {
+      "sub": "subscribe",
+      "bye": "Namaste"
+     },
+     "big": 1
+    }
+   ]
+  }
+ ]
+}

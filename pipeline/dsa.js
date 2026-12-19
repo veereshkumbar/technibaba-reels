@@ -163,7 +163,7 @@ SC.recap = f => { let o = '';
 SC.practice = f => { let o = '';
   const cp = pop(f, 'card', -10, 14); o += card('pc', 90, 140, 1340, 690, cp, '#fffaf0', T(60, 90, 'HOMEWORK', 62, {a: 'start', f: 'Pop', w: 900, c: CHIL}) + T(1280, 88, 'LeetCode, easiest first', 46, {a: 'end', c: '#6b6480'}) + ink('hwul', PL([[60, 112], [330, 120], [560, 110]]), 1, {c: TURM, w: 8}), {rot: -1});
   EP.links.forEach((L, i) => { const p = pop(f, 'p' + (i + 1), 0, 12), y = 260 + i * 170;
-    o += card('lk' + i, 150, y, 1220, 140, p, '#fff', `<rect x="26" y="44" width="52" height="52" rx="8" fill="#fffaf0" stroke="${PEN}" stroke-width="4"/>` + T(160, 90, '#' + L.n, 52, {a: 'start', c: '#6b6480', f: 'Pop', w: 800}) + T(310, 94, L.title, 66, {a: 'start'}) + `<rect x="1000" y="38" width="170" height="64" rx="32" fill="${GREEN}" opacity=".25"/>` + T(1085, 84, L.level, 44, {c: GREEN}), {rot: i % 2 ? 1 : -1}); });
+    o += card('lk' + i, 150, y, 1220, 140, p, '#fff', `<rect x="26" y="44" width="52" height="52" rx="8" fill="#fffaf0" stroke="${PEN}" stroke-width="4"/>` + T(160, 90, '#' + L.n, 52, {a: 'start', c: '#6b6480', f: 'Pop', w: 800}) + (L.title.length > 24 ? wrap(L.title, 22).slice(0, 2).map((l, k) => T(350, 62 + k * 46, l, 46, {a: 'start'})).join('') : T(350, 94, L.title, 66, {a: 'start'})) + `<rect x="1000" y="38" width="170" height="64" rx="32" fill="${GREEN}" opacity=".25"/>` + T(1085, 84, L.level, 44, {c: GREEN}), {rot: i % 2 ? 1 : -1}); });
   const a = pop(f, 'p3', 40, 14); if (a > 0) o += POP(560, 905, a, T(0, 0, 'Links are in the description, just below this video', 48, {c: CHIL}) + `<path d="M-420,-30 q-30,40 -4,70" fill="none" stroke="${CHIL}" stroke-width="6" stroke-linecap="round"/>`, -1);
   return o; };
 SC.outro = f => { let o = '';
