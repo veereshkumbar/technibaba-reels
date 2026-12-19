@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "Pension life certificate check" (premium, tutorial 19 Dec 2026) =================
+ICONS.doc='<path d="M-24,-36 H12 L28,-20 V36 H-24 Z"/><path d="M-12,-8 H16 M-12,6 H16 M-12,20 H6"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),pen:WF(0,'pension'),h1:F(1),pk:WF(1,'pakki'),rej:WF(1,'reject'),ruk:WF(1,'ruk'),
+ sh:F(2),papa:WF(2,'papa'),aati:WF(2,'aati'),q3:F(3),
+ a0:F(4),sms:WF(4,'sms'),pid:WF(4,'pramaan'),
+ b0:F(5),otp:WF(5,'otp'),dl:WF(5,'download'),nee:WF(5,'neeche'),app:WF(5,'approved'),rj:WF(5,'rejected'),
+ c0:F(6),naya:WF(6,'naya'),face:WF(6,'face'),bank:WF(6,'bank'),ruki:WF(6,'ruki'),
+ e0:F(7),link:WF(7,'link'),fraud:WF(7,'fraud'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.pk,'tick'],[q.ruk,'glitch'],
+ [q.sh+2,'blip'],[q.papa,'ding'],[q.aati,'tick'],[q.q3+2,'blip'],
+ [q.a0+4,'popin'],[q.pid,'ding'],
+ [q.b0+4,'type'],[q.otp,'tick'],[q.dl,'click'],[q.app,'ding'],[q.rj,'glitch'],
+ [q.c0+4,'blip'],[q.face,'popin'],[q.bank,'popin'],[q.ruki,'cash'],
+ [q.link,'blip'],[q.fraud,'glitch'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Life certificate · pension');
+  o+=PCARD(CX,370,800,130,pin(f,q.h1,8),PBADGE('user',-330,0,PR.text,34)+PT(-270,-6,30,'Papa ka daava',{a:'start',w:600,fill:PR.muted})+PT(-270,36,36,'"De diya tha, pension pakki"',{a:'start',w:700}),{h:130});
+  o+=PCARD(CX,610,800,260,pin(f,q.rej-4,8),PT(0,-40,104,'Rejected',{w:800,fill:PR.bad})+PT(0,30,30,'bhi ho sakta hai certificate',{w:600})+PT(0,84,26,'Galat PPO / bank details, Aadhaar mismatch',{w:500,fill:PR.muted,op:pin(f,q.ruk)}),{h:260,state:'bad',on:f>=q.rej});
+  o+=PT(CX,800,22,'Source: Business Standard, Outlook Money · Nov 2026',{w:500,fill:PR.muted,op:pin(f,q.ruk+6)});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('user',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Un Papa ko, jinki',{a:'start',w:700})
+    +PT(-250,60,40,'pension aati hai',{a:'start',w:700,fill:PR.good}),{on:f>=q.papa});
+  o+=PPILL(CX,650,'DEADLINE 30 NOV · NIKAL GAYI',pin(f,q.aati),{size:30});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'*Pass* hua ya nahi?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · SMS dhoondho');
+  o+=PCARD(CX,420,800,250,pin(f,q.a0+2,8),PBADGE('chat',-320,-50,PR.text,36)+PT(-260,-40,30,'SMS · Life certificate',{a:'start',w:600,fill:PR.muted})
+    +PT(-360,30,38,'Pramaan ID:',{a:'start',w:600})+PT(-110,30,40,'1A2B3C4D',{a:'start',w:800,fill:f>=q.pid?PR.good:PR.text})
+    +PT(360,95,22,'EXAMPLE',{a:'end',w:600,fill:PR.muted}),{h:250,on:f>=q.pid});
+  o+=PPILL(CX,640,'Certificate bante hi aati hai',pin(f,q.pid+8),{size:30});
+  o+=PT(CX,760,24,'Nahi mili? Step 3 pe jao',{w:500,fill:PR.muted,op:pin(f,q.pid+16)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · Official site');
+  const ty=Math.max(0,Math.min(20,Math.floor((f-q.b0-4)/2))),txt='jeevanpramaan.gov.in'.slice(0,ty);
+  o+=PCARD(CX,330,800,100,pin(f,q.b0+2,8),PBADGE('lock',-330,0,PR.good,24)+PT(-275,12,34,txt||'Search',{a:'start',w:700,fill:txt?PR.text:PR.dim}),{h:100,on:f>=q.b0+4&&f<q.otp});
+  const ot=Math.max(0,Math.min(6,Math.floor((f-q.otp)/3)));let bx='';
+  for(let k=0;k<6;k++)bx+=`<rect x="${-110+k*78}" y="-30" width="62" height="60" rx="10" fill="${PR.card2}" stroke="${k<ot?PR.good:PR.line2}" stroke-width="2"/>`+PT(-79+k*78,12,32,k<ot?'•':'',{w:800});
+  o+=PCARD(CX,460,800,110,pin(f,q.otp-4,8),PT(-360,10,30,'ID + OTP',{a:'start',w:700})+bx,{h:110,on:f>=q.otp&&f<q.dl});
+  o+=PCARD(CX,680,800,250,pin(f,q.dl,8),PICON('doc',-320,-50,1,PR.text,4)+PT(-260,-60,32,'Life certificate (PDF)',{a:'start',w:700})+PT(-260,-20,24,'Neeche ka message padho',{a:'start',w:500,fill:PR.muted,op:pin(f,q.nee)})
+    +PPILL(-190,60,'Approved',pin(f,q.app),{size:34,col:PR.good,solid:f>=q.app&&f<q.rj})+PT(0,70,28,'ya',{w:600,fill:PR.muted,op:pin(f,q.rj-4)})+PPILL(190,60,'Rejected',pin(f,q.rj),{size:34,col:PR.bad}),{h:250,on:f>=q.dl});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · Reject ya missing');
+  o+=PCARD(CX,340,800,110,pin(f,q.c0+2,8),PICON('cross',-330,0,.8,PR.bad,4)+PT(-270,12,36,'Rejected / ID nahi mili',{a:'start',w:700}),{h:110,state:'bad'});
+  o+=PPILL(CX,470,'Aaj hi naya certificate',pin(f,q.naya-2),{solid:1,size:40});
+  o+=PCARD(345,630,370,140,pin(f,q.face,8),PBADGE('phone',-120,0,PR.good,34)+PT(-70,-6,32,'Face app',{a:'start',w:700})+PT(-70,32,22,'ghar se, Aadhaar',{a:'start',w:500,fill:PR.muted}),{w:370,h:140,on:f>=q.face&&f<q.bank});
+  o+=PCARD(735,630,370,140,pin(f,q.bank,8),PBADGE('user',-120,0,PR.good,34)+PT(-70,-6,32,'Bank / post',{a:'start',w:700})+PT(-70,32,22,'office, PDA',{a:'start',w:500,fill:PR.muted}),{w:370,h:140,on:f>=q.bank&&f<q.ruki});
+  o+=PCARD(CX,800,800,110,pin(f,q.ruki,8),PICON('rupee',-330,0,.8,PR.good,4)+PT(-270,12,32,'Ruki pension: arrears mein wapas',{a:'start',w:700}),{h:110,state:f>=q.ruki?'good':'',on:f>=q.ruki});}
+ if(n=='end'){o+=PLABEL(CX,226,'Ye link = fraud');
+  o+=PCARD(CX,360,800,150,pin(f,q.e0+2,8),PBADGE('warn',-330,0,PR.bad,34)+PT(-270,-12,30,'"Life certificate update karo"',{a:'start',w:700})+PT(-270,30,26,'link / APK',{a:'start',w:500,fill:PR.muted})
+    +PSTRIKE(-280,0,370,pin(f,q.fraud,6)),{h:150,state:f>=q.fraud?'bad':'',on:f>=q.fraud});
+  o+=PPILL(CX,500,'Sirf official site / bank · Fraud? 1930',pin(f,q.fraud+4),{size:28,col:PR.bad});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,700,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'Papa: pension *pakki*?',f,-14,{step:2})+PHEAD(540,386,52,'"Life certificate de diya tha"',f,-6,{step:2})+
+  PPILL(540,500,'LIFE CERTIFICATE CHECK · 4 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

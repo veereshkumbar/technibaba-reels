@@ -2,6 +2,61 @@
  "updated": "2026-12-17",
  "guides": [
   {
+   "slug": "pension-life-certificate-accepted-check",
+   "date": "2026-12-19",
+   "title": "Life certificate submitted? Check it was accepted, or the pension can stop",
+   "lane": "Tutorial",
+   "summary": "Submitting a digital life certificate is not the end. It can still be rejected (wrong PPO or bank details, Aadhaar mismatch, poor biometric scan), and without a valid certificate the pension can be put on hold. Check it in two minutes, for yourself or your parents.",
+   "steps": [
+    {
+     "title": "Find the Pramaan ID SMS",
+     "body": "After a digital life certificate is generated, the pensioner's mobile gets an SMS with a Pramaan ID. Look for it in the pensioner's messages. No SMS at all usually means the certificate was never generated: go to step 3."
+    },
+    {
+     "title": "Download the certificate and read the status",
+     "body": "Open jeevanpramaan.gov.in (type it yourself, do not use a link from a message). Choose the certificate download option, enter the Pramaan ID and the OTP sent to the pensioner's mobile, and download the PDF. The message at the bottom says whether the pension disbursing agency (bank, post office or treasury) approved it or rejected it. Menu labels can change; look for Download Certificate or the pensioner login."
+    },
+    {
+     "title": "Rejected or missing: submit a fresh one today",
+     "body": "Generate a new digital life certificate with details that match Aadhaar and the correct PPO and bank account: from home with the Jeevan Pramaan Face app (Aadhaar face authentication, installed from the official Play Store), or at the pension-paying bank or post office. If the pension was put on hold after 30 November, it restarts once a valid certificate is verified, and the held instalments are paid as arrears. Ask the bank how long that takes."
+    },
+    {
+     "title": "Ignore life certificate links and APKs",
+     "body": "Messages, Facebook ads or WhatsApp chats that say 'update your life certificate here' with a link or an app file are fraud, even with a bank logo. Use only jeevanpramaan.gov.in, the official app or your bank. Never share OTP, PIN or card details on a call. Report fraud at 1930 or cybercrime.gov.in."
+    }
+   ],
+   "tip": "Do the check for your parents from their phone, because the OTP goes to the pensioner's registered mobile.",
+   "caution": "Rules differ by pension type (central, state, EPS-95, bank staff). If the PDF shows rejected, also call the pension disbursing agency to ask the reason before submitting again.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Business Standard: How to check if your digital life certificate is accepted",
+     "url": "https://www.business-standard.com/finance/personal-finance/worried-if-your-digital-life-certificate-is-accepted-here-s-how-to-check-125112800389_1.html"
+    },
+    {
+     "title": "Business Standard: Digital life certificate rejected? Why it happens and how to fix it",
+     "url": "https://www.business-standard.com/finance/personal-finance/digital-life-certificate-rejected-here-s-why-it-happens-and-how-to-fix-it-125111700423_1.html"
+    },
+    {
+     "title": "India Daily News: Jeevan Pramaan deadline 30 November 2026",
+     "url": "https://www.indiadailynews.org/digital-india/jeevan-pramaan-deadline-digital-life-certificate-last-date-november-30-2026-28"
+    },
+    {
+     "title": "Outlook Money: What happens to your pension if you miss the 30 November deadline (27 Nov 2026)",
+     "url": "https://www.outlookmoney.com/retirement/pension/november-30-life-certificate-deadline-what-happens-to-your-pension-if-you-miss-it"
+    },
+    {
+     "title": "Business Today: Pension payments could stop after November 30 (30 Nov 2026)",
+     "url": "https://www.businesstoday.in/personal-finance/story/pension-payments-could-stop-after-november-30-what-pensioners-must-do-before-the-deadline-570133-2026-11-30"
+    },
+    {
+     "title": "ThePrint / PTI: Kerala Police warn of fake life certificate links (15 Oct 2026)",
+     "url": "https://theprint.in/india/cyber-fraud-targeting-bank-pensioners-through-fake-life-certificate-links-police/3073179/"
+    }
+   ]
+  },
+  {
    "slug": "sim-in-your-name-not-my-number-check",
    "date": "2026-12-18",
    "title": "Is a SIM running in your name without you knowing? Check on Sanchar Saathi in 2 minutes",
