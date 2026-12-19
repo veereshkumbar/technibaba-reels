@@ -1,0 +1,26 @@
+{
+  "role": "intern",
+  "wall_joke": "BAS EK CHHOTA TASK",
+  "premise": "An intern on day one hands a 20-page AI-written sales report (coin Baba is the AI) to the manager without reading it; page 2 is a biryani recipe, the manager replies 'Excellent' (so he did not read it either), and the twist: the manager gets the promotion because the report went out under his name.",
+  "lines": [
+    {"who": "h", "text": "Baba, pehle din hi poora project mila."},
+    {"who": "b", "text": "Tension mat lo. Main AI hoon."},
+    {"who": "h", "text": "Report likh do, kal tak."},
+    {"who": "b", "text": "Likh di. Bees page. Do minute."},
+    {"who": "h", "text": "Wah! Manager ko bhej deta hoon."},
+    {"who": "b", "text": "Ruko. Pehle padh toh lo."},
+    {"who": "h", "text": "Padhne ka time kisko hai?"},
+    {"who": "b", "text": "Page do pe biryani ki recipe hai."},
+    {"who": "h", "text": "Biryani? Report sales ki thi!"},
+    {"who": "b", "text": "Sales bhi likhi. Biryani ki sales."},
+    {"who": "h", "text": "Manager ka reply aaya: Excellent."},
+    {"who": "b", "text": "Matlab usne bhi nahi padhi."},
+    {"who": "h", "text": "Toh mujhe promotion milega?"},
+    {"who": "b", "text": "Nahi. Manager ko mila. Report uske naam."}
+  ],
+  "laptop_texts": ["INTERN_V1", "COPY PASTE PRO", "PADH TOH LE"],
+  "caption": "Intern ne AI se 20 page ki report do minute mein banwa li. Padhi kisi ne nahi.\n\nPage 2 pe biryani ki recipe thi, aur manager ka reply aaya: Excellent.\nPromotion bhi mila. Bas intern ko nahi.\n\nYe apne intern dost ko bhejo, jo bina padhe Send dabata hai.\n\n#internlife #officehumor #corporatelife #aitools #claycomedy #technibaba #reelsindia",
+  "comment_question": "Aapne kabhi bina padhe report bheji hai? HAAN ya NA.",
+  "share_ask": "Ye apne intern dost ko bhejo",
+  "notes": "Queued by the 19 Dec 5 PM scheduled run (Saturday). Role rotation: freelancer (16 Dec), designer (12 Dec), video editor (9 Dec), HR recruiter (5 Dec), QA tester (2 Dec); intern not used yet. 14 lines, each under 8 words, alternating host (intern) and coin Baba (the AI). Escalation: 20 pages in 2 minutes -> unread -> biryani recipe on page 2 -> manager says Excellent; twist in the last line = the manager gets the promotion. No real company, person or product names."
+}
