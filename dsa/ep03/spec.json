@@ -1,0 +1,588 @@
+{
+ "episode": 3,
+ "title": "Insert and Delete in Arrays, Explained with Train Seats",
+ "short_title": "Insert and Delete",
+ "level": 3,
+ "voices": {
+  "b": [
+   "hm_psi",
+   "en-us",
+   1.0,
+   1.0,
+   1.0
+  ],
+  "c": [
+   "hm_omega",
+   "en-us",
+   1.1,
+   1.22,
+   1.06
+  ]
+ },
+ "links": [
+  {
+   "n": 27,
+   "title": "Remove Element",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/remove-element/"
+  },
+  {
+   "n": 283,
+   "title": "Move Zeroes",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/move-zeroes/"
+  },
+  {
+   "n": 26,
+   "title": "Remove Duplicates from Sorted Array",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "i_hook",
+   "chip": "EPISODE 3",
+   "head": "Insert and Delete",
+   "sfx": [
+    [
+     "row",
+     "pop"
+    ],
+    [
+     "golu",
+     "pop"
+    ],
+    [
+     "end",
+     "ding"
+    ],
+    [
+     "dadi",
+     "riser"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Namaste friends! Welcome to Episode 3. Yesterday we learned that an array is like coaches in a row. Today, we go inside one coach.",
+     "cap": "Welcome to *Episode 3*",
+     "pose": "wave",
+     "expr": "happy",
+     "cues": {
+      "row": "inside"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Six seats in a row, numbered zero to five. Chotu, Pinky, Raju, Mummy and Baba are sitting in seats zero to four. Seat five is empty.",
+     "cap": "Seats *0 to 5*",
+     "pose": "point",
+     "expr": "explaining"
+    },
+    {
+     "who": "b",
+     "tts": "Now Golu boards the train. He sits in the empty seat at the end. Seat five. One step, nobody moves. Easy!",
+     "cap": "Add at the end: *1 step*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "golu": "Golu",
+      "end": "One"
+     }
+    },
+    {
+     "who": "c",
+     "tts": "Baba, look! Dadi has boarded. She wants to sit next to me, in seat one!",
+     "cap": "Dadi wants *seat 1*!",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "shocked",
+     "cues": {
+      "dadi": "Dadi"
+     }
+    }
+   ]
+  },
+  {
+   "id": "i_insert",
+   "chip": "STEP 2: PLAY",
+   "head": "Making space in the middle",
+   "sfx": [
+    [
+     "push",
+     "crack"
+    ],
+    [
+     "lap",
+     "boom"
+    ],
+    [
+     "back",
+     "whoosh"
+    ],
+    [
+     "m1",
+     "pop"
+    ],
+    [
+     "m2",
+     "pop"
+    ],
+    [
+     "m3",
+     "pop"
+    ],
+    [
+     "m4",
+     "pop"
+    ],
+    [
+     "sit",
+     "ding"
+    ],
+    [
+     "count",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "c",
+     "tts": "Easy! Dadi, just sit in seat one!",
+     "cap": "Just *sit down*!",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "happy",
+     "cues": {
+      "push": "sit"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Oh no Chotu! Seat one already has Pinky. Now Dadi is sitting on Pinky's lap! That is not how it works.",
+     "cap": "Dadi on *Pinky's lap*!",
+     "pose": "blown",
+     "expr": "shocked",
+     "cues": {
+      "lap": "lap"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Let us undo that. To make space, everyone from seat one onwards must move one seat to the right. And we start from the back.",
+     "cap": "Move right, *from the back*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "back": "back"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Golu moves from seat five to six. Baba moves to five. Mummy moves to four. Raju moves to three. Pinky moves to two.",
+     "cap": "Everyone *shifts*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "m0": "Golu",
+      "m1": "Baba",
+      "m2": "Mummy",
+      "m3": "Raju",
+      "m4": "Pinky"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Now seat one is free, and Dadi sits down. Five people moved for one new passenger!",
+     "cap": "*5 people* moved",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "sit": "Dadi",
+      "count": "Five"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "i_delete",
+   "chip": "STEP 2: PLAY",
+   "head": "Someone gets off",
+   "sfx": [
+    [
+     "off",
+     "whoosh"
+    ],
+    [
+     "gap",
+     "thud"
+    ],
+    [
+     "s1",
+     "pop"
+    ],
+    [
+     "s2",
+     "pop"
+    ],
+    [
+     "s3",
+     "pop"
+    ],
+    [
+     "done",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Next station! Raju gets off from seat three. Now there is a gap in the middle of the row.",
+     "cap": "Raju *gets off*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "off": "Raju",
+      "gap": "gap"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "An array does not like gaps. So everyone after Raju moves one seat to the left. Mummy, Baba, and Golu each move once.",
+     "cap": "No gaps: *shift left*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "s1": "Mummy",
+      "s2": "Baba,",
+      "s3": "Golu"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "One person left, three people moved. Insert or delete in the middle means shifting.",
+     "cap": "Middle = *shifting*",
+     "pose": "up",
+     "expr": "smug",
+     "cues": {
+      "done": "shifting"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "i_naam",
+   "chip": "STEP 3: NAAM",
+   "head": "Now the proper names",
+   "sfx": [
+    [
+     "ins",
+     "pop"
+    ],
+    [
+     "del",
+     "pop"
+    ],
+    [
+     "shift",
+     "pop"
+    ],
+    [
+     "worst",
+     "boom"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Adding a passenger is called insert. Removing one is called delete. And moving everyone over is called shifting.",
+     "cap": "Insert, delete, *shift*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "ins": "insert",
+      "del": "delete",
+      "shift": "shifting"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "At the end, insert and delete take one step. But at the very front, everyone has to move. A hundred passengers means a hundred moves!",
+     "cap": "Front = *everyone moves*",
+     "pose": "blown",
+     "expr": "shocked",
+     "cues": {
+      "worst": "hundred"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "i_computer",
+   "chip": "STEP 4: COMPUTER",
+   "head": "Python does the shifting",
+   "sfx": [
+    [
+     "code",
+     "type"
+    ],
+    [
+     "app",
+     "pop"
+    ],
+    [
+     "ins",
+     "pop"
+    ],
+    [
+     "rem",
+     "pop"
+    ],
+    [
+     "hidden",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "In Python, seats equals Chotu, Pinky, Raju, Mummy, Baba. To add Golu at the end, we write seats dot append Golu.",
+     "cap": "append = *add at end*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "code": "In",
+      "app": "append"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "To put Dadi at seat one, we write seats dot insert, one, Dadi. To let Raju get off, seats dot remove Raju.",
+     "cap": "insert and *remove*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "ins": "insert,",
+      "rem": "remove"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "One short line each. But remember, inside the computer, all that shifting is still happening. Python just does it for you.",
+     "cap": "Shifting *still happens*",
+     "pose": "up",
+     "expr": "smug",
+     "cues": {
+      "hidden": "shifting"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "i_quiz",
+   "chip": "STEP 5: CHECK",
+   "head": "Quick quiz",
+   "sfx": [
+    [
+     "q",
+     "riser"
+    ],
+    [
+     "a",
+     "pop"
+    ],
+    [
+     "b",
+     "pop"
+    ],
+    [
+     "c",
+     "pop"
+    ],
+    [
+     "answer",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Quiz time! You can pause the video. A coach has one hundred passengers in a row. A new passenger wants seat zero, the very first seat. How many people must move?",
+     "cap": "Quiz *time*!",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "q": 0
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Is it A, zero? B, one? Or C, one hundred? You have five seconds. Go!",
+     "cap": "Pick *A, B or C*",
+     "pose": "count",
+     "expr": "smug",
+     "cues": {
+      "a": "A",
+      "b": "B",
+      "c": "C",
+      "go": "Go"
+     },
+     "gap_after": 5.2
+    },
+    {
+     "who": "b",
+     "tts": "The answer is C, one hundred! Everyone moves one seat to the right. That is why adding at the front of an array is slow. Did you get it? Tell me in the comments!",
+     "cap": "Answer: *100*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "answer": 0
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "i_recap",
+   "chip": "RECAP",
+   "head": "Three lines to remember",
+   "sfx": [
+    [
+     "r1",
+     "ding"
+    ],
+    [
+     "r2",
+     "ding"
+    ],
+    [
+     "r3",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Let us recap in three lines. One. Insert or delete at the end takes just one step.",
+     "cap": "End = *1 step*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "r1": "One"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Two. In the middle, everyone after that seat must shift.",
+     "cap": "Middle = *shift*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "r2": "Two"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Three. At the front, everyone shifts. That is the slowest.",
+     "cap": "Front = *slowest*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "r3": "Three"
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "chip": "PRACTICE",
+   "head": "Your homework",
+   "sfx": [
+    [
+     "card",
+     "pop"
+    ],
+    [
+     "p1",
+     "pop"
+    ],
+    [
+     "p2",
+     "pop"
+    ],
+    [
+     "p3",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Now the fun part! Open the description of this video. I have put three LeetCode problems there, easiest first. All of them are about shifting elements in an array.",
+     "cap": "Solve them in the *description*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "card": "description",
+      "p1": "three",
+      "p2": "easiest",
+      "p3": "first"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Try them one by one. Do not worry if you get stuck. Everyone gets stuck. That is how we learn.",
+     "cap": "Everyone gets *stuck*",
+     "pose": "explain",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "i_outro",
+   "chip": "SEE YOU TOMORROW",
+   "head": "Next: Strings",
+   "sfx": [
+    [
+     "tomorrow",
+     "pop"
+    ],
+    [
+     "sub",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Tomorrow, we look at words. How does a computer store your name? Letters threaded like beads on a necklace. Come back and find out.",
+     "cap": "Tomorrow: *Strings*",
+     "pose": "explain",
+     "expr": "smug",
+     "cues": {
+      "tomorrow": 0
+     }
+    },
+    {
+     "who": "b",
+     "tts": "If you liked this, press subscribe, so you never miss an episode. See you tomorrow. Namaste!",
+     "cap": "Press *Subscribe*",
+     "pose": "wave",
+     "expr": "happy",
+     "cues": {
+      "sub": "subscribe",
+      "bye": "Namaste"
+     },
+     "big": 1
+    }
+   ]
+  }
+ ]
+}
