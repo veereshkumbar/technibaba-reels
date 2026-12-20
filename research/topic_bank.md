@@ -57,3 +57,16 @@ Verdict: OLD LOOK WINS (skip about half, views >= every premium reel). Per SCHED
 9. Creator Guide: Instagram for TV in India, horizontal reels (wait for launch steps) - https://postd.ai/blog/news/instagram-new-features-december-2026
 10. Safety: fake mobile pop-up warnings (Kerala police) with a family-symptom hook - https://theprint.in/india/keralam-police-warn-public-against-cyber-fraud-through-fake-mobile-pop-ups/3083174/
 - 2026-12-13 next-week rules: see research/weekly-2026-12-13.md (quoted family-message hooks at 9 AM; rule-change angles at 7 PM; Creator Guides only for reach-at-stake pains).
+
+## Added 2026-12-20 (weekly brief)
+1. Safety: "Happy New Year" greeting-link scam, window 25-31 Dec, open on the message in quotes - https://www.digit.in/news/general/new-year-2026-scam-alert-fake-whatsapp-or-telegram-greeting-links-can-drain-your-bank-account-how-to-stay-safe.html
+2. Creator Guide: Stories can be edited within 15 minutes of posting (typo fix without deleting) - https://socialbee.com/blog/instagram-updates-news-features/
+3. Creator Guide: Content protection, find reposted or AI-modified copies of your videos (Professional dashboard > Tools; small group first, verify India) - https://www.lizontheweb.com/p/instagram-can-now-find-copied-videos
+4. Creator Guide: Edits trim before import + background captions (Edits 457.0, 23 Nov) - https://apps.apple.com/us/app/-/id6738967378
+5. Creator Guide: Edits on iPad and Mac (free; verify export limits) - https://metricool.com/instagram-news/
+6. Safety: Instagram barcode login test as a backup-code alternative (account-recovery angle) - https://socialbee.com/blog/instagram-updates-news-features/
+7. Creator Guide: Edits "Check copyright" Part 2 when it reaches Android (verify first) - https://metricool.com/instagram-news/
+8. Trending: Instagram for TV in India, horizontal reels (wait for the launch steps) - https://postd.ai/blog/news/instagram-new-features-december-2026
+9. Safety: fake mobile pop-up warnings (Kerala police) with a family-symptom hook - https://theprint.in/india/keralam-police-warn-public-against-cyber-fraud-through-fake-mobile-pop-ups/3083174/
+10. Safety: USSD call-forwarding Part 2 with a quoted "*21* dabao" caller line - https://www.storyboard18.com/how-it-works/cybercrime-unit-warns-of-rising-ussd-call-forwarding-scam-targeting-bank-accounts-86755.htm
+- 2026-12-20 next-week rules: see research/weekly-2026-12-20.md (quoted family-belief + "Pakka?" at 9 AM; share target on screen and in the first comment; Creator Guides only for reach-loss pains).

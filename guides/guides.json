@@ -1,6 +1,53 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-20",
  "guides": [
+  {
+   "slug": "edits-check-copyright-before-posting",
+   "date": "2026-12-20",
+   "title": "Check your reel's music for copyright before you post (Edits app)",
+   "lane": "Creator Guide",
+   "summary": "A muted reel ('Audio unavailable') is usually found only after posting, when the reach is already lost. Instagram's Edits app on iPhone can now check the music in your video before you post.",
+   "steps": [
+    {
+     "title": "Make the video in Edits",
+     "body": "Open the Edits app (free, by Instagram) on your iPhone and make or open the video project. The check works for videos made in Edits."
+    },
+    {
+     "title": "Open the project menu",
+     "body": "Tap the arrow next to the project name."
+    },
+    {
+     "title": "Run the check",
+     "body": "Tap Check copyright, then tap Check my video. Wait for the check to finish."
+    },
+    {
+     "title": "Read the result and fix",
+     "body": "Open the same menu again to see the results. If the music has a problem, change the music and run the check again. Post when the check is clear."
+    }
+   ],
+   "tip": "Run the check again every time you change the music.",
+   "caution": "For now this tool is reported only for Edits on iPhone (iOS), for videos made in Edits. The menu may look slightly different while it rolls out. A clear check helps but is not a legal clearance for the music.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Metricool: Instagram updates and news (Dec 2026)",
+     "url": "https://metricool.com/instagram-news/"
+    },
+    {
+     "title": "Jonah Manzano on Threads: Check copyright in Edits",
+     "url": "https://www.threads.com/@jonahmanzano/post/DgGC9cNEzMA"
+    },
+    {
+     "title": "SocialBee: Instagram updates, news and features (Dec 2026)",
+     "url": "https://socialbee.com/blog/instagram-updates-news-features/"
+    },
+    {
+     "title": "Edits: Video Editor on the App Store",
+     "url": "https://apps.apple.com/us/app/-/id6738967378"
+    }
+   ]
+  },
   {
    "slug": "pension-life-certificate-accepted-check",
    "date": "2026-12-19",
