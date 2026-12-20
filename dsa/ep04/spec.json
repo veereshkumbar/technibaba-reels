@@ -1,0 +1,1062 @@
+{
+ "episode": 4,
+ "title": "Strings for Coding Interviews: Immutability, the += Trap and Valid Palindrome",
+ "short_title": "Strings",
+ "level": 4,
+ "voices": {
+  "b": [
+   "hm_psi",
+   "en-us",
+   1.0,
+   1.0,
+   1.0
+  ],
+  "c": [
+   "hm_omega",
+   "en-us",
+   1.1,
+   1.22,
+   1.06
+  ]
+ },
+ "links": [
+  {
+   "n": 344,
+   "title": "Reverse String",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/reverse-string/"
+  },
+  {
+   "n": 1768,
+   "title": "Merge Strings Alternately",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/merge-strings-alternately/"
+  },
+  {
+   "n": 125,
+   "title": "Valid Palindrome",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/valid-palindrome/"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "s_cold",
+   "chip": "INTERVIEW QUESTION",
+   "head": "Can you solve this?",
+   "sfx": [
+    [
+     "q",
+     "riser"
+    ],
+    [
+     "brute",
+     "pop"
+    ],
+    [
+     "twist",
+     "boom"
+    ],
+    [
+     "promise",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Here is a real interview question. Check if a word is a palindrome. That means it reads the same from both sides, like racecar.",
+     "cap": "Is it a *palindrome*?",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "q": "Check"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Most freshers write one quick line that works. Then the interviewer says, nice, now do it without using extra memory. And the room goes silent.",
+     "cap": "Now do it with *no extra memory*",
+     "pose": "blown",
+     "expr": "shocked",
+     "cues": {
+      "brute": "one",
+      "twist": "without"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "By the end of this video, you will answer that confidently, and you will understand strings properly.",
+     "cap": "You will *crack it*",
+     "pose": "thumb",
+     "expr": "smug",
+     "cues": {
+      "promise": "confidently"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "s_intro",
+   "chip": "EPISODE 4",
+   "head": "Strings",
+   "sfx": [
+    [
+     "hi",
+     "pop"
+    ],
+    [
+     "last",
+     "whoosh"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Namaste friends, and welcome to Episode 4 of the TechniBaba DSA series. This series is made for college students and freshers who are preparing for placements or a job change.",
+     "cap": "For *placements and job change*",
+     "pose": "wave",
+     "expr": "happy",
+     "cues": {
+      "hi": "Namaste"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "In the last episode, we saw that inserting or deleting in the middle of an array makes everything shift. Keep that in mind, because strings behave a lot like arrays.",
+     "cap": "Last time: *array shifting*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "last": "last"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_agenda",
+   "chip": "TODAY",
+   "head": "What you will learn",
+   "sfx": [
+    [
+     "a1",
+     "pop"
+    ],
+    [
+     "a2",
+     "pop"
+    ],
+    [
+     "a3",
+     "pop"
+    ],
+    [
+     "a4",
+     "pop"
+    ],
+    [
+     "a5",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Here is our plan for today. One, what a string really is. Two, how a string is stored in memory.",
+     "cap": "What it is, *how it is stored*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "a1": "One",
+      "a2": "Two"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Three, the common operations, and how many steps each one takes. Four, the number one string mistake that freshers make.",
+     "cap": "Operations and *the big mistake*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "a3": "Three",
+      "a4": "Four"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "And five, we solve a real interview question, Valid Palindrome, step by step, from brute force to the best answer. Let us start.",
+     "cap": "Solve *Valid Palindrome*",
+     "pose": "up",
+     "expr": "happy",
+     "cues": {
+      "a5": "five"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "s_what",
+   "chip": "PART 1",
+   "head": "What is a string?",
+   "sfx": [
+    [
+     "beads",
+     "pop"
+    ],
+    [
+     "def",
+     "ding"
+    ],
+    [
+     "idx",
+     "pop"
+    ],
+    [
+     "neg",
+     "pop"
+    ],
+    [
+     "len",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Think of a necklace of beads. Each bead has one letter on it, and the beads are threaded in a fixed order. T, E, C, H, N, I. That necklace is a string.",
+     "cap": "A string = *letters in order*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "beads": "necklace"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Properly speaking, a string is a sequence of characters. A character can be a letter, a digit, a space, or a symbol.",
+     "cap": "*Sequence of characters*",
+     "pose": "up",
+     "expr": "explaining",
+     "cues": {
+      "def": "sequence"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Just like an array, every character has an index starting from zero. So s of zero is T, and s of five is I.",
+     "cap": "Index *starts at 0*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "idx": "index"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "In Python, you can also count from the end. s of minus one gives the last character, I.",
+     "cap": "s[-1] = *last character*",
+     "pose": "point",
+     "expr": "smug",
+     "cues": {
+      "neg": "minus"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "And len of s tells you how many characters there are. Here, six.",
+     "cap": "len(s) = *6*",
+     "pose": "count",
+     "expr": "happy",
+     "cues": {
+      "len": "len"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_memory",
+   "chip": "PART 2",
+   "head": "How a string sits in memory",
+   "sfx": [
+    [
+     "boxes",
+     "pop"
+    ],
+    [
+     "nums",
+     "ding"
+    ],
+    [
+     "cmp",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Inside memory, a string is stored just like an array. The characters sit in boxes, side by side, one after another.",
+     "cap": "Stored *like an array*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "boxes": "Inside"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "But here is the secret. The computer cannot store letters. It stores numbers. Capital A is sixty five, capital B is sixty six, and small a is ninety seven. These codes are called ASCII, or Unicode.",
+     "cap": "Letters are *numbers*",
+     "pose": "blown",
+     "expr": "shocked",
+     "cues": {
+      "nums": "numbers."
+     }
+    },
+    {
+     "who": "b",
+     "tts": "That is why the computer can compare letters. A is smaller than B, because sixty five is smaller than sixty six.",
+     "cap": "A < B because *65 < 66*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "cmp": "compare"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_ops",
+   "chip": "PART 3",
+   "head": "Operations and their cost",
+   "sfx": [
+    [
+     "acc",
+     "pop"
+    ],
+    [
+     "srch",
+     "pop"
+    ],
+    [
+     "cmp",
+     "pop"
+    ],
+    [
+     "slice",
+     "pop"
+    ],
+    [
+     "join",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Now, how fast is each operation? Reading one character, s of i, takes one step, because the computer jumps straight to the box. That is O of one.",
+     "cap": "s[i] = *O(1)*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "acc": "Reading"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Searching for a character, like asking if x is in s, may need to check every box. For n characters, that is n steps, O of n.",
+     "cap": "search = *O(n)*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "srch": "Searching"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Comparing two strings also goes character by character, so that is O of n as well.",
+     "cap": "compare = *O(n)*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "cmp": "Comparing"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Slicing, like s from one to four, copies those characters into a new string. And joining two strings with plus also builds a brand new string. Remember that word, new.",
+     "cap": "plus makes a *NEW* string",
+     "pose": "up",
+     "expr": "smug",
+     "cues": {
+      "slice": "Slicing,",
+      "join": "joining"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_immut",
+   "chip": "PART 3",
+   "head": "Strings cannot be changed",
+   "sfx": [
+    [
+     "try",
+     "type"
+    ],
+    [
+     "err",
+     "boom"
+    ],
+    [
+     "glue",
+     "thud"
+    ],
+    [
+     "fix",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "c",
+     "tts": "Baba, my friend wrote Rohan, but his name is Mohan. I will just change the first letter. s of zero equals M.",
+     "cap": "s[0] = *\"M\"*",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "happy",
+     "cues": {
+      "try": "s"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Error! Type error. In Python and Java, strings are immutable. That means once a string is made, you cannot change any character inside it.",
+     "cap": "Strings are *immutable*",
+     "pose": "blown",
+     "expr": "shocked",
+     "cues": {
+      "err": "Error!"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Think of it like the beads are glued. To fix the name, you make a new necklace. New string equals M, plus s from one onwards. That creates Mohan.",
+     "cap": "Make a *new string*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "glue": "glued.",
+      "fix": "New"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "s_mistake",
+   "chip": "PART 4",
+   "head": "The number one mistake",
+   "sfx": [
+    [
+     "loop",
+     "type"
+    ],
+    [
+     "copy",
+     "pop"
+    ],
+    [
+     "stairs",
+     "riser"
+    ],
+    [
+     "n2",
+     "boom"
+    ],
+    [
+     "fix",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Now the mistake that slows down so many fresher solutions. Building a string inside a loop, using result plus equals character.",
+     "cap": "result += ch in a *loop*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "loop": "Building"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Since strings cannot change, every plus equals creates a brand new string and copies everything again. First one character, then two, then three, all the way up to n.",
+     "cap": "Every += *copies everything*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "copy": "every",
+      "stairs": "First"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "One plus two plus three, up to n, is about n squared by two. So this innocent loop is O of n squared! For one lakh characters, that is billions of steps.",
+     "cap": "Hidden *O(n\u00b2)*",
+     "pose": "blown",
+     "expr": "shocked",
+     "cues": {
+      "n2": "squared"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "The fix is simple. Collect the characters in a list, and join them once at the end. Empty string dot join of the list. That is O of n. In an interview, say this, and you will stand out.",
+     "cap": "Use *\"\".join()*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "fix": "fix"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "s_problem",
+   "chip": "PART 5",
+   "head": "Interview question: Valid Palindrome",
+   "sfx": [
+    [
+     "stmt",
+     "pop"
+    ],
+    [
+     "yes",
+     "ding"
+    ],
+    [
+     "no",
+     "thud"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Now, the interview question. Given a string, return true if it is a palindrome, and false otherwise.",
+     "cap": "Return *true or false*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "stmt": "Given"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Level reads the same both ways, so true. Racecar, also true.",
+     "cap": "level, racecar: *true*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "yes": "Level"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Rocket, backwards is tekcor. Not the same, so false.",
+     "cap": "rocket: *false*",
+     "pose": "point",
+     "expr": "sideeye",
+     "cues": {
+      "no": "Rocket,"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_brute",
+   "chip": "PART 5",
+   "head": "Approach 1: Brute force",
+   "sfx": [
+    [
+     "rev",
+     "whoosh"
+    ],
+    [
+     "code",
+     "type"
+    ],
+    [
+     "cost",
+     "pop"
+    ],
+    [
+     "ask",
+     "boom"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Always start with the simplest idea. Reverse the string, and check if it equals the original.",
+     "cap": "Reverse and *compare*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "rev": "Reverse"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "In Python, that is one line. Return s equals s with step minus one.",
+     "cap": "s == s[::-1]",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "code": "In"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Time is O of n. But reversing creates a whole new copy of the string, so extra space is also O of n.",
+     "cap": "Time *O(n)*, space *O(n)*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "cost": "Time"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "And this is exactly when the interviewer asks, can you do it without the extra copy?",
+     "cap": "*No extra copy?*",
+     "pose": "sideeye",
+     "expr": "smug",
+     "cues": {
+      "ask": "can"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_optimal",
+   "chip": "PART 5",
+   "head": "Approach 2: Two pointers",
+   "sfx": [
+    [
+     "ptr",
+     "pop"
+    ],
+    [
+     "s1",
+     "tick"
+    ],
+    [
+     "s2",
+     "tick"
+    ],
+    [
+     "s3",
+     "tick"
+    ],
+    [
+     "meet",
+     "ding"
+    ],
+    [
+     "r1",
+     "tick"
+    ],
+    [
+     "bad",
+     "boom"
+    ],
+    [
+     "o1",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Here is the smart way. Put one finger at the start, and one finger at the end. We call them left and right pointers.",
+     "cap": "Two *pointers*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "ptr": "finger"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Compare the two characters. If they match, move both fingers one step inward. Repeat until they meet.",
+     "cap": "Match? *Move inward*",
+     "pose": "point",
+     "expr": "explaining"
+    },
+    {
+     "who": "b",
+     "tts": "Let us dry run racecar. R and R match. A and A match. C and C match. Now both fingers meet at E. Everything matched, so it is a palindrome!",
+     "cap": "racecar: *true*",
+     "pose": "count",
+     "expr": "happy",
+     "cues": {
+      "s1": "R",
+      "s2": "A",
+      "s3": "C",
+      "meet": "meet"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Now rocket. R and T do not match. We stop right there and return false. No need to check the rest.",
+     "cap": "rocket: *stop at first mismatch*",
+     "pose": "sideeye",
+     "expr": "smug",
+     "cues": {
+      "r1": "rocket.",
+      "bad": "not"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "We never made a copy. Just two small numbers, left and right. So the extra space is O of one!",
+     "cap": "Space *O(1)*",
+     "pose": "thumb",
+     "expr": "happy",
+     "big": 1,
+     "cues": {
+      "o1": "We"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_code",
+   "chip": "PART 5",
+   "head": "The code",
+   "sfx": [
+    [
+     "code",
+     "type"
+    ],
+    [
+     "cx",
+     "ding"
+    ],
+    [
+     "edge",
+     "pop"
+    ],
+    [
+     "lc",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Here is the code. Left is zero, right is length minus one. While left is less than right, if the characters differ, return false. Otherwise, left plus one, right minus one. At the end, return true.",
+     "cap": "Two pointers in *6 lines*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "code": "Here"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Time complexity, O of n, because each character is checked at most once. Space complexity, O of one.",
+     "cap": "*O(n)* time, *O(1)* space",
+     "pose": "count",
+     "expr": "happy",
+     "cues": {
+      "cx": "Time"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Edge cases. An empty string or a single letter is a palindrome. Our loop handles both, because left is not less than right.",
+     "cap": "Edge cases: *\"\" and \"a\"*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "edge": "Edge"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "One twist. On LeetCode, problem one two five also asks you to ignore capital letters, spaces and symbols. Just skip them with your pointers. That is your homework.",
+     "cap": "LeetCode 125: *skip symbols*",
+     "pose": "smug",
+     "expr": "smug",
+     "cues": {
+      "lc": "LeetCode"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s_tip",
+   "chip": "INTERVIEW TIP",
+   "head": "How to answer in the interview",
+   "sfx": [
+    [
+     "t1",
+     "pop"
+    ],
+    [
+     "t2",
+     "pop"
+    ],
+    [
+     "t3",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "An interview tip. First, say the brute force idea out loud, with its time and space. Second, improve it, and explain why it is better.",
+     "cap": "Brute force first, *then improve*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "t1": "First,",
+      "t2": "Second,"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Third, dry run your code on a small example, like we did with racecar. Interviewers love seeing how you think, not just the final answer.",
+     "cap": "*Dry run* out loud",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "t3": "Third,"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "s_quiz",
+   "chip": "QUICK QUIZ",
+   "head": "Test yourself",
+   "sfx": [
+    [
+     "q",
+     "riser"
+    ],
+    [
+     "a",
+     "pop"
+    ],
+    [
+     "b",
+     "pop"
+    ],
+    [
+     "c",
+     "pop"
+    ],
+    [
+     "answer",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Quiz time! Pause the video if you need to. s equals hello. Then we write s of zero equals j. What happens?",
+     "cap": "Quiz *time*!",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "q": "s"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "A, s becomes jello. B, we get an error. C, nothing changes. You have five seconds. Go!",
+     "cap": "Pick *A, B or C*",
+     "pose": "count",
+     "expr": "smug",
+     "cues": {
+      "a": "A,",
+      "b": "B,",
+      "c": "C,",
+      "go": "Go!"
+     },
+     "gap_after": 5.2
+    },
+    {
+     "who": "b",
+     "tts": "The answer is B, an error! Strings are immutable. To get jello, you build a new string, j plus s from one. Did you get it? Tell me in the comments.",
+     "cap": "Answer: *B, error*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "answer": 0
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "s_recap",
+   "chip": "CHEAT SHEET",
+   "head": "Strings in 4 lines",
+   "sfx": [
+    [
+     "r1",
+     "ding"
+    ],
+    [
+     "r2",
+     "ding"
+    ],
+    [
+     "r3",
+     "ding"
+    ],
+    [
+     "r4",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Let us recap. One. A string is a sequence of characters, indexed from zero, stored like an array.",
+     "cap": "Sequence, *index from 0*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "r1": "One."
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Two. Strings are immutable. Every change creates a new string.",
+     "cap": "*Immutable*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "r2": "Two."
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Three. Never build a string with plus equals in a loop. Use join.",
+     "cap": "Use *join*",
+     "pose": "point",
+     "expr": "smug",
+     "cues": {
+      "r3": "Three."
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Four. For palindromes, use two pointers. O of n time, O of one space.",
+     "cap": "Two pointers: *O(1) space*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "r4": "Four."
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "chip": "PRACTICE",
+   "head": "Your homework",
+   "sfx": [
+    [
+     "card",
+     "pop"
+    ],
+    [
+     "p1",
+     "pop"
+    ],
+    [
+     "p2",
+     "pop"
+    ],
+    [
+     "p3",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Your homework is in the description. Three LeetCode problems, easiest first. Reverse String and Merge Strings Alternately use two pointers. And Valid Palindrome is today's question with the twist.",
+     "cap": "Links in the *description*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "card": "homework",
+      "p1": "Reverse",
+      "p2": "Merge",
+      "p3": "Valid"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Try them yourself before looking at any solution. Even if you get stuck, the struggle is where the learning happens.",
+     "cap": "Try *before* the solution",
+     "pose": "explain",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "s_outro",
+   "chip": "NEXT EPISODE",
+   "head": "Next: 2D Arrays",
+   "sfx": [
+    [
+     "tomorrow",
+     "pop"
+    ],
+    [
+     "sub",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "In the next episode, we go to a cinema hall. Every seat has a row and a seat number. That is a 2D array, and it shows up in so many interview questions, from grids to matrices.",
+     "cap": "Next: *2D arrays*",
+     "pose": "explain",
+     "expr": "smug",
+     "cues": {
+      "tomorrow": "next"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "If this helped you, subscribe and share it with your friends who are preparing for placements. See you in the next one. Namaste!",
+     "cap": "*Subscribe* and share",
+     "pose": "wave",
+     "expr": "happy",
+     "cues": {
+      "sub": "subscribe",
+      "bye": "Namaste!"
+     },
+     "big": 1
+    }
+   ]
+  }
+ ]
+}
