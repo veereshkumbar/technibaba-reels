@@ -1,0 +1,20 @@
+# (scene, devanagari for voice, roman caption chunks separated by |; *kw* highlighted)
+LINES=[
+('hook','एआई अब चौबीस घंटे बिना रुके काम करेगा!','AI ab|*24 ghante*|bina ruke kaam karega!'),
+('hook','ग्यारह दिसंबर को ओपनएआई ने जीपीटी सिक्स पॉइंट थ्री अस्ट्रा लॉन्च किया।','11 December ko OpenAI ne|*GPT-6.3 Astra*|launch kiya.'),
+('date','कंपनी इसे अपना नया फ्लैगशिप बोलती है, कोडिंग, प्रोफेशनल काम और डिज़ाइन के लिए।','Company ise naya *flagship* bolti hai,|coding, kaam aur design ke liye.'),
+('ear','पहली बड़ी बात, ये आवाज़ को सीधे टोकन की तरह समझता है।','Pehli baat: ye *awaaz* ko|seedha token ki tarah samajhta hai.'),
+('ear','मतलब पहले ट्रांसक्रिप्ट बनाने की ज़रूरत नहीं।','Matlab pehle *transcript*|banane ki zaroorat nahi.'),
+('ear','इससे बोलने वाले का टोन और पीछे का शोर भी पकड़ लेता है।','Bolne wale ka *tone* aur|peeche ka *shor* bhi pakad leta hai.'),
+('video','दूसरी बात, वीडियो। ये फ्रेम्स को साथ में एन्कोड करता है, तो टोकन कम लगते हैं।','Doosri baat: *video*.|Frames saath mein encode,|toh *tokens kam*.'),
+('video','ओपनएआई के हिसाब से एक वीडियो एनालिसिस का खर्चा पाँच डॉलर ग्यारह सेंट से घटकर सिर्फ़ छब्बीस सेंट रह गया।','Ek video analysis:|*$5.11* se ghatkar|sirf *$0.26*.'),
+('video','यानी लगभग बीस गुना सस्ता।','Yaani lagbhag|*20 guna sasta*.'),
+('persist','तीसरी बात, सबसे बड़ी, पर्सिस्टेंट मोड।','Teesri baat, sabse badi:|*persistent mode*.'),
+('persist','कोडेक्स और रिस्पॉन्सेस एपीआई में ये घंटों, कभी कभी एक दिन से ज़्यादा, अपने आप काम करता रहता है।','Codex aur API mein ye *ghanton*,|kabhi *ek din se zyada*,|khud kaam karta hai.'),
+('persist','जैसे एनिमेशन के लिए कस्टम रेंडरर बनाना, या हज़ारों गेम प्लेथ्रू चलाकर डिफिकल्टी स्पाइक ठीक करना।','Jaise animation ka *renderer* banana,|ya hazaaron *game playthrough*|chala ke difficulty spike fix karna.'),
+('math','मुश्किल मैथ रिसर्च प्रॉब्लम्स पर चौबीस घंटे मिलने पर स्कोर अठहत्तर पॉइंट पाँच प्रतिशत।','Mushkil math problems pe|24 ghante milne par *78.5%*,'),
+('math','मैक्स एफर्ट पर वही मॉडल सड़सठ पॉइंट तीन प्रतिशत।','max effort pe *67.3%*.'),
+('avail','प्लस, प्रो, बिज़नेस, एडू और एंटरप्राइज़ यूज़र्स को रोलआउट हो रहा है, और एपीआई का दाम वही है।','Plus, Pro, Business, Edu, Enterprise|ko rollout, API ka *daam same*.'),
+('cta','अब सवाल, ये तुम्हारे काम के लिए मौका है या खतरा?','Ab sawaal: tumhare kaam ke liye|*mauka* hai ya *khatra*?'),
+('cta','कमेंट में अपना टेक लिखो।','*Comment* mein apna take likho.'),
+]

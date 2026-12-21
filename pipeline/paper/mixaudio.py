@@ -1,11 +1,11 @@
 import json,numpy as np,subprocess,soundfile as sf
-SR=48000;T=json.load(open('timing.json'));DUR=T['DUR'];n=int(DUR*SR)
+SR=48000;import sys;W=sys.argv[1];T=json.load(open(f'{W}/timing.json'));DUR=T['DUR'];n=int(DUR*SR)
 rng=np.random.default_rng(5)
 def dec(p):
     subprocess.run(['ffmpeg','-y','-v','error','-i',p,'-ar',str(SR),'-ac','1','/tmp/_v.wav'],check=True);return sf.read('/tmp/_v.wav')[0]
 voice=np.zeros(n)
 for i,l in enumerate(T['LT']):
-    a=dec(f'vo/l{i:02d}.mp3');s=int(l['s']*SR);voice[s:s+len(a)]+=a[:n-s]
+    a=dec(f'{W}/vo/l{i:02d}.mp3');s=int(l['s']*SR);voice[s:s+len(a)]+=a[:n-s]
 def env(m,a,d):
     e=np.ones(m);k=int(a*SR);e[:k]=np.linspace(0,1,k);r=np.exp(-np.arange(m)/(d*SR));return e*r
 def sfx(kind):
@@ -21,7 +21,7 @@ def sfx(kind):
         e=np.sin(np.linspace(0,np.pi,m))**2;return y*e*2.2
     return np.zeros(10)
 fx=np.zeros(n)
-for t,k in json.load(open('sfx.json')):
+for t,k in json.load(open(f'{W}/sfx.json')):
     y=sfx(k);s=int(t*SR);e=min(n,s+len(y));fx[s:e]+=y[:e-s]*0.55
 # music bed: soft pad+pulse, C-Am-F-G
 bed=np.zeros(n);tt=np.arange(n)/SR
@@ -42,5 +42,5 @@ vo_env=np.convolve(np.abs(voice),np.ones(int(.15*SR))/int(.15*SR),'same');duck=1
 bed*=duck;bed[:int(.3*SR)]*=np.linspace(0,1,int(.3*SR));bed[-int(1.2*SR):]*=np.linspace(1,0,int(1.2*SR))
 mix=voice*1.0+fx*.8+bed
 sf.write('/tmp/raw.wav',np.stack([mix,mix],1),SR)
-subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000','hf/assets/mix.wav'],check=True)
+subprocess.run(['ffmpeg','-y','-v','error','-i','/tmp/raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=9','-ar','48000',f'{W}/hf/assets/mix.wav'],check=True)
 print('ok')

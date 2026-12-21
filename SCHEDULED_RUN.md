@@ -1,5 +1,7 @@
 # Scheduled run playbook (2 daily slots, from 24 Nov 2026)
 
+> **FORMAT OVERRIDE (21 Dec 2026, Veer): every reel is a paper-collage news explainer. Read `PAPER_STYLE.md` first and follow it for steps 4 (Build) and the format rules. In this file IGNORE everything about FORMATS.md, PREMIUM_STYLE.md, SPLIT_FORMAT.md, DIRECTOR_FORMAT.md, STEPS_FORMAT.md, CHAT_FORMAT.md, clay queue, the layout test, and `pipeline/check.py`; the old formats are retired. Steps 1b (comments), 2 (skills), 3 (research), 5 (post), 6 (report) still apply, with the lanes told as a news explainer.**
+
 Every scheduled reel follows this file. The slot's own prompt only says which slot it is and what its topic lane is.
 
 | Slot (IST) | Run starts | Lane | Notes |

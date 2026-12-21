@@ -87,6 +87,7 @@ Also send the MP4 for Veer's manual YouTube Shorts upload.
 Before choosing a topic, pull the last 30 days from Windsor (`get_data`, connector instagram, fields: timestamp, media_caption, media_reach, media_views, media_reel_skip_rate, media_reel_avg_watch_time, media_shares, media_saved). Note what worked (low skip rate, high watch time, shares) in `posted.md` and lean the next topics/hooks that way.
 
 ## Auto-post rules for scheduled runs (from 15 Nov 2026, Veer's instruction)
+(21 Dec 2026: gate 1 now = the PAPER_STYLE.md check list (contact sheet of final.mp4 reviewed, duration 40-65 s, -14 LUFS) instead of pipeline/check.py; gate 2 = the paper pipeline was used, no other format.)
 Scheduled runs post to Instagram **without waiting for "post"**, but only when every gate below passes. If any gate fails, do not post: send the MP4 and ask Veer for "post" or "skip" as before, and say which gate failed.
 1. `pipeline/check.py` reports ALL CHECKS PASS, and the contact sheet was looked at with no overlaps, cut-off text or broken frames.
 2. The planned build was used (no fallback renderer or fallback format).
