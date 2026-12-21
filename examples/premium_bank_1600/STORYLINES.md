@@ -1,0 +1,5 @@
+# Bank call 1600 check (9 AM tutorial, 21 Dec 2026, Mon)
+Format 3 (common belief: "screen pe BANK likha = bank ka call" -> "naam koi bhi likh sakta; asli bank call 1600 se"). Question at 6 s: "Toh asli call pehchaanun kaise?" (answered last: hang up and dial the card number yourself; your outgoing call cannot be faked).
+Storylines: 1 Papa's belief in quotes + Pakka? -> 1600 rule -> 10-digit = no trust -> even 1600 can be spoofed -> call back yourself -> 1930 (CHOSEN: 20 Dec weekly decision 1, quoted-family-belief shape did 2-3x other 9 AM reels; lane item "scam-call checks"; clear send-to person). 2 USSD call-forwarding Part 2 (rejected: same angle as 19 Nov reel, only 32 days ago). 3 Fake 'system update' APK (MHA Rs 133 crore APK losses, 16 Dec) (rejected: APK lane covered 23 Nov, 2 Dec, 11 Dec; Install unknown apps 28 days ago = repeat).
+Hooks: A "Baba! Papa bole, bank ka call tha. Screen pe BANK likha tha." (CHOSEN) · B "Bank ka asli call 1600 se aata hai. Papa ko pata hai?" · C "Is number se 'bank' call aaya? Turant kaato."
+Share target (on screen 8-11 s): "Papa ko bhejo, jo bank ke naam pe sab bata dete."

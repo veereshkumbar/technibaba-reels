@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Pop;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2)}
+@font-face{font-family:Pop;font-weight:900;src:url(file:///tmp/fonts/node_modules/@fontsource/poppins/files/poppins-latin-900-normal.woff2)}
+@font-face{font-family:Mono;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Pop}
+@font-face{font-family:Inter;font-weight:400;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Inter;font-weight:800;src:url(file:///tmp/fonts/node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2)}
+html,body{margin:0;background:#0A0A0C}#root{width:1080px;height:1920px;overflow:hidden}text{font-family:Inter}
+</style></head><body><div id="root"></div><script>
+const TOKENS=__TOKENS__;
+const BEATS=__BEATS__;
+__RIGS__
+__STAGE__
+__SPLIT__
+__PREMIUM__
+// ================= reel art: "Bank call = 1600? check" (premium, tutorial 21 Dec 2026) =================
+ICONS.card='<rect x="-40" y="-26" width="80" height="52" rx="8"/><path d="M-40,-10 H40"/><path d="M-28,12 H-4"/>';
+const F=i=>BT[i].f0;
+const q={
+ h0:F(0),scr:WF(0,'screen'),h1:F(1),naam:WF(1,'naam'),koi:WF(1,'koi'),asli:WF(1,'asli'),n16:WF(1,'1600'),
+ sh:F(2),papa:WF(2,'papa'),sab:WF(2,'sab'),q3:F(3),
+ a0:F(4),hist:WF(4,'history'),d10:WF(4,'10'),bh:WF(4,'bharosa'),
+ b0:F(5),otp:WF(5,'otp'),nak:WF(5,'nakli'),
+ c0:F(6),card:WF(6,'card'),khud:WF(6,'khud'),apk:WF(6,'aapka'),
+ e0:F(7),n19:WF(7,'1930'),com:WF(7,'comment')};
+q.pg=q.com-6;
+[[HOOK_END+2,'blip'],[q.koi,'glitch'],[q.n16,'ding'],
+ [q.sh+2,'blip'],[q.papa,'ding'],[q.q3+2,'blip'],
+ [q.a0+4,'popin'],[q.hist,'tick'],[q.d10,'glitch'],[q.bh+4,'tick'],
+ [q.b0+4,'popin'],[q.otp,'tick'],[q.nak,'glitch'],
+ [q.c0+4,'click'],[q.card,'popin'],[q.apk,'ding'],
+ [q.e0+4,'blip'],[q.n19,'ding'],[q.com,'blip'],[q.com+8,'type']].forEach(([f,t])=>sfx(f,t));
+const CX=540;
+function callRow(y,f,f0,num,lab,state){return PCARD(CX,y,800,104,pin(f,f0,8),PBADGE('call',-330,0,state=='bad'?PR.bad:state=='good'?PR.good:PR.text,26)
+  +PT(-270,-8,34,num,{a:'start',w:700,fill:state=='bad'?PR.bad:state=='good'?PR.good:PR.text})+PT(-270,30,22,lab,{a:'start',w:500,fill:PR.muted}),{h:104,state:state,on:state=='bad'||state=='good'})}
+function content(n,f){let o='';
+ if(n=='hook'){o+=PLABEL(CX,226,'Incoming call');
+  o+=PCARD(CX,380,800,170,pin(f,q.h1,8),PBADGE('user',-330,0,PR.text,40)+PT(-260,-18,40,'Bank Customer Care',{a:'start',w:700})+PT(-260,30,30,'+91 98XXX XXX21',{a:'start',w:600,fill:PR.muted})
+    +PT(360,70,20,'EXAMPLE',{a:'end',w:600,fill:PR.muted})+PSTRIKE(-264,-18,130,pin(f,q.koi,6)),{h:170,state:f>=q.koi?'bad':'',on:f>=q.koi&&f<q.n16});
+  o+=PPILL(CX,520,'Naam koi bhi likh sakta hai',pin(f,q.koi+2),{size:30,col:PR.bad});
+  o+=PCARD(CX,700,800,230,pin(f,q.asli-2,8),PLABEL(0,-70,'Bank service call')+PT(0,30,110,'1600',{w:800,fill:PR.good})+PT(0,84,26,'se shuru hone wala number',{w:500,fill:PR.muted,op:pin(f,q.n16)}),{h:230,state:'good',on:f>=q.n16});
+  o+=PT(CX,850,22,'Source: TRAI via Business Standard · HDFC Bank · RBL Bank',{w:500,fill:PR.muted,op:pin(f,q.n16+8)});}
+ if(n=='share'){o+=PLABEL(CX,226,'Pehle, ye bhejo');
+  o+=PCARD(CX,420,800,240,pin(f,q.sh+2,10),PBADGE('user',-320,0,PR.text,44)
+    +PT(-250,-46,28,'SEND THIS TO',{a:'start',w:600,fill:PR.muted,ls:3})
+    +PT(-250,10,40,'Papa ko, jo bank ke',{a:'start',w:700})
+    +PT(-250,60,40,'naam pe sab bata dete',{a:'start',w:700,fill:PR.good}),{on:f>=q.papa});
+  o+=PPILL(CX,650,'OTP · PIN · CVV · KYC',pin(f,q.sab),{size:30,col:PR.bad});
+  if(f>=q.q3-2)o+=PHEAD(CX,820,56,'*Asli* call kaise pehchaanein?',f,q.q3,{step:2});}
+ if(n=='s1'){o+=PLABEL(CX,226,'Step 1 · Call history kholo');
+  o+=callRow(350,f,q.a0+2,'"Bank" · 98XXX XXX21','10 digit mobile number',f>=q.d10?'bad':'');
+  o+=callRow(480,f,q.hist+4,'1600XX XXXX','bank / insurer service call',f>=q.bh?'good':'');
+  o+=callRow(610,f,q.hist+10,'140XX XXXXX','promotional call',f>=q.bh?'':'');
+  o+=PPILL(CX,750,'10 digit mobile se "bank" = bharosa nahi',pin(f,q.bh,6),{size:28,col:PR.bad});
+  o+=PT(CX,830,22,'Banks: 1600 for service calls from 1 Jan 2026 (TRAI) · numbers are examples',{w:500,fill:PR.muted,op:pin(f,q.bh+8)});}
+ if(n=='s2'){o+=PLABEL(CX,226,'Step 2 · 1600 bhi pakka nahi');
+  o+=callRow(350,f,q.b0+2,'1600XX XXXX','screen pe 1600 dikha',f>=q.nak?'bad':'');
+  let bx='';for(let k=0;k<6;k++)bx+=`<rect x="${-60+k*66}" y="-28" width="54" height="56" rx="10" fill="${PR.card2}" stroke="${PR.line2}" stroke-width="2"/>`;
+  o+=PCARD(CX,510,800,130,pin(f,q.otp-4,8),PT(-360,12,34,'OTP · PIN',{a:'start',w:700})+bx+PSTRIKE(-370,0,340,pin(f,q.otp+6,6)),{h:130,state:f>=q.otp+6?'bad':'',on:f>=q.otp});
+  o+=PPILL(CX,650,'Caller ID nakli dikh sakta hai',pin(f,q.nak),{size:30,col:PR.bad});
+  o+=PT(CX,730,24,'+1 600... = videsh ka number, 1600 nahi',{w:600,fill:PR.muted,op:pin(f,q.nak+8)});
+  o+=PT(CX,830,22,'Source: RBL Bank, Oct 2026',{w:500,fill:PR.muted,op:pin(f,q.nak+14)});}
+ if(n=='s3'){o+=PLABEL(CX,226,'Step 3 · Kaato, khud lagao');
+  o+=PCARD(CX,340,800,110,pin(f,q.c0+2,8),PICON('cross',-330,0,.8,PR.bad,4)+PT(-270,12,36,'Phone kaato',{a:'start',w:700}),{h:110,state:'bad'});
+  o+=PCARD(CX,500,800,150,pin(f,q.card,8),PICON('card',-320,0,1,PR.text,4)+PT(-250,-10,34,'Card ke peeche ka number',{a:'start',w:700})+PT(-250,32,24,'ya bank ki official app',{a:'start',w:500,fill:PR.muted}),{h:150,on:f>=q.card&&f<q.khud});
+  o+=PPILL(CX,640,'Khud lagao',pin(f,q.khud-2),{solid:1,size:44});
+  o+=PCARD(CX,780,800,110,pin(f,q.apk,8),PICON('arrowOut',-330,0,.8,PR.good,4)+PT(-270,12,32,'Aapka lagaya call = asli bank',{a:'start',w:700}),{h:110,state:f>=q.apk?'good':'',on:f>=q.apk});}
+ if(n=='end'){o+=PLABEL(CX,226,'Paise gaye?');
+  o+=PCARD(CX,360,800,150,pin(f,q.e0+2,8),PBADGE('call',-330,0,PR.bad,34)+PT(-270,-6,60,'1930',{a:'start',w:800,fill:f>=q.n19?PR.good:PR.text})+PT(-270,40,26,'pehle ghante mein · cybercrime.gov.in',{a:'start',w:500,fill:PR.muted}),{h:150,on:f>=q.n19});
+  const pc=pin(f,q.pg,10),ty=Math.max(0,Math.min(5,Math.floor((f-q.com-8)/3)));
+  o+=PCARD(CX,640,800,200,pc,PT(-360,-44,26,'Add a comment...',{a:'start',w:500,fill:PR.dim})+PT(-360,30,66,f>=q.com+8?'GUIDE'.slice(0,ty):'',{a:'start',w:800})+PPILL(230,26,'FULL GUIDE',pin(f,q.com+24),{solid:1,size:30})+PT(-360,80,24,'step-by-step guide on technibaba.com',{a:'start',w:500,fill:PR.muted,op:pin(f,q.com+30)}),{on:f>=q.com});}
+ return o}
+function overlay(f){const sp=spAt(f);if(sp>=1)return '';const a=1-sp;
+ return `<g opacity="${a}">`+PHEAD(540,290,80,'Papa: *bank* ka call?',f,-14,{step:2})+PHEAD(540,386,52,'"Screen pe BANK likha tha"',f,-6,{step:2})+
+  PPILL(540,500,'BANK CALL CHECK · 3 STEP',pin(f,-3,5),{solid:1,size:40})+`</g>`}
+const DEFS=`<defs>${FACE.DEFS}${SPLIT_DEFS}${PDEFS}</defs>`;
+function render(t){const f0=Math.round(t*FPS),f=warp(f0);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${DEFS}`;
+ s+=charLayer(f,strip)+panelLayer(f,content)+overlay(f)+caption(f,capY(f));
+ s+=`<rect x="0" y="1912" width="${1080*f0/NF}" height="8" fill="#5DE0B0" opacity=".9"/></svg>`;
+ document.getElementById('root').innerHTML=s}
+render(0);
+</script></body></html>

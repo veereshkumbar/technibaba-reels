@@ -1,0 +1,13 @@
+"Bank ka hi call tha, screen pe BANK likha tha." Pakka?
+
+Screen pe naam koi bhi likh sakta hai. Bank ke service aur transaction calls ab 1600 se shuru hone wale number se aate hain (TRAI rule, banks ke liye 1 Jan 2026 se). Promotional calls 140 se.
+1 minute ka check, abhi:
+- Call history kholo: "bank" wala call 10 digit mobile number se tha? Bharosa mat karo
+- 1600 dikha? Phir bhi OTP, PIN, CVV kabhi mat do. Caller ID nakli ho sakta hai (+1 600 videsh ka number hai)
+- Phone kaato, card ke peeche wala number khud lagao
+- Paise gaye? Pehle ghante mein 1930 ya cybercrime.gov.in
+
+Papa ko bhejo, jo "bank se bol raha hoon" sunke sab bata dete hain. Poori step-by-step guide chahiye? Comment karo GUIDE.
+Source: TRAI (Business Standard), HDFC Bank, RBL Bank, IRDAI (Upstox).
+
+#BankFraud #ScamCall #CyberSafety #ScamAlert #1600 #TechTips #TechniBaba

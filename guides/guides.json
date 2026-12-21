@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "guides": [
+  {
+   "slug": "bank-call-1600-check",
+   "date": "2026-12-21",
+   "title": "\"It was the bank, the screen said BANK\": how to check a bank call is real",
+   "lane": "Tutorial",
+   "summary": "A name on the call screen proves nothing. Banks now make service and transaction calls from numbers starting with 1600, but even a 1600 number on screen can be faked. The only safe check is to hang up and call the bank yourself.",
+   "steps": [
+    {
+     "title": "Open your call history and look at the number",
+     "body": "Open the Phone app > Recents (Call history). Find the call that said it was from the bank. Since 1 January 2026, TRAI requires commercial banks to make service and transaction calls (OTP, payments, EMI reminders, account updates) from numbers that start with 1600; other banks, NBFCs, insurers and mutual funds moved between February and March 2026. Promotional calls use numbers starting with 140. A 'bank' call from an ordinary 10-digit mobile number should not be trusted."
+    },
+    {
+     "title": "Saw a 1600 number? Still never share OTP, PIN, CVV or passwords",
+     "body": "Caller ID can be spoofed, and some scam calls come from overseas numbers like +1 600... that look like 1600 at a glance. No bank asks for your OTP, PIN, CVV or password on a call, whatever number it comes from. Do not install an app or share your screen because a caller asked."
+    },
+    {
+     "title": "Hang up and call the bank yourself",
+     "body": "End the call. Dial the customer care number printed on the back of your debit or credit card, or use the bank's official app or website. A scammer can fake a call that comes to you, but not the call you place yourself to the bank's real number."
+    },
+    {
+     "title": "Money already gone? Act in the first hour",
+     "body": "Call your bank to block the card or account, then call the national cyber fraud helpline 1930 or report at cybercrime.gov.in. Reporting quickly gives the best chance of freezing the money."
+    }
+   ],
+   "tip": "Check this on your parents' phones with them: open their call history together and look at the last call that claimed to be from a bank.",
+   "caution": "The 1600 rule covers service and transaction calls from regulated financial companies; a 1600 number is a good sign but not proof. Example numbers in the video are not real numbers.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Business Standard: TRAI directs financial entities to use 1600 number series from 2026 (19 Nov 2025)",
+     "url": "https://www.business-standard.com/industry/news/trai-directs-bfsi-use-1600-number-series-2026-125111900941_1.html"
+    },
+    {
+     "title": "Upstox: IRDAI asks insurers to use 1600-series numbers for all customer calls",
+     "url": "https://upstox.com/news/personal-finance/latest-updates/irdai-asks-insurers-to-use-1600-series-numbers-for-all-customer-calls-here-s-why/article-187444/"
+    },
+    {
+     "title": "HDFC Bank: Receiving calls from 1600 and 140 numbers?",
+     "url": "https://www.hdfc.bank.in/blogs/banking-services/how-to-verify-hdfc-bank-official-number-series"
+    },
+    {
+     "title": "RBL Bank: Spoofed calls from 1600-series numbers (Oct 2026)",
+     "url": "https://www.rbl.bank.in/blog/banking/safe-banking/spoofed-calls-1600-series-how-to-protect-yourself"
+    },
+    {
+     "title": "Exotel: 1600 number format and eligibility",
+     "url": "https://exotel.com/blog/1600-phone-number/"
+    }
+   ]
+  },
   {
    "slug": "edits-check-copyright-before-posting",
    "date": "2026-12-20",
