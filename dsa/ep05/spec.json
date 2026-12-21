@@ -1,0 +1,999 @@
+{
+ "episode": 5,
+ "title": "2D Arrays for Coding Interviews: Row-Major Memory, a Python Trap and Rotate Image",
+ "short_title": "2D Arrays",
+ "level": 5,
+ "voices": {
+  "b": [
+   "hm_psi",
+   "en-us",
+   1.0,
+   1.0,
+   1.0
+  ],
+  "c": [
+   "hm_omega",
+   "en-us",
+   1.1,
+   1.22,
+   1.06
+  ]
+ },
+ "links": [
+  {
+   "n": 867,
+   "title": "Transpose Matrix",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/transpose-matrix/"
+  },
+  {
+   "n": 1572,
+   "title": "Matrix Diagonal Sum",
+   "level": "Easy",
+   "url": "https://leetcode.com/problems/matrix-diagonal-sum/"
+  },
+  {
+   "n": 48,
+   "title": "Rotate Image",
+   "level": "Medium",
+   "url": "https://leetcode.com/problems/rotate-image/"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "g_cold",
+   "chip": "INTERVIEW QUESTION",
+   "head": "Can you solve this?",
+   "sfx": [
+    [
+     "q",
+     "riser"
+    ],
+    [
+     "rot",
+     "whoosh"
+    ],
+    [
+     "twist",
+     "boom"
+    ],
+    [
+     "promise",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Here is a favourite interview question. You are given a square grid of numbers, like a tiny image. Rotate it by ninety degrees, clockwise.",
+     "cap": "Rotate the grid *90\u00b0*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "q": "Here",
+      "rot": "Rotate"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Your phone does this every time you turn it sideways. Most freshers solve it by making a brand new grid. Then the interviewer says, good, now do it in place, without a second grid.",
+     "cap": "Now do it *in place*",
+     "pose": "blown",
+     "expr": "shocked",
+     "cues": {
+      "twist": "interviewer"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "By the end of this video, you will know the two step trick that solves it, and you will understand 2D arrays properly.",
+     "cap": "The *two step trick*",
+     "pose": "thumb",
+     "expr": "smug",
+     "cues": {
+      "promise": "two"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "g_intro",
+   "chip": "EPISODE 5",
+   "head": "2D Arrays",
+   "sfx": [
+    [
+     "hi",
+     "pop"
+    ],
+    [
+     "last",
+     "whoosh"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Namaste friends, and welcome to Episode 5 of the TechniBaba DSA series, made for college students and freshers preparing for placements or a job change.",
+     "cap": "For *placements and job change*",
+     "pose": "wave",
+     "expr": "happy",
+     "cues": {
+      "hi": "Namaste"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "In the last episode, we learned that a string is characters in a row, and we used two pointers to check a palindrome. Today we go from one row to many rows.",
+     "cap": "From one row to *many rows*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "last": "last"
+     }
+    }
+   ]
+  },
+  {
+   "id": "g_agenda",
+   "chip": "TODAY",
+   "head": "What you will learn",
+   "sfx": [
+    [
+     "a1",
+     "pop"
+    ],
+    [
+     "a2",
+     "pop"
+    ],
+    [
+     "a3",
+     "pop"
+    ],
+    [
+     "a4",
+     "pop"
+    ],
+    [
+     "a5",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Here is our plan for today. One, what a 2D array is, with rows and columns. Two, how it is really stored in memory.",
+     "cap": "Rows, columns, *memory*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "a1": "One",
+      "a2": "Two"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Three, how to walk through every cell, and what that costs. Four, a Python trap that has fooled many freshers.",
+     "cap": "Loops and *a Python trap*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "a3": "Three",
+      "a4": "Four"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "And five, we solve Rotate Image, from brute force to the in place answer, with a dry run and code. Let us start.",
+     "cap": "Solve *Rotate Image*",
+     "pose": "up",
+     "expr": "happy",
+     "cues": {
+      "a5": "five"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "g_what",
+   "chip": "PART 1",
+   "head": "What is a 2D array?",
+   "sfx": [
+    [
+     "hall",
+     "pop"
+    ],
+    [
+     "rc",
+     "pop"
+    ],
+    [
+     "def",
+     "ding"
+    ],
+    [
+     "idx",
+     "pop"
+    ],
+    [
+     "len",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Think of a cinema hall. Seats are arranged in rows, and every row has the same number of seats. Your ticket says row one, seat three.",
+     "cap": "Row *and* seat number",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "hall": "cinema"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Rows go across, from top to bottom. Columns go down, from left to right. Both are counted from zero.",
+     "cap": "Rows and *columns*, from 0",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "rc": "Rows"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "A 2D array is exactly this. An array of arrays. Each row is a normal array, and the rows are stacked one below the other.",
+     "cap": "An *array of arrays*",
+     "pose": "up",
+     "expr": "explaining",
+     "cues": {
+      "def": "array"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "To reach one cell, you give two indexes. Grid of row, then column. So grid of one, three means row one, column three. Always row first.",
+     "cap": "grid[row][col]: *row first*",
+     "pose": "point",
+     "expr": "smug",
+     "cues": {
+      "idx": "reach"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Len of grid gives the number of rows, here three. And len of grid of zero gives the number of columns in a row, here six.",
+     "cap": "rows = len(grid), cols = *len(grid[0])*",
+     "pose": "count",
+     "expr": "happy",
+     "cues": {
+      "len": "Len"
+     }
+    }
+   ]
+  },
+  {
+   "id": "g_memory",
+   "chip": "PART 2",
+   "head": "How it sits in memory",
+   "sfx": [
+    [
+     "line",
+     "whoosh"
+    ],
+    [
+     "formula",
+     "ding"
+    ],
+    [
+     "ex",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Here is the secret. Memory is not a grid. Memory is one long line of boxes. So the computer lays the rows one after another, row zero, then row one, then row two. This is called row major order.",
+     "cap": "Rows laid *in one line*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "line": "long"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "So where is grid of r, c? Skip r full rows, then move c more boxes. Position equals r times number of columns, plus c.",
+     "cap": "pos = *r \u00d7 cols + c*",
+     "pose": "up",
+     "expr": "smug",
+     "cues": {
+      "formula": "Position"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "For grid of one, three, with six columns, that is one times six, plus three, which is nine. One sum, one jump. Reading any cell is still O of one.",
+     "cap": "1\u00d76 + 3 = *9*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "ex": "For"
+     }
+    }
+   ]
+  },
+  {
+   "id": "g_ops",
+   "chip": "PART 3",
+   "head": "Walking through every cell",
+   "sfx": [
+    [
+     "code",
+     "type"
+    ],
+    [
+     "walk",
+     "tick"
+    ],
+    [
+     "cost",
+     "pop"
+    ],
+    [
+     "search",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "To visit every cell, we use two loops. The outer loop picks a row, and the inner loop goes through every column in that row.",
+     "cap": "Two *nested loops*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "code": "To"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Watch the order. Row zero, left to right. Then row one. Then row two. Just like reading a page in a book.",
+     "cap": "Row by row, *like a book*",
+     "pose": "count",
+     "expr": "happy",
+     "cues": {
+      "walk": "Watch"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "With r rows and c columns, there are r times c cells, so visiting all of them is O of r times c. For a square n by n grid, that is O of n squared.",
+     "cap": "Visit all = *O(r \u00d7 c)*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "cost": "With"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "And searching for a value in an unsorted grid also means checking every cell in the worst case. O of r times c again.",
+     "cap": "Search = *O(r \u00d7 c)*",
+     "pose": "sideeye",
+     "expr": "explaining",
+     "cues": {
+      "search": "searching"
+     }
+    }
+   ]
+  },
+  {
+   "id": "g_trap",
+   "chip": "PART 4",
+   "head": "The Python trap",
+   "sfx": [
+    [
+     "code",
+     "type"
+    ],
+    [
+     "set",
+     "pop"
+    ],
+    [
+     "boom",
+     "boom"
+    ],
+    [
+     "why",
+     "pop"
+    ],
+    [
+     "fix",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "c",
+     "tts": "Baba, I made a three by three grid of zeros in one line. Grid equals, zero times three, inside a list, times three. Then I set grid of zero, zero to five.",
+     "cap": "[[0]*3]*3",
+     "pose": "idle",
+     "expr": "happy",
+     "react": "happy",
+     "cues": {
+      "code": "Baba,",
+      "set": "set"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "And now print it. Every row starts with five! You changed one cell, but all three rows changed.",
+     "cap": "*All rows* changed!",
+     "pose": "blown",
+     "expr": "shocked",
+     "cues": {
+      "boom": "Every"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Why? Times three did not make three rows. It made three labels that point to the same single row. Change it once, and you see it everywhere.",
+     "cap": "3 labels, *1 row*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "why": "Why?"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "The fix is a list comprehension. Zero times three, for each underscore in range three. That builds a fresh row every time. Remember this one. It shows up in real interviews and in real bugs.",
+     "cap": "Build *fresh rows*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "fix": "fix"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "g_problem",
+   "chip": "PART 5",
+   "head": "Interview question: Rotate Image",
+   "sfx": [
+    [
+     "stmt",
+     "pop"
+    ],
+    [
+     "ex",
+     "whoosh"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Now the interview question. You are given an n by n matrix. Rotate it by ninety degrees clockwise.",
+     "cap": "Rotate *n \u00d7 n* by 90\u00b0",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "stmt": "Now"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Take one, two, three, four, five, six, seven, eight, nine. After rotating, the first row becomes seven, four, one. The left column has turned into the top row.",
+     "cap": "Left column \u2192 *top row*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "ex": "Take"
+     }
+    }
+   ]
+  },
+  {
+   "id": "g_brute",
+   "chip": "PART 5",
+   "head": "Approach 1: A new grid",
+   "sfx": [
+    [
+     "new",
+     "pop"
+    ],
+    [
+     "map",
+     "whoosh"
+    ],
+    [
+     "code",
+     "type"
+    ],
+    [
+     "cost",
+     "pop"
+    ],
+    [
+     "ask",
+     "boom"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "The simple idea first. Make a brand new empty grid, and copy each number to its new place.",
+     "cap": "Copy into a *new grid*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "new": "brand"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "The pattern is, row r, column c goes to row c, column n minus one minus r. So the one at the top left goes to the top right.",
+     "cap": "(r, c) \u2192 *(c, n-1-r)*",
+     "pose": "point",
+     "expr": "smug",
+     "cues": {
+      "map": "pattern"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "In code, two loops fill the new grid using that rule.",
+     "cap": "Two loops, *one rule*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "code": "In"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Time is O of n squared, since we touch every cell. But the new grid also takes n squared extra space.",
+     "cap": "Time *O(n\u00b2)*, space *O(n\u00b2)*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "cost": "Time"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "And here comes the follow up. Can you do it in place, with no new grid?",
+     "cap": "*In place?*",
+     "pose": "sideeye",
+     "expr": "smug",
+     "cues": {
+      "ask": "can"
+     }
+    }
+   ]
+  },
+  {
+   "id": "g_optimal",
+   "chip": "PART 5",
+   "head": "Approach 2: Transpose, then reverse",
+   "sfx": [
+    [
+     "idea",
+     "ding"
+    ],
+    [
+     "tr",
+     "whoosh"
+    ],
+    [
+     "sw1",
+     "pop"
+    ],
+    [
+     "sw2",
+     "pop"
+    ],
+    [
+     "sw3",
+     "pop"
+    ],
+    [
+     "rev",
+     "whoosh"
+    ],
+    [
+     "done",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Here is the trick. A ninety degree turn is just two simple moves. First, transpose. Second, reverse every row.",
+     "cap": "*Transpose*, then *reverse*",
+     "pose": "up",
+     "expr": "smug",
+     "cues": {
+      "idea": "trick"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Transpose means flip the grid across its diagonal, the line from top left to bottom right. Rows become columns.",
+     "cap": "Flip across the *diagonal*",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "tr": "Transpose"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Let us dry run. Swap two and four. Swap three and seven. Swap six and eight. The diagonal, one, five, nine, stays where it is.",
+     "cap": "Swap *across the diagonal*",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "sw1": "two",
+      "sw2": "three",
+      "sw3": "six"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Now reverse each row. One, four, seven becomes seven, four, one. Two, five, eight becomes eight, five, two. And three, six, nine becomes nine, six, three.",
+     "cap": "Reverse *each row*",
+     "pose": "count",
+     "expr": "happy",
+     "cues": {
+      "rev": "reverse"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Seven four one, eight five two, nine six three. That is the rotated grid, and we never made a second grid!",
+     "cap": "Rotated, *in place*!",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "done": "never"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "g_code",
+   "chip": "PART 5",
+   "head": "The code",
+   "sfx": [
+    [
+     "code",
+     "type"
+    ],
+    [
+     "cx",
+     "ding"
+    ],
+    [
+     "edge",
+     "pop"
+    ],
+    [
+     "ccw",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Here is the code. n is the length of the matrix. For each row i, and each column j after i, swap matrix of i j with matrix of j i. That is the transpose. Then for every row, reverse it.",
+     "cap": "Transpose + *reverse rows*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "code": "Here"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Time complexity is O of n squared, because every cell must move. You cannot do better than that. Extra space is O of one, just a few variables.",
+     "cap": "*O(n\u00b2)* time, *O(1)* space",
+     "pose": "count",
+     "expr": "happy",
+     "cues": {
+      "cx": "Time"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Notice that j starts from i plus one. If j started from zero, you would swap every pair twice, and the grid would come back unchanged. That is a very common bug.",
+     "cap": "j starts at *i + 1*",
+     "pose": "sideeye",
+     "expr": "smug",
+     "cues": {
+      "edge": "Notice"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Bonus. To rotate anti clockwise, transpose and then reverse each column instead. Interviewers love asking that next.",
+     "cap": "Anti-clockwise: *reverse columns*",
+     "pose": "up",
+     "expr": "smug",
+     "cues": {
+      "ccw": "Bonus."
+     }
+    }
+   ]
+  },
+  {
+   "id": "g_tip",
+   "chip": "INTERVIEW TIP",
+   "head": "How to answer grid questions",
+   "sfx": [
+    [
+     "t1",
+     "pop"
+    ],
+    [
+     "t2",
+     "pop"
+    ],
+    [
+     "t3",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "An interview tip for grid questions. First, draw a small grid, three by three, and write the indexes. Second, find the pattern on paper before you code.",
+     "cap": "*Draw* a small grid first",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "t1": "First,",
+      "t2": "Second,"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Third, check your loop limits and corners out loud. Most grid bugs live at the edges, where row or column is zero or n minus one.",
+     "cap": "Check *the edges*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "t3": "Third,"
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "g_quiz",
+   "chip": "QUICK QUIZ",
+   "head": "Test yourself",
+   "sfx": [
+    [
+     "q",
+     "riser"
+    ],
+    [
+     "a",
+     "pop"
+    ],
+    [
+     "b",
+     "pop"
+    ],
+    [
+     "c",
+     "pop"
+    ],
+    [
+     "answer",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Quiz time! Pause if you need to. A grid has three rows and four columns, stored in row major order. At which position in memory is grid of one, two?",
+     "cap": "Quiz *time*!",
+     "pose": "explain",
+     "expr": "explaining",
+     "cues": {
+      "q": "Quiz"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "A, five. B, six. Or C, seven. You have five seconds. Go!",
+     "cap": "Pick *A, B or C*",
+     "pose": "count",
+     "expr": "smug",
+     "cues": {
+      "a": "A,",
+      "b": "B,",
+      "c": "C,",
+      "go": "Go!"
+     },
+     "gap_after": 5.2
+    },
+    {
+     "who": "b",
+     "tts": "The answer is B, six! One times four columns, plus two, equals six. Did you get it? Tell me in the comments.",
+     "cap": "Answer: *B, 6*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "answer": 0
+     },
+     "big": 1
+    }
+   ]
+  },
+  {
+   "id": "g_recap",
+   "chip": "CHEAT SHEET",
+   "head": "2D arrays in 4 lines",
+   "sfx": [
+    [
+     "r1",
+     "ding"
+    ],
+    [
+     "r2",
+     "ding"
+    ],
+    [
+     "r3",
+     "ding"
+    ],
+    [
+     "r4",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Let us recap. One. A 2D array is an array of arrays. Access is grid of row, then column.",
+     "cap": "grid[row][col]",
+     "pose": "count",
+     "expr": "explaining",
+     "cues": {
+      "r1": "One."
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Two. In memory, rows sit one after another. Position is r times columns plus c.",
+     "cap": "*r \u00d7 cols + c*",
+     "pose": "point",
+     "expr": "explaining",
+     "cues": {
+      "r2": "Two."
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Three. In Python, never build a grid with times on the outer list. Use a list comprehension.",
+     "cap": "*Fresh rows* only",
+     "pose": "point",
+     "expr": "smug",
+     "cues": {
+      "r3": "Three."
+     }
+    },
+    {
+     "who": "b",
+     "tts": "Four. Rotate ninety degrees equals transpose, then reverse each row. O of n squared time, O of one space.",
+     "cap": "Transpose *+ reverse*",
+     "pose": "thumb",
+     "expr": "happy",
+     "cues": {
+      "r4": "Four."
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice",
+   "chip": "PRACTICE",
+   "head": "Your homework",
+   "sfx": [
+    [
+     "card",
+     "pop"
+    ],
+    [
+     "p1",
+     "pop"
+    ],
+    [
+     "p2",
+     "pop"
+    ],
+    [
+     "p3",
+     "pop"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "Your homework is in the description. Three LeetCode problems, easiest first. Transpose Matrix and Matrix Diagonal Sum to warm up, and then Rotate Image, today's question.",
+     "cap": "Links in the *description*",
+     "pose": "point",
+     "expr": "happy",
+     "cues": {
+      "card": "homework",
+      "p1": "Transpose",
+      "p2": "Diagonal",
+      "p3": "Rotate"
+     },
+     "big": 1
+    },
+    {
+     "who": "b",
+     "tts": "Try them yourself before looking at any solution. Draw the grid on paper first. It really helps.",
+     "cap": "*Draw it* on paper",
+     "pose": "explain",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "g_outro",
+   "chip": "NEXT EPISODE",
+   "head": "Next: Linked Lists",
+   "sfx": [
+    [
+     "tomorrow",
+     "pop"
+    ],
+    [
+     "sub",
+     "ding"
+    ]
+   ],
+   "lines": [
+    {
+     "who": "b",
+     "tts": "In the next episode, we play a treasure hunt. Each chit tells you where the next chit is hidden. That is a linked list, and it fixes the shifting problem we saw with arrays.",
+     "cap": "Next: *Linked lists*",
+     "pose": "explain",
+     "expr": "smug",
+     "cues": {
+      "tomorrow": "next"
+     }
+    },
+    {
+     "who": "b",
+     "tts": "If this helped you, subscribe and share it with your friends who are preparing for placements. See you in the next one. Namaste!",
+     "cap": "*Subscribe* and share",
+     "pose": "wave",
+     "expr": "happy",
+     "cues": {
+      "sub": "subscribe",
+      "bye": "Namaste!"
+     },
+     "big": 1
+    }
+   ]
+  }
+ ]
+}
