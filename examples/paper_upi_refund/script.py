@@ -1,0 +1,20 @@
+# (scene, devanagari for voice, roman caption chunks separated by |; *kw* highlighted)
+LINES=[
+('hook','यूपीआई में पैसा कटा, और पेमेंट फेल?','UPI mein *paisa kata*,|aur payment *fail*?'),
+('hook','देर हुई, तो बैंक को तुम्हें हर दिन सौ रुपये देने पड़ेंगे।','Der hui, toh bank ko|*har din Rs 100*|dene padenge.'),
+('src','और कल, तेईस दिसंबर से, एनपीसीआई का नया नियम भी लागू हो रहा है।','Aur kal, *23 December* se,|NPCI ka naya rule|lagu ho raha hai.'),
+('src','चार नवंबर के सर्कुलर के हिसाब से, मर्चेंट पेमेंट की शिकायत अब मर्चेंट के पी एस पी बैंक के पास जाएगी।','4 Nov ka circular:|merchant payment ki complaint|ab *merchant ke PSP bank* ke paas.'),
+('src','पर तुम्हारे लिए टाइमलाइन और मुआवज़ा वही रहेगा।','Par tumhare liye|*timeline aur muaavza*|same rahega.'),
+('p2p','तो याद रखो। दोस्त को पैसा भेजा, कटा, पर पहुँचा नहीं?','Toh yaad rakho:|dost ko bheja, *kata*,|par pahuncha nahi?'),
+('p2p','अगले दिन तक, यानी टी प्लस वन, पैसा अपने आप वापस आना चाहिए।','Agle din tak, *T+1*,|paisa *apne aap*|wapas aana chahiye.'),
+('shop','दुकान पे पेमेंट किया, पैसा कटा, पर कन्फर्म नहीं हुआ?','Dukaan pe pay kiya,|paisa kata, par|*confirm nahi* hua?'),
+('shop','तो पाँच दिन तक, यानी टी प्लस फ़ाइव, पैसा वापस।','Toh *5 din* tak,|*T+5*, paisa wapas.'),
+('fine','उसके बाद, हर दिन की देरी पर सौ रुपये, वो भी बिना माँगे, सीधे खाते में।','Uske baad har din ki deri pe|*Rs 100*, wo bhi|*bina maange*, seedha khaate mein.'),
+('fine','ये नियम आरबीआई का है, बीस सितंबर दो हज़ार उन्नीस से।','Ye rule *RBI* ka hai,|20 Sep 2019 se.'),
+('steps','पैसा नहीं आया? तो उसी यूपीआई ऐप में शिकायत करो, जिससे पेमेंट किया था।','Paisa nahi aaya?|*Usi UPI app* mein complaint karo|jisse pay kiya tha.'),
+('steps','यू टी आर नंबर और स्क्रीनशॉट संभाल के रखो।','*UTR number* aur screenshot|sambhaal ke rakho.'),
+('steps','तीस दिन में जवाब नहीं? तो आरबीआई ओम्बड्समैन की वेबसाइट पे शिकायत।','30 din mein jawab nahi?|*RBI Ombudsman*|pe complaint.'),
+('care','पापा को भेजो, जो हर फेल पेमेंट पे घबरा के दोबारा पैसे भेज देते हैं।','*Papa ko bhejo*, jo fail payment pe|ghabra ke *dobara bhej* dete hain.'),
+('cta','अब बताओ, तुम्हारा कभी यूपीआई में पैसा अटका है?','Ab batao, tumhara kabhi|UPI mein *paisa atka* hai?'),
+('cta','कमेंट में लिखो, हाँ या ना।','Comment mein likho:|*HAAN* ya *NA*?'),
+]
