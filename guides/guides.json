@@ -1,6 +1,57 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-23",
  "guides": [
+  {
+   "slug": "claude-blender-first-swing-shot",
+   "date": "2026-12-23",
+   "title": "Make your first 3D swing shot with Claude and Blender",
+   "lane": "Creator Guide",
+   "summary": "The first step towards the shots in our 3D reel: a robot swinging between buildings while the camera circles it. Blender is free, and Claude can write and change the scene for you. No 3D experience needed.",
+   "steps": [
+    {
+     "title": "Install the two apps",
+     "body": "Download Blender from blender.org/download (free). Take the newest version: the Blender add-on in step 2 asks for 5.1 or newer. Then install Claude Desktop from claude.ai/download. The Blender connector works on every Claude plan, including Free, but only in the desktop app, not on the website."
+    },
+    {
+     "title": "Connect Claude to Blender",
+     "body": "In Claude Desktop open Customize > Connectors, search for Blender and choose Add. Then open blender.org/lab/mcp-server next to Blender and drag the install link into the Blender window. Do it twice: the first drag adds the lab repository, the second installs the add-on. In Blender go to Edit > Preferences > Add-ons, find the MCP add-on, enable it and start the MCP server. You start this server again each time you open Blender."
+    },
+    {
+     "title": "Run our starter scene",
+     "body": "Open our starter file (link below, first_swing.py), save it to your computer, then in a new Blender file open the Scripting tab > Open > first_swing.py > Run Script. Go back to the Layout tab and press Space. You will see a robot swinging down a street with a camera that circles it. The script clears the scene first, so use a new file."
+    },
+    {
+     "title": "Change it by talking to Claude",
+     "body": "With Blender connected, copy these one at a time. 1) \"Look at the open Blender scene and explain in simple words how the swing and the camera work.\" 2) \"Make the swings deeper and add slow motion at the highest point.\" 3) \"Start the camera in front of the robot's face, then whip around behind it.\" 4) \"Make the sky a sunset and add small cars with headlights on the road.\" Ask for one change at a time and play the shot after each one."
+    },
+    {
+     "title": "Export the video",
+     "body": "In Blender open Output Properties. The size is already 1080 x 1920. Set the output format to video (FFmpeg) with the MPEG-4 container, choose a folder, then use Render > Render Animation. Add your voice and music in any editor."
+    }
+   ],
+   "tip": "The trick behind the shot is simple: the robot follows a curve that goes down and up like a pendulum, and the camera is placed from the robot's position in every frame. Change SWING, ORBIT and CAMERA_DISTANCE at the top of the file to feel how each one works.",
+   "caution": "This is a beginner version. The reel used the same idea with a much bigger script, a more detailed robot, sound design and many test renders. Claude can change or delete things in the open scene, so save a copy first. Create your own hero instead of copying a film character.",
+   "youtube": "https://youtube.com/shorts/oYSL_X2P2zk",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Starter file: first_swing.py (free to use and change)",
+     "url": "https://raw.githubusercontent.com/veereshkumbar/technibaba-reels/main/guides/files/first_swing.py"
+    },
+    {
+     "title": "Claude: using the Blender connector",
+     "url": "https://academy.claude.com/tutorials/using-the-blender-connector-in-claude"
+    },
+    {
+     "title": "Blender Lab: MCP server and add-on",
+     "url": "https://www.blender.org/lab/mcp-server/"
+    },
+    {
+     "title": "Download Blender",
+     "url": "https://www.blender.org/download/"
+    }
+   ]
+  },
   {
    "slug": "bank-call-1600-check",
    "date": "2026-12-21",
