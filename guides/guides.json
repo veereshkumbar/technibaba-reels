@@ -32,7 +32,7 @@
    "tip": "The trick behind the shot is simple: the robot follows a curve that goes down and up like a pendulum, and the camera is placed from the robot's position in every frame. Change SWING, ORBIT and CAMERA_DISTANCE at the top of the file to feel how each one works.",
    "caution": "This is a beginner version. The reel used the same idea with a much bigger script, a more detailed robot, sound design and many test renders. Claude can change or delete things in the open scene, so save a copy first. Create your own hero instead of copying a film character.",
    "youtube": "https://youtube.com/shorts/oYSL_X2P2zk",
-   "reel": "",
+   "reel": "https://www.instagram.com/reel/DhShjBlifui/",
    "sources": [
     {
      "title": "Starter file: first_swing.py (free to use and change)",
