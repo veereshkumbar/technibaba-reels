@@ -42,3 +42,12 @@ Work in `/tmp/r3d-<slug>` in the cloud and `/Users/veer/Video_Editing/technibaba
 ## Post (only when Veer says post)
 RUNBOOK section 7, gh-pages name `YYYYMMDD-3d-<slug>.mp4`, thumb_offset on the frame where the claim is fully on screen, first comment = the question. YouTube through the built-in browser; wait for "Checks complete" before Publish. Log in posted.md with "3D".
 After 48 h compare views, 3-second skip rate, shares and follows with the paper reels from the same days and write the verdict in research/topic_bank.md. Until then, traction is a guess.
+
+## Update, 23 Dec 2026 (Veer): creator-curiosity reels, new voice
+These lines win over anything older in this file.
+- **Direction for chat-requested 3D reels**: target people who want to become creators. Show film-level 3D, build curiosity ("ye kaise bana?"), reveal that Claude wrote the code, then ask for a follow plus one comment word (SEEKHNA HAI). No knowledge explainers unless Veer asks. The 9 AM and 5 PM scheduled reels are unchanged until Veer decides.
+- **Voice**: Voicebox profile "TechniBaba Old Voice" (a0253269-e042-409e-b0ea-09627fecb0d0), tempo 1.03, no pitch change. Voice at least 11 dB above music plus effects in every line. Mix settings: `example_seekhna/mixit.py`.
+- **Hook**: open with a question or a dare in the first second, never "Ruko".
+- **Hero**: our own robot, orange gamcha and juda, swings on a glowing cable. `Hero` class in `example_seekhna/kit.py`. Never Spider-Man or a lookalike.
+- **Kit in `example_seekhna/`**: `city()` with procedural windows and haze, `Hero` (IK limbs, simulated scarf), `beam()` cable, `remap()` slow motion, `wireall()` solid-to-wireframe sweep, `camtext()` letters fixed to the camera, `sim.py` (Bullet rigid bodies baked to sim.npz: run it before shots.py), `codeimg.py` (code panel lines).
+- Text needs small bevel (.02 or less) and dark sides, or the letters fill in and become unreadable.

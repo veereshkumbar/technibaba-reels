@@ -53,11 +53,11 @@ def rupee(R=2.2,txt='₹20'):
 def digits(s,size,mt,**k):return text(s,size,mt,w='R',**k)
 
 # ================================================================ S1 bullet time
-def s1(D,fz=.42,w1=1.0,w2=2.2):
+def s1(D,fz=.42,w1=1.0,w2=2.2,c0=3.6,w3=4.2):
     setup('s1',D);env('#0a1240','#7a1d86','#ff9d4a',.8,1.3);R=random.Random(5)
     rate=lambda t:t if t<fz else fz+.022*(t-fz)
     out=D-.28;tau=lambda t:rate(t)+(2.4*ei(seg(t,out,D+.05)) if t>out else 0)
-    c=rupee(2.3);anim(c,loc=lambda t:(0,mix(11,-1.2,cl(tau(t)/.45)) if tau(t)<.45 else -1.2-15*(tau(t)-.45),3.3),rot=lambda t:(.22+(tau(t)-fz)*2.6,.16,.38+(tau(t)-fz)*6.2))
+    c=rupee(2.3);anim(c,loc=lambda t:(0,mix(11,-1.2,cl(tau(t)/.45)) if tau(t)<.45 else -1.2-15*(tau(t)-.45)+7*eio(seg(t,c0-.1,c0+.35))*(t<=out)+7*(t>out)*(1-seg(t,out,D)),3.3),rot=lambda t:(.22+(tau(t)-fz)*2.6,.16,.38+(tau(t)-fz)*6.2))
     gl=mat('sh','#cfe6ff',.03,coat=1.,alpha=.25);nt=gl.node_tree;lw=nt.nodes.new('ShaderNodeLayerWeight');lw.inputs[0].default_value=.4;mp=nt.nodes.new('ShaderNodeMapRange');mp.inputs[3].default_value=.10;mp.inputs[4].default_value=.75;nt.links.new(lw.outputs['Facing'],mp.inputs[0]);nt.links.new(mp.outputs[0],bsdf(gl).inputs['Alpha']);bsdf(gl).inputs['Emission Color'].default_value=(*lin('#5fb4ff'),1);bsdf(gl).inputs['Emission Strength'].default_value=.12
     go=mat('gd','#ffbe45',.25,1.)
     for i in range(210):
@@ -65,14 +65,26 @@ def s1(D,fz=.42,w1=1.0,w2=2.2):
         o=obj('sh',m,None,go if i%9==0 else gl);v=V((math.cos(a)*r*1.5*(1 if r>2.6 else 2.6/r),-R.uniform(2,13) if r>2.6 else -R.uniform(0,3),math.sin(a)*r*1.5*(1 if r>2.6 else 2.6/r)));p0=V((math.cos(a)*r*.55,1.0,3.3+math.sin(a)*r*.55));w=[R.uniform(-9,9) for _ in range(3)]
         anim(o,loc=lambda t,p0=p0,v=v:tuple(p0+v*max(-.12,tau(t)-.14)),rot=lambda t,w=w:tuple(q*tau(t) for q in w),scale=lambda t:1 if tau(t)>.10 else .01)
     cr=mat('cr',CREAM,.22,coat=.7);rd=mat('rd','#ff3b3f',.22,coat=.7,emit=.25)
-    slam(text('PAISA',1.9,cr,z=6.55,y=.8,ext=.3,bev=.06),w1,.035);slam(text('HILTA',1.55,cr,z=.35,y=-1.6,ext=.28,bev=.05),w2-.42,.03);slam(text('HI NAHI',1.32,rd,z=-1.1,y=-1.9,ext=.3,bev=.05),w2,.03)
-    hits=[.14,fz,w1+.16,w2-.25,w2+.2];gm=glow('g','#ffd9a0',9);shock(.13,(0,1,3.3),gm,11);shock(fz,(0,-1,3.3),glow('g2',MINT,7),7,.7)
+    slam(text('PAISA',1.9,cr,z=6.55,y=.8,ext=.3,bev=.06),w1,.035,out=c0-.12);slam(text('HILTA',1.55,cr,z=.35,y=-1.6,ext=.28,bev=.05),w2-.42,.03,out=c0-.09);slam(text('HI NAHI',1.32,rd,z=-1.1,y=-1.9,ext=.3,bev=.05),w2,.03,out=c0-.06)
+    ye=mat('ye','#ffc21f',.2,coat=.8,emit=.3);tick=[c0+.10,c0+.62,c0+1.02,c0+1.36]
+    for k,(n,t0) in enumerate(zip(('30','29','28','27'),tick)):
+        t1=tick[k+1] if k<3 else 99
+        for o,p,i in text(n,3.9,ye,z=2.0,y=-4.2,ext=.55,bev=.11):
+            def sc(t,t0=t0,t1=t1,k=k):
+                if t<t0 or t>=t1:return 0
+                return (1+(1.6 if k==0 else .28)*math.exp(-(13 if k==0 else 11)*(t-t0)))*(1-ei(seg(t,out+.02,out+.2)))
+            anim(o,loc=lambda t,p=p,i=i,t0=t0:(p[0],p[1],p[2]),rot=lambda t,t0=t0:(0,0,.10*math.sin((t-c0)*3)),scale=sc)
+    rgm=glow('cring',MINT,6);cg=curve('cring',[(3.5*math.sin(TAU*u/120),0,3.5*math.cos(TAU*u/120)) for u in range(121)],.11,False,None,rgm);cg.location=(0,-3.6,3.4);bake(cg.data,'bevel_factor_end',lambda t:0 if t<c0 else eo(seg(t,c0,c0+.3))*(1-.62*seg(t,c0+.35,out)),1);anim(cg,scale=lambda t:0 if t<c0 else 1+2.5*ei(seg(t,out,out+.28)))
+    for k in range(60):
+        a=TAU*k/60;o=obj('tk',rbox('tk%d'%(k%5==0),.07 if k%5 else .13,.07,.28 if k%5 else .55,.02,1),None,cr);o.location=(4.0*math.sin(a),-3.6,3.4+4.0*math.cos(a));o.rotation_euler=(0,a,0);anim(o,scale=lambda t,k=k:0 if t<c0+.004*k else back(seg(t,c0+.004*k,c0+.004*k+.2),2)*(1-ei(seg(t,out,out+.2))))
+    slam(text('SECOND',1.32,cr,z=-2.05,y=-4.0,ext=.28,bev=.05),w3,.03,out=out-.02)
+    hits=[.14,fz,w1+.16,w2-.25,w2+.2,c0+.12,c0+.62,c0+1.02,c0+1.36,w3+.2];gm=glow('g','#ffd9a0',9);shock(.13,(0,1,3.3),gm,11);shock(fz,(0,-1,3.3),glow('g2',MINT,7),7,.7)
     for k in range(60):
         a=R.uniform(0,TAU);r=R.uniform(3,10);o=obj('st',rbox('st',.03,R.uniform(1,4),.03,.01,1),None,gm);anim(o,loc=lambda t,a=a,r=r,y0=R.uniform(5,40):(r*math.cos(a),y0-95*min(tau(t),fz*1.02),3.3+r*math.sin(a)),scale=lambda t:1-seg(t,fz-.05,fz+.15))
     area((-6,-7,9),(0,0,3),1500,4,'#ffe2bd');area((7,3,3),(0,-1,3),lambda t:1900,3,'#ff5a3c');area((-7,5,2),(0,-1,3),1500,3,'#3d7bff');area((0,8,9),(0,-1,3),1700,5,'#ffb36b')
     ang=lambda t:mix(-.25,0,eio(seg(t,0,fz)))+(-TAU)*eio(seg(t,fz,w2-.35)) if t<w2-.35 else -TAU+.10*math.sin((t-w2)*1.1)
-    rad=lambda t:mix(12.5,9.6,eio(seg(t,fz,fz+.4)))+4.9*eio(seg(t,w1+.1,w2-.3))
-    camera(lambda t:tuple(V((math.sin(ang(t))*rad(t),-1-math.cos(ang(t))*rad(t),3.2+1.5*math.sin(ang(t)*.5)))+shk(t,hits,.28)),lambda t:(0,-.9,mix(3.3,3.2,seg(t,w1,w2))),36,roll=lambda t:.32*math.sin(ang(t))*.8+.02*math.sin(t*2))
+    rad=lambda t:mix(12.5,9.6,eio(seg(t,fz,fz+.4)))+4.9*eio(seg(t,w1+.1,w2-.3))+1.6*eio(seg(t,c0-.1,c0+.4))
+    camera(lambda t:tuple(V((math.sin(ang(t))*rad(t),-1-math.cos(ang(t))*rad(t),3.2+1.5*math.sin(ang(t)*.5)))+shk(t,hits,.28)),lambda t:(0,-.9,mix(3.3,3.0,seg(t,w1,w2))-.5*eio(seg(t,c0-.1,c0+.4))),36,roll=lambda t:.32*math.sin(ang(t))*.8+.02*math.sin(t*2))
 
 # ================================================================ S2 QR city dive
 def s2(D):

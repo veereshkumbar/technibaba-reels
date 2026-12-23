@@ -13,8 +13,8 @@ def status():
     for f in sorted(os.listdir(W+'/out')):
         if f.endswith('.log'):r[f[:-4]]='DONE' if os.path.exists(f'{W}/out/{f[:-4]}.done') else open(f'{W}/out/{f}').read()[-60:]
     return r
-VB='http://127.0.0.1:17493';ENERGY='0e544e19-ff82-4bee-b273-60b7679873e6'
-def voice(lines,seed=11,profile=ENERGY):
+VB='http://127.0.0.1:17493';VOICE='a0253269-e042-409e-b0ea-09627fecb0d0'
+def voice(lines,seed=11,profile=VOICE):
     """lines: {'l0':'devanagari text'}; returns ids; about 30-60 s a line, slower while rendering"""
     o={}
     for i,(k,t) in enumerate(lines.items()):
