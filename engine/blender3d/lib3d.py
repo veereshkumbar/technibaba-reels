@@ -144,7 +144,7 @@ def glyph(ch,size,ext,bev,w='900'):
     if k in _G:return _G[k]
     if w not in _F:
         fn=bpy.data.fonts.load(f'{HERE}/pop{w}.ttf');c=bpy.data.curves.new('cal','FONT');c.font=fn;c.body='H';c.size=1;o=bpy.data.objects.new('cal',c)
-        bpy.context.scene.collection.objects.link(o);bpy.context.view_layer.update();_F[w]=(fn,o.dimensions.y/{'900':.713,'800':.709,'700':.705}[w]);bpy.data.objects.remove(o)
+        bpy.context.scene.collection.objects.link(o);bpy.context.view_layer.update();_F[w]=(fn,o.dimensions.y/{'900':.713,'800':.709,'700':.705,'R':.698}[w]);bpy.data.objects.remove(o)
     fn,cal=_F[w];c=bpy.data.curves.new('g','FONT');c.font=fn;c.body=ch;c.size=size/cal;c.extrude=ext;c.bevel_depth=bev;c.bevel_resolution=3;c.resolution_u=8
     o=bpy.data.objects.new('g',c);bpy.context.scene.collection.objects.link(o);bpy.context.view_layer.update()
     m=bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get()));bpy.data.objects.remove(o)

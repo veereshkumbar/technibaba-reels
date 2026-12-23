@@ -22,16 +22,35 @@ def capimg(words,upto,pop):
     b=np.frombuffer(s.get_data(),np.uint8).reshape(h,W,4).copy();CACHE[k]=b;return b
 yy,xx=np.mgrid[0:H,0:W];v=1-.20*np.clip(((xx/W-.5)**2*1.6+(yy/H-.5)**2*1.9),0,1);VG=cv2.merge([(v*255).astype(np.uint8)]*3)
 rg=np.random.default_rng(1);GR=[cv2.merge([rg.integers(0,7,(H,W),dtype=np.uint8)]*3) for _ in range(5)]
-BL=1.0
+BL=.7
 BD=np.repeat((np.sin(np.linspace(0,np.pi,370))**.8)[:,None],W,1)
+gx=(xx-W/2).astype(np.float32);gy=(yy-H/2).astype(np.float32)
+def zoomblur(f,k):
+    q=cv2.resize(f,(W//2,H//2),interpolation=cv2.INTER_AREA);a=np.zeros(q.shape,np.float32);n=9
+    for i in range(n):
+        s=1+k*i/n;M=np.float32([[s,0,(1-s)*W/4],[0,s,(1-s)*H/4]]);a=cv2.accumulate(cv2.warpAffine(q,M,(W//2,H//2)),a)
+    return cv2.resize(cv2.convertScaleAbs(a,alpha=1/n),(W,H),interpolation=cv2.INTER_LINEAR)
+SRC=None
 def post(f,t,n):
+    for c in P.get('cuts',[]):
+        u=(t-c)*30
+        if -3.01<=u<2.99:k={-3:.05,-2:.13,-1:.26,0:.22,1:.10,2:.04}[int(round(u))];f=zoomblur(f,k)
+    ca=sum(7*np.exp(-9*(t-h)) for h in P.get('ca',[]) if t>=h-1e-6)
+    if ca>.6:
+        b,g,r=cv2.split(f)
+        def sc(c,s):return cv2.warpAffine(c,np.float32([[s,0,(1-s)*W/2],[0,s,(1-s)*H/2]]),(W,H),borderMode=cv2.BORDER_REPLICATE)
+        f=cv2.merge([sc(b,1+ca/540),g,sc(r,1+ca/1080*.6)])
+    fl=cv2.subtract(cv2.resize(f,(W//4,H//4),interpolation=cv2.INTER_AREA),(212,212,212));fl=cv2.blur(cv2.blur(fl,(151,2)),(61,1));fl=cv2.multiply(fl,(2.0,1.4,.95,0));f=cv2.add(f,cv2.resize(fl,(W,H),interpolation=cv2.INTER_LINEAR))
     q=cv2.resize(f,(W//4,H//4),interpolation=cv2.INTER_AREA);m=cv2.subtract(q,(178,178,178));m=cv2.addWeighted(cv2.GaussianBlur(m,(0,0),6),BL*.42,cv2.GaussianBlur(m,(0,0),22),BL*.5,0)
     f=cv2.add(f,cv2.resize(m,(W,H),interpolation=cv2.INTER_LINEAR));f=cv2.multiply(f,VG,scale=1/255);f=cv2.add(cv2.subtract(f,(3,3,3)),GR[n%5])
     for t0,k in P.get('flash',[]):
         a=k*max(0,1-(t-t0)/.13) if t>=t0-1e-6 else 0
         if a>0:f=cv2.addWeighted(f,1,np.full_like(f,255),a,0)
-    if 6<=t<9.5:
-        k=min(1,(9.5-t)/.45);z=f[1330:1700];f[1330:1700]=cv2.multiply(z,cv2.merge([(255*(1-.72*k*BD)).astype(np.uint8)]*3),scale=1/255)
+    if 25.55<=t<27.25:
+        global SRC
+        if SRC is None:
+            q=cr.ImageSurface(cr.FORMAT_ARGB32,W,70);c=cr.Context(q);c.select_font_face('Poppins',0,1);c.set_font_size(32);x='Source: NPCI, November 2026 average';c.move_to(W/2-c.text_extents(x)[4]/2,46);c.set_source_rgba(1,1,1,.85);c.show_text(x);SRC=np.frombuffer(q.get_data(),np.uint8).reshape(70,W,4).copy()
+        r=f[1500:1570];f[1500:1570]=cv2.add(cv2.multiply(r,cv2.merge([255-SRC[...,3]]*3),scale=1/255),SRC[...,:3])
     for c in P['caps']:
         if c['s']<=t<c['e']:
             u=max(i for i,z in enumerate(c['t']) if z<=t+1e-6) if t>=c['t'][0] else -1

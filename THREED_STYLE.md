@@ -11,6 +11,15 @@ Veer asked for this after the reference reel instagram.com/p/DhQM-uLO9dP. First 
 - The hook starts moving on frame 0 and the claim is readable by 1.5 s. The last shot is a two-button question that viewers answer in comments.
 - **Do not repeat this storyboard.** Each reel gets a new set of shots written for its topic. Reuse the helpers, not the scenes.
 
+## Film-level version (23 Dec 2026, UPI reel): use this as the bar
+Veer asked for a catchier hook, more energy, and Hollywood-level effects and camera moves. Code: `engine/blender3d/example_upi/`. Reuse the helpers, not the scenes.
+- **Hook** = a claim that sounds wrong but is true ("tumhara UPI ka paisa hilta hi nahi"), with action already happening on frame 0 and a freeze by 0.5 s.
+- **Camera**: every shot has one real move: bullet-time orbit, drone dive, spiral pull-out with roll, warp chase, whip pan, macro to wide, planet pull-back. Build it with `path()` keys, `shk()` on hits, roll, and a lens that goes from about 20 to 36 mm.
+- **Look**: `env()` gives reflections, `slam()` flies letters in from behind the camera, `shock()` rings, sparks, motion blur 0.6.
+- **Finish** (`comp.py`, driven by `plan.json`): warp blur on `cuts`, colour fringing on `ca` hits, lens flares, bloom. Captions carry their own `y`.
+- **Sound**: braam and impact on 5-6 big hits, music held back during the bullet time, a riser into big cuts.
+- Facts need a source line on screen for numbers. About 990 frames took 40 minutes.
+
 ## Topics that suit it
 Things you can see being built, broken or compared: a new AI model or phone, how something works inside (UPI payment, DRS, 5G, chip), big number stories, X vs Y. For news, verify facts with 2 sources and say only what they say. Text-heavy step guides stay in paper style.
 
