@@ -1,0 +1,35 @@
+# 3D beat-cut reel (from 23 Dec 2026)
+Veer asked for this after the reference reel instagram.com/p/DhQM-uLO9dP. First one: "Ye video kisi ne edit nahi ki" (Opus 5.6). Code: `engine/blender3d/`.
+**Needs Veer's Mac**: awake, Blender open with the MCP add-on, Voicebox open. The cloud has no GPU, so a cloud-only scheduled run cannot make this; it makes the paper reel (PAPER_STYLE.md).
+
+## What makes it work
+- 30-36 s, 1080x1920, 30 fps, 120 BPM. 7-8 shots of 3-6 s. Each shot is its own colour world (marigold, indigo, near-black, teal and terracotta, red, black, cream, green). Never the same background twice in a row.
+- One object is the hero of each shot, and something physical happens on the beat: slam, ripple, build, explode, bowl over.
+- The Baba coin is in every shot except where it would crowd the frame. It is the thread, not a logo in the corner.
+- One desi surprise in the middle (the cutting chai). Not chai every time: pick an object that belongs to the topic (pressure cooker, auto meter, cricket stumps, tiffin, SIM card).
+- Giant 3D words ARE the caption when the voice says the same words. Only other lines get 2D word captions, one or two keywords in yellow.
+- The hook starts moving on frame 0 and the claim is readable by 1.5 s. The last shot is a two-button question that viewers answer in comments.
+- **Do not repeat this storyboard.** Each reel gets a new set of shots written for its topic. Reuse the helpers, not the scenes.
+
+## Topics that suit it
+Things you can see being built, broken or compared: a new AI model or phone, how something works inside (UPI payment, DRS, 5G, chip), big number stories, X vs Y. For news, verify facts with 2 sources and say only what they say. Text-heavy step guides stay in paper style.
+
+## Rules
+No emojis. No real logos, people, photos or copies of someone else's design; brand names as text. Do not present a 3D scene as filmed footage. Claims about how the reel was made must be true for that reel.
+Voice: Veer's own clone, Voicebox profile "TechniBaba Energy", natural pitch, tempo 1.1. He rejected the pitched-down version (23 Dec). He also preferred plain full screen over the phone-in-hand version (`phone_variant/`): use that only if he asks.
+
+## Build
+Work in `/tmp/r3d-<slug>` in the cloud and `/Users/veer/Video_Editing/technibaba_3d/<YYYYMMDD-slug>/` (= W) on the Mac.
+0. Cloud: `pip install --break-system-packages bpy soundfile scipy cairocffi opencv-python-headless`. Copy `engine/blender3d/*.{py,ttf,json}` into the workdir. Read `example_opus/shots.py` for how the helpers are used.
+1. **Script**: 7-8 lines, Devanagari for the voice, Roman for captions. Short lines with full stops give clean pauses to cut on.
+2. **Voice first**: commit the files to W, then through the Blender MCP: `W='...'; exec(open(W+'/mac_run.py').read()); result=voice({...})`, later `voice_collect()`. Do this before rendering, both use the GPU. Stage `vo.zip`, find the speech segments by loudness, drop junk after the last word, regenerate bad takes with a new seed. `/transcribe` helps but is unreliable while the GPU is busy.
+3. **Shots**: write `shots.py` (functions s1..sN, same command line at the bottom as the example) and `tim.json` (length D and cue times taken from the voice). Everything is a function of time through `anim()` and `bake()`. Check geometry in the cloud: `python3 shots.py -- s1 check`.
+4. **Stills**: `stills({'s1':'0,20,60',...})`, stage `stills.zip`, look at a contact sheet. Fix cropped words (about 7.5 units fit across at lens 38 and distance 15), washed-out colours, visible floor edges, empty openings. Two rounds is normal.
+5. **Full render**: `full(['s1','s2',...])`, about 1.5-2.2 s a frame, 25-35 min in total. Poll `status()`. A shot that shows other shots' frames renders last with stills in `frames/`. Tell Veer to keep the Mac awake. Every file sent to the Mac: compare its md5 there.
+6. **Sound**: adapt `example_opus/mixit.py`: voice cues, one sound per hit, music from `music.py` (own code, no licence). Writes `mix.wav` (-14 LUFS) and `plan.json`.
+7. **Finish**: `comp.py still 1,5,9,...` and look, then `comp.py`. Re-encode for posting: `ffmpeg -i final.mp4 -vf hqdn3d=1.5:1.5:2:2 -c:v libx264 -crf 20 -maxrate 16M -bufsize 24M -pix_fmt yuv420p -c:a copy -movflags +faststart reel.mp4` (about 25 MB; the grain makes the raw file over 200 MB).
+8. Check: 1080x1920, frame count, loudness, no cut-off words. Send the MP4 to Veer. Nobody here can hear it, so ask him to listen.
+
+## Post (only when Veer says post)
+RUNBOOK section 7, gh-pages name `YYYYMMDD-3d-<slug>.mp4`, thumb_offset on the frame where the claim is fully on screen, first comment = the question. YouTube through the built-in browser; wait for "Checks complete" before Publish. Log in posted.md with "3D".
+After 48 h compare views, 3-second skip rate, shares and follows with the paper reels from the same days and write the verdict in research/topic_bank.md. Until then, traction is a guess.
