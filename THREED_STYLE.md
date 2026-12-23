@@ -45,7 +45,7 @@ After 48 h compare views, 3-second skip rate, shares and follows with the paper 
 
 ## Update, 23 Dec 2026 (Veer): creator-curiosity reels, new voice
 These lines win over anything older in this file.
-- **Direction for chat-requested 3D reels**: target people who want to become creators. Show film-level 3D, build curiosity ("ye kaise bana?"), reveal that Claude wrote the code, then ask for a follow plus one comment word (SEEKHNA HAI). No knowledge explainers unless Veer asks. The 9 AM and 5 PM scheduled reels are unchanged until Veer decides.
+- **Direction for chat-requested 3D reels**: target people who want to become creators. Show film-level 3D, build curiosity ("ye kaise bana?"), reveal that Claude wrote the code, then ask for a follow plus one comment word (SEEKHNA HAI). No knowledge explainers unless Veer asks. Same day: the 5 PM scheduled reel is paused, and the 9 AM one now covers "learn to create with Claude" in the paper style.
 - **Voice**: Voicebox profile "TechniBaba Old Voice" (a0253269-e042-409e-b0ea-09627fecb0d0), tempo 1.03, no pitch change. Voice at least 11 dB above music plus effects in every line. Mix settings: `example_seekhna/mixit.py`.
 - **Hook**: open with a question or a dare in the first second, never "Ruko".
 - **Hero**: our own robot, orange gamcha and juda, swings on a glowing cable. `Hero` class in `example_seekhna/kit.py`. Never Spider-Man or a lookalike.
