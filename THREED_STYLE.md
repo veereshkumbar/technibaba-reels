@@ -59,7 +59,8 @@ These lines win over anything older in this file.
 - Voice: keep "TechniBaba Old Voice" for now; no real-voice recording yet.
 - Never mention Veer's employer, work code or colleagues in any video, caption or comment.
 - True timeline: account opened 3 Sep 2023 with a logo post; regular posting from May 2026. Do not say "posting for more than a year".
-- Season 1 = Veer's own cricket game, from day three to launch (Veer, 24 Dec: share the apps and games he is building, humorously, let people try them and report flaws). Use only real bugs and real numbers from the game's repo; mark a recreated bug as recreated. No real teams, players or leagues. Never ask for email addresses in comments.
+- One story runs through every reel (Veer, 24 Dec evening): "zero se live". A developer brings his apps out one by one with viewers as testers. The cricket game is the main chapter, not the whole show; other apps join as chapters. Every reel has the "LIVE APPS: n" counter in the first second (it moves only when an app is really live), one obstacle, one ask. Never list several projects in one reel.
+- Use only real bugs and real numbers; mark a recreated bug as recreated. No real teams, players or leagues. Never ask for email addresses in comments: testers join by link. The baby vision app is a simulation, never a medical tool.
 - DSA: all 11 long videos are private on YouTube since 24 Dec. One 35-second 3D pilot on 17 Jan decides whether the series returns.
 - Episode 1 code: `example_ep1_journey/` (podium, card avalanche, train of 40, curtain, phone day 1 vs day 3, cricket ground with the game's real players). `cric.py` turns the private game repo's Cricketer.fbx into cric.blend; never commit that model, its textures or cric.blend to this public repo. PIL resizing an RGBA mask wipes its colours: resize the channels one by one.
 - Playable page for viewers: https://veereshkumbar.github.io/technibaba-reels/play/chai-catcher/ (gh-pages `play/`; never prune it).
