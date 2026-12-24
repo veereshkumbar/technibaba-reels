@@ -52,3 +52,10 @@ These lines win over anything older in this file.
 - **Kit in `example_seekhna/`**: `city()` with procedural windows and haze, `Hero` (IK limbs, simulated scarf), `beam()` cable, `remap()` slow motion, `wireall()` solid-to-wireframe sweep, `camtext()` letters fixed to the camera, `sim.py` (Bullet rigid bodies baked to sim.npz: run it before shots.py), `codeimg.py` (code panel lines).
 - Text needs small bevel (.02 or less) and dark sides, or the letters fill in and become unreadable.
 - **Publishing (Veer, 24 Dec 2026)**: publish live on Instagram and YouTube at the chosen time. Do not use YouTube's Schedule option. Upload a few minutes before, then press Publish.
+
+## Update, 24 Dec 2026 (evening): one show, three reels a week
+- The 9 AM and 5 PM automatic reels are both paused. Reels are now made from chat and posted only when Veer says "post".
+- Show: a 9-year developer hands his work to AI, builds in public, and shows what breaks. Kinds: Sach (true story), Tum bolo main banaunga (viewer request), Dev life comedy. Sunday, Tuesday, Thursday, 5 PM IST, published live.
+- Voice: keep "TechniBaba Old Voice" for now; no real-voice recording yet.
+- Never mention Veer's employer, work code or colleagues in any video, caption or comment.
+- True timeline: account opened 3 Sep 2023 with a logo post; regular posting from May 2026. Do not say "posting for more than a year".
