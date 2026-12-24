@@ -1,0 +1,51 @@
+{
+ "slug": "claude-blender-time-freeze-shot",
+ "date": "2026-12-24",
+ "title": "Make a time-freeze shot with Claude and Blender",
+ "lane": "Creator Guide",
+ "summary": "A pot breaks, the pieces and the rain stop in mid-air, and the camera keeps flying around them. This is the bullet-time effect from our reel, in a beginner version you can run today. Blender is free.",
+ "steps": [
+  {
+   "title": "Get Blender and Claude ready",
+   "body": "Install the newest Blender from blender.org/download (free) and Claude Desktop from claude.ai/download. In Claude Desktop find the Blender connector in the connectors list and add it. Then open blender.org/lab/mcp-server and drag the install link into the Blender window twice: first it adds the lab repository, then it installs the add-on. In Blender go to Edit > Preferences > Add-ons, enable the MCP add-on and start the MCP server."
+  },
+  {
+   "title": "Run the starter scene",
+   "body": "Download first_time_freeze.py (link below). In a new Blender file open the Scripting tab > Open > first_time_freeze.py > Run Script. Go back to the Layout tab and press Space. The pot breaks after one second, time stops for four seconds while the camera circles, and then everything falls. The script clears the scene first, so use a new file."
+  },
+  {
+   "title": "Understand the one trick",
+   "body": "The scene has two clocks. The pieces and the rain follow a story clock that almost stops. The camera follows normal time, so it keeps moving. In the script this is the function called story_time. Set FREEZE to 2 and then to 6 and play it again to see what it does."
+  },
+  {
+   "title": "Change it by talking to Claude",
+   "body": "With Blender connected, copy these one at a time. 1) \"Look at the open scene and explain story_time in simple words.\" 2) \"Replace the pot with a glass of tea that spills.\" 3) \"Let the camera fly through the middle of the frozen pieces.\" 4) \"Add a simple robot that hits the pot at the moment it breaks.\" Play the shot after each change."
+  },
+  {
+   "title": "Export the video",
+   "body": "In Blender open Output Properties. The size is already 1080 x 1920. Set the output to video (FFmpeg) with the MPEG-4 container, choose a folder, then use Render > Render Animation. Add a hit sound at the break and make the freeze quiet. The silence sells the effect."
+  }
+ ],
+ "tip": "Do not stop time completely. The story clock still runs at 1 percent, so the pieces drift a tiny bit and the freeze feels alive instead of looking like a photo.",
+ "caution": "This is a beginner version. The reel used the same two-clock idea with a much bigger script, a full street, a detailed robot, sound design and many test renders. Claude can change or delete things in the open scene, so save a copy first.",
+ "youtube": "",
+ "reel": "",
+ "sources": [
+  {
+   "title": "Starter file: first_time_freeze.py (free to use and change)",
+   "url": "https://raw.githubusercontent.com/veereshkumbar/technibaba-reels/main/guides/files/first_time_freeze.py"
+  },
+  {
+   "title": "Claude: using the Blender connector",
+   "url": "https://academy.claude.com/tutorials/using-the-blender-connector-in-claude"
+  },
+  {
+   "title": "Blender Lab: MCP server and add-on",
+   "url": "https://www.blender.org/lab/mcp-server/"
+  },
+  {
+   "title": "Download Blender",
+   "url": "https://www.blender.org/download/"
+  }
+ ]
+}
