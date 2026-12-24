@@ -51,3 +51,4 @@ These lines win over anything older in this file.
 - **Hero**: our own robot, orange gamcha and juda, swings on a glowing cable. `Hero` class in `example_seekhna/kit.py`. Never Spider-Man or a lookalike.
 - **Kit in `example_seekhna/`**: `city()` with procedural windows and haze, `Hero` (IK limbs, simulated scarf), `beam()` cable, `remap()` slow motion, `wireall()` solid-to-wireframe sweep, `camtext()` letters fixed to the camera, `sim.py` (Bullet rigid bodies baked to sim.npz: run it before shots.py), `codeimg.py` (code panel lines).
 - Text needs small bevel (.02 or less) and dark sides, or the letters fill in and become unreadable.
+- **Publishing (Veer, 24 Dec 2026)**: publish live on Instagram and YouTube at the chosen time. Do not use YouTube's Schedule option. Upload a few minutes before, then press Publish.
