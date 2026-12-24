@@ -1,6 +1,53 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "guides": [
+  {
+   "slug": "claude-first-browser-game",
+   "date": "2026-12-24",
+   "title": "Make your first playable game with Claude (no coding)",
+   "lane": "Creator Guide",
+   "summary": "Our Chai Catcher game was written entirely by Claude as one HTML file. You can make your own game in the Claude chat, play it right next to the chat, change it by asking, and send the link to friends. Works on the Free plan.",
+   "steps": [
+    {
+     "title": "Turn on file creation",
+     "body": "Open claude.ai in a browser and sign in (a Free account is enough). Go to Settings > Capabilities and switch on \"Create and edit files\" (on some accounts it is called \"Cloud code execution and file creation\"). Claude needs this to make artifacts, the windows where your game appears."
+    },
+    {
+     "title": "Ask for the game in one message",
+     "body": "Start a new chat and paste: \"Make a simple mobile game as a single HTML file. A cup at the bottom follows my finger or mouse. Catch falling chai drops for points, dodge red chillies, 3 lives, game over screen with tap to restart.\" Claude writes the code and the game opens in its own window beside the chat. Play it there."
+    },
+    {
+     "title": "Change it by talking",
+     "body": "Ask for one change at a time and play after each: \"Make it faster every 10 points\", \"Add a level counter\", \"Add a sound when I catch a drop\". If the game shows an error, click \"Try fixing with Claude\"."
+    },
+    {
+     "title": "Share the link",
+     "body": "Open the game window and click Publish (games made in a chat on Free, Pro, Max and Ultra), then copy the public link. For newer artifacts click Share and choose \"Anyone with the link\". Most published artifacts open without signing in. You cannot change sharing from the iPhone or Android app, so do this step in the browser."
+    }
+   ],
+   "tip": "Want to see the exact game from our reel? Open our file chai_catcher.html (link below), or paste its code into a Claude chat and ask: \"Explain how this game works in simple words, then add a new power-up.\"",
+   "caution": "Unpublishing a link is permanent: you cannot republish the same artifact. Do not put personal details or passwords inside a game you share.",
+   "youtube": "",
+   "reel": "",
+   "sources": [
+    {
+     "title": "Claude Help Center: What are artifacts and how do I use them?",
+     "url": "https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them"
+    },
+    {
+     "title": "Claude Help Center: Publish and share artifacts",
+     "url": "https://support.claude.com/en/articles/9547008-publish-and-share-artifacts"
+    },
+    {
+     "title": "Tom's Guide: Claude Artifacts are now free for all",
+     "url": "https://www.tomsguide.com/au/ai/claude-artifacts-are-now-free-for-all-7-prompts-to-try-it-for-yourself"
+    },
+    {
+     "title": "Our game file: chai_catcher.html (free to use and change)",
+     "url": "https://raw.githubusercontent.com/veereshkumbar/technibaba-reels/main/guides/files/chai_catcher.html"
+    }
+   ]
+  },
   {
    "slug": "claude-blender-first-swing-shot",
    "date": "2026-12-23",
