@@ -25,7 +25,7 @@ Things you can see being built, broken or compared: a new AI model or phone, how
 
 ## Rules
 No emojis. No real logos, people, photos or copies of someone else's design; brand names as text. Do not present a 3D scene as filmed footage. Claims about how the reel was made must be true for that reel.
-Voice: Veer's own clone, Voicebox profile "TechniBaba Energy", natural pitch, tempo 1.1. He rejected the pitched-down version (23 Dec). He also preferred plain full screen over the phone-in-hand version (`phone_variant/`): use that only if he asks.
+Voice (retired 23 Dec, do not use): "TechniBaba Energy", natural pitch, tempo 1.1. He rejected the pitched-down version (23 Dec). He also preferred plain full screen over the phone-in-hand version (`phone_variant/`): use that only if he asks.
 
 ## Build
 Work in `/tmp/r3d-<slug>` in the cloud and `/Users/veer/Video_Editing/technibaba_3d/<YYYYMMDD-slug>/` (= W) on the Mac.
@@ -63,3 +63,4 @@ These lines win over anything older in this file.
 - DSA: all 11 long videos are private on YouTube since 24 Dec. One 35-second 3D pilot on 17 Jan decides whether the series returns.
 - Episode 1 code: `example_ep1_journey/` (podium, card avalanche, train of 40, curtain, phone day 1 vs day 3, cricket ground with the game's real players). `cric.py` turns the private game repo's Cricketer.fbx into cric.blend; never commit that model, its textures or cric.blend to this public repo. PIL resizing an RGBA mask wipes its colours: resize the channels one by one.
 - Playable page for viewers: https://veereshkumbar.github.io/technibaba-reels/play/chai-catcher/ (gh-pages `play/`; never prune it).
+- Voice check, every reel: copy `mac_run.py` from this repo, never from an older Mac folder, and after generating read `/history/<id>` and confirm the profile is "TechniBaba Old Voice". Episode 1 first went out to Veer in the retired voice because of an old copy.

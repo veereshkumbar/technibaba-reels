@@ -7,12 +7,13 @@ SR=48000;TP=1.03;T=json.load(open('tim.json'));names=['s%d'%i for i in range(1,8
 for n in names:S[n]=round(t,4);shots.append({'n':n,'f':round(T[n]['D']*30)});t+=round(T[n]['D']*30)/30
 DUR=t;N=int(DUR*SR);cuts=[S[n] for n in names[1:]]
 A=lambda n,x:S[n]+x
-V=[('l0',0,1.75,.08,'Teen saal pehle *channel banaya'),('l0',1.88,2.68,A('s1',1.92),'*LOGO daala'),('l0',2.84,3.36,A('s1',2.88),'Phir *GAYAB'),
-('l1',0,1.72,A('s2',.02),'Is saal wapas aaya'),('l1',2.03,5.76,A('s2',1.70),'145 post |*CRICKET |*UPI |*NEWS |sab daala'),
-('l2',0,.58,A('s3',.05),''),('l2',.90,1.34,A('s3',.80),''),('l2',1.66,4.66,A('s3',1.42),'Itne log toh *local *train |ke ek *darwaze pe |latakte hain'),
-('l3',0,4.16,A('s4',.06),'Phir *galti samajh aayi |maine sab dikhaya |bas ye nahi ki |main *BANATA *KYA *HOON'),('l4',0,1.06,A('s4',4.22),''),('l4',1.34,2.34,A('s4',5.34),''),('l4',2.38,3.96,A('s4',6.36),'Aur abhi *YE bana raha hoon'),
-('l5',0,2.38,A('s5',.03),'*CRICKET *GAME |teen din mein'),('l5',2.64,3.38,A('s5',2.45),'*AI ke saath'),('l5',3.50,5.12,A('s6',.05),'Pehle din saare players'),('l5',5.72,6.62,A('s6',1.70),''),
-('l6',0,1.36,A('s7',.08),'Ab sab *yahin banega'),('l6',1.46,2.64,A('s7',1.48),'Aapke *saamne'),('l6',2.84,3.78,A('s7',2.72),'*Toot-phoot ke saath'),('l7',0,.48,A('s7',3.75),'Bolo'),('l7',.60,2.06,A('s7',4.24),'')]
+V=[('l0a',0,1.52,.08,'Teen saal pehle *channel banaya'),('l0a',1.93,2.74,A('s1',1.92),'*LOGO daala'),('l0a',2.91,3.52,A('s1',2.88),'Phir *GAYAB'),
+('l1a',0,1.74,A('s2',.02),'Is saal wapas aaya'),('l1a',1.93,3.32,A('s2',1.72),'145 post'),('l1a',3.41,3.88,A('s2',3.08),'*CRICKET'),('l1a',4.01,4.68,A('s2',3.56),'*UPI'),('l1a',4.79,5.23,A('s2',4.23),'*NEWS'),('l1a',5.31,5.96,A('s2',4.68),'sab daala'),
+('l2a',.08,.82,A('s3',.05),''),('l2a',1.33,1.90,A('s3',.80),''),('l2a',2.03,4.56,A('s3',1.45),'Itne log toh *local *train |ke ek *darwaze pe |latakte hain'),
+('l3a',.02,.94,A('s4',.12),'Phir *galti samajh aayi'),('l3a',.97,1.86,A('s4',1.32),'maine sab dikhaya'),('l3a',2.07,3.44,A('s4',2.42),'bas ye nahi ki |main *BANATA *KYA *HOON'),
+('l4b',0,.95,A('s4',4.28),''),('l4b',1.15,2.0,A('s4',5.36),''),('l4b',2.05,3.36,A('s4',6.32),'Aur abhi *YE bana raha hoon'),
+('l5a',0,.72,A('s5',.10),'*CRICKET *GAME'),('l5a',.78,2.08,A('s5',1.02),'teen din mein |*AI ke saath'),('l5a',2.54,4.40,A('s6',.62),'Pehle din saare players |ulte khade the'),
+('l6a',0,1.29,A('s7',.10),'Ab sab *yahin banega'),('l6a',1.37,2.38,A('s7',1.50),'Aapke *saamne'),('l6a',2.53,3.54,A('s7',2.74),'*Toot-phoot ke saath'),('l7b',0,.44,A('s7',3.78),'Bolo'),('l7b',.50,2.08,A('s7',4.24),'')]
 voice=np.zeros(N+SR);caps=[]
 CL="aresample=48000,highpass=f=82,equalizer=f=280:t=q:w=1.1:g=-2,equalizer=f=3400:t=q:w=1:g=1.8,equalizer=f=10000:t=q:w=.8:g=3,deesser=i=0.25,acompressor=threshold=0.12:ratio=2.6:attack=8:release=120:makeup=1.5"
 def load(f,a,b):
