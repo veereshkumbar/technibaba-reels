@@ -64,3 +64,10 @@ These lines win over anything older in this file.
 - Episode 1 code: `example_ep1_journey/` (podium, card avalanche, train of 40, curtain, phone day 1 vs day 3, cricket ground with the game's real players). `cric.py` turns the private game repo's Cricketer.fbx into cric.blend; never commit that model, its textures or cric.blend to this public repo. PIL resizing an RGBA mask wipes its colours: resize the channels one by one.
 - Playable page for viewers: https://veereshkumbar.github.io/technibaba-reels/play/chai-catcher/ (gh-pages `play/`; never prune it).
 - Voice check, every reel: copy `mac_run.py` from this repo, never from an older Mac folder, and after generating read `/history/<id>` and confirm the profile is "TechniBaba Old Voice". Episode 1 first went out to Veer in the retired voice because of an old copy.
+
+## Update, 24 Dec 2026, 19:10 (Veer): real places, not plain backdrops
+- Every shot happens in a recognisable everyday place: leaving home, local train, office building and lift, garden, terrace at night, a room with a desk and a Mac, chai stall, parking. No plain colour studio, stage or empty floor. At most one abstract moment per reel, and only as a punchline.
+- Fill each place with lived-in objects (chappals at the door, water bottle, tangled charger, drying clothes, society notice board, tiffin). Real scale, contact shadows, daylight or lamp light that has a visible source. No real brands; "Mac" is a generic laptop without a logo.
+- Build places once and reuse them as sets: home room, train, office, terrace, society gate. It is still 3D animation and is never presented as filmed footage.
+- Metadata: at most 5 hashtags on Instagram, specific ones, in the caption (5 is a platform limit since Dec 2025). First caption line = hook with words people search. YouTube title = hook first, under about 60 characters before "| TechniBaba". Check current trends the same day; never add a trend that does not fit the story.
+- For each reel also export a version without music (voice and effects only), so Veer can add a trending track in the phone app.
