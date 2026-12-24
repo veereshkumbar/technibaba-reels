@@ -59,3 +59,5 @@ These lines win over anything older in this file.
 - Voice: keep "TechniBaba Old Voice" for now; no real-voice recording yet.
 - Never mention Veer's employer, work code or colleagues in any video, caption or comment.
 - True timeline: account opened 3 Sep 2023 with a logo post; regular posting from May 2026. Do not say "posting for more than a year".
+- Season 1 = Veer's own cricket game, from day three to launch (Veer, 24 Dec: share the apps and games he is building, humorously, let people try them and report flaws). Use only real bugs and real numbers from the game's repo; mark a recreated bug as recreated. No real teams, players or leagues. Never ask for email addresses in comments.
+- DSA: all 11 long videos are private on YouTube since 24 Dec. One 35-second 3D pilot on 17 Jan decides whether the series returns.
