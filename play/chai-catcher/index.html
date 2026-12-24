@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Chai Catcher - made with Claude</title>
+<style>
+html,body{margin:0;height:100%;background:#1d2a5e;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none}
+canvas{display:block;margin:0 auto;background:#efe9db}
+</style></head><body>
+<canvas id="c"></canvas>
+<script>
+// Chai Catcher: move the cup (mouse, finger or arrow keys). Catch chai drops, dodge the chillies.
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H;
+function fit(){H=innerHeight;W=Math.min(innerWidth,H*0.62);c.width=W;c.height=H}fit();addEventListener('resize',fit);
+let cup,items,score,lives,speed,spawn,over,best=0,keys={};
+function reset(){cup={x:W/2,w:W*0.22};items=[];score=0;lives=3;speed=H*0.004;spawn=0;over=false}reset();
+function move(px){cup.x=Math.max(cup.w/2,Math.min(W-cup.w/2,px-c.getBoundingClientRect().left))}
+addEventListener('pointermove',e=>move(e.clientX));
+addEventListener('pointerdown',e=>{if(over)reset();else move(e.clientX)});
+addEventListener('keydown',e=>{keys[e.key]=1;if(over&&e.key===' ')reset()});addEventListener('keyup',e=>keys[e.key]=0);
+function drop(it){x.fillStyle='#b5651d';x.beginPath();x.arc(it.x,it.y,it.r,0,7);x.fill();x.beginPath();x.moveTo(it.x-it.r,it.y);x.lineTo(it.x,it.y-it.r*2);x.lineTo(it.x+it.r,it.y);x.fill()}
+function chilli(it){x.save();x.translate(it.x,it.y);x.rotate(it.a);x.fillStyle='#d8392b';x.beginPath();x.ellipse(0,0,it.r*0.6,it.r*1.6,0,0,7);x.fill();x.fillStyle='#2fa66a';x.fillRect(-it.r*0.3,-it.r*2,it.r*0.6,it.r*0.6);x.restore()}
+function drawCup(){const y=H*0.86,w=cup.w;x.fillStyle='#fff';x.strokeStyle='#161616';x.lineWidth=5;x.beginPath();x.moveTo(cup.x-w/2,y);x.lineTo(cup.x+w/2,y);x.lineTo(cup.x+w*0.36,y+w*0.55);x.lineTo(cup.x-w*0.36,y+w*0.55);x.closePath();x.fill();x.stroke();
+ x.fillStyle='#c6563e';x.fillRect(cup.x-w*0.42,y+w*0.12,w*0.84,w*0.1);x.beginPath();x.arc(cup.x+w*0.5,y+w*0.25,w*0.13,-1.2,1.2);x.stroke()}
+function loop(){requestAnimationFrame(loop);x.fillStyle='#efe9db';x.fillRect(0,0,W,H);
+ if(keys.ArrowLeft)move(cup.x-W*0.02+c.getBoundingClientRect().left);if(keys.ArrowRight)move(cup.x+W*0.02+c.getBoundingClientRect().left);
+ if(!over){spawn-=1;if(spawn<=0){const bad=Math.random()<Math.min(0.45,0.2+score*0.01);items.push({x:W*0.08+Math.random()*W*0.84,y:-20,r:W*0.035,bad,a:Math.random()*2-1,v:speed*(0.8+Math.random()*0.5)});spawn=Math.max(14,46-score)}
+  speed+=H*0.0000025;
+  for(const it of items){it.y+=it.v;const y=H*0.86;if(!it.done&&it.y>y&&it.y<y+cup.w*0.3&&Math.abs(it.x-cup.x)<cup.w/2){it.done=1;if(it.bad){lives--;if(lives<=0){over=true;best=Math.max(best,score)}}else score++}}
+  items=items.filter(it=>!it.done&&it.y<H+40)}
+ for(const it of items)(it.bad?chilli:drop)(it);drawCup();
+ x.fillStyle='#161616';x.font='900 '+Math.round(W*0.08)+'px system-ui';x.textAlign='left';x.fillText('CHAI '+score,W*0.05,H*0.07);
+ x.textAlign='right';x.fillStyle='#d8392b';x.fillText('\u2665'.repeat(Math.max(0,lives)),W*0.95,H*0.07);
+ if(over){x.fillStyle='rgba(29,42,94,.88)';x.fillRect(0,H*0.35,W,H*0.25);x.fillStyle='#f6c933';x.textAlign='center';x.fillText('GAME OVER',W/2,H*0.45);
+  x.fillStyle='#fff';x.font='700 '+Math.round(W*0.05)+'px system-ui';x.fillText('Score '+score+'   Best '+best,W/2,H*0.51);x.fillText('Tap to play again',W/2,H*0.56)}}
+loop();
+</script></body></html>
