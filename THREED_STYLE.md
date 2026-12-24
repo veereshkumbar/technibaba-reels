@@ -61,3 +61,5 @@ These lines win over anything older in this file.
 - True timeline: account opened 3 Sep 2023 with a logo post; regular posting from May 2026. Do not say "posting for more than a year".
 - Season 1 = Veer's own cricket game, from day three to launch (Veer, 24 Dec: share the apps and games he is building, humorously, let people try them and report flaws). Use only real bugs and real numbers from the game's repo; mark a recreated bug as recreated. No real teams, players or leagues. Never ask for email addresses in comments.
 - DSA: all 11 long videos are private on YouTube since 24 Dec. One 35-second 3D pilot on 17 Jan decides whether the series returns.
+- Episode 1 code: `example_ep1_journey/` (podium, card avalanche, train of 40, curtain, phone day 1 vs day 3, cricket ground with the game's real players). `cric.py` turns the private game repo's Cricketer.fbx into cric.blend; never commit that model, its textures or cric.blend to this public repo. PIL resizing an RGBA mask wipes its colours: resize the channels one by one.
+- Playable page for viewers: https://veereshkumbar.github.io/technibaba-reels/play/chai-catcher/ (gh-pages `play/`; never prune it).
