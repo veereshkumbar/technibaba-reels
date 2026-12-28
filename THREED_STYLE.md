@@ -82,3 +82,5 @@ Reference: instagram.com/p/DhX-znZB-Yv (11 words that make a 3D scene look real)
 - Depth of field: keep the hero and any text being read sharp. Never blur a word the viewer needs. Hang nothing in front of a sign.
 - Cost: 8.5 s a frame against 2 to 2.6 s. A 25 s reel is about 1 h 45 min of rendering. Render stills first and start full renders early. Drop the mirror and haze on shots that don't show a floor or a light beam.
 - Look at the first second at phone size: colours must still be bright. Realism never outranks a readable hook.
+- Episode 4 (`example_ep4_newborn/`) is the first full reel on this layer: nursery set with real sun through the window (the sky panel must have visible_shadow off), our own clay baby, `aim()` for the head, elbow targets for arms, and `eye()` in comp.py for what a newborn sees. Baby's-eye shots are rendered sharp once and blurred in the finish, so two clips made five shots. Skipped on purpose: wet reflections. 800 frames took about 85 minutes.
+- `base.py` has `fixgear()`: import had put the jersey texture on all gear, so pads showed the number upside down up to episode 3. Always load players through base.py.
