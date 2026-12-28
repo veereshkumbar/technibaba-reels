@@ -72,3 +72,13 @@ These lines win over anything older in this file.
 - Build places once and reuse them as sets: home room, train, office, terrace, society gate. It is still 3D animation and is never presented as filmed footage.
 - Metadata: at most 5 hashtags on Instagram, specific ones, in the caption (5 is a platform limit since Dec 2025). First caption line = hook with words people search. YouTube title = hook first, under about 60 characters before "| TechniBaba". Check current trends the same day; never add a trend that does not fit the story.
 - For each reel also export a version without music (voice and effects only), so Veer can add a trending track in the phone app.
+
+## Update, 28 Dec 2026 (Veer): the premium layer is standard
+Reference: instagram.com/p/DhX-znZB-Yv (11 words that make a 3D scene look real). Never write "make it realistic"; ask for these by name. Code: `engine/blender3d/premium.py`, call `premium(...)` once after a shot is built.
+1 textures, 2 roughness map, 3 normal map, 4 ambient occlusion, 5 key light, 6 subsurface scattering, 7 emission and bloom, 8 planar reflection, 9 volumetric light, 10 depth of field, 11 filmic tone mapping (AgX).
+- Tested on episode 3's chai stall: `premium(focus, key=(from,to,8.5,'#ffbe78',.010), bricks=(...), road='rdm', softs={...}, mirror=((0,-6,.02),14,9), fill=.22, amb=.42, expo=.75, fog=.0035, clean=(...))`.
+- Haze must stay thin (.003-.005 outdoors). At .012 it greyed every colour. No grime on cloth, bedding, the robot or product boxes: list them in `clean`.
+- It does not rescue flat lighting: the bedroom hardly improved. Give every shot one clear key light plus a lamp that can be seen (bulbs, tube light, phone glow), with the other lights at about a quarter.
+- Depth of field: keep the hero and any text being read sharp. Never blur a word the viewer needs. Hang nothing in front of a sign.
+- Cost: 8.5 s a frame against 2 to 2.6 s. A 25 s reel is about 1 h 45 min of rendering. Render stills first and start full renders early. Drop the mirror and haze on shots that don't show a floor or a light beam.
+- Look at the first second at phone size: colours must still be bright. Realism never outranks a readable hook.
