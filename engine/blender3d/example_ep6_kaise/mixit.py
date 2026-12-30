@@ -41,7 +41,7 @@ S['s2']=shot('s2',fr(Lg('I')+.55),[.30,1.15,R('I',1.80)],line='I')
 S['s3']=shot('s3',fr(Lg('J')+.34),[R('J',1.24),.40],line='J')
 S['s4']=shot('s4',fr(Lg('K')+.30),line='K')
 S['ask']=shot('ask',fr(Lg('L')+.62),[R('L',1.60),R('L',2.62)],line='L')
-S['share']=shot('share',fr(Lg('M')+.34),[R('M',1.42),.42,R('M',3.05)],line='M')
+S['share']=shot('share',fr(Lg('M')+.34),[.42,.60,R('M',3.05)],line='M')
 S['follow']=shot('follow',fr(Lg('N')+.42),[R('N',.96),R('N',2.95)+.04,.52],line='N')
 DUR=n/30;N=int(DUR*SR);cuts=[v for k,v in S.items() if k!='cap1'];M_={s['n']:s['m'] for s in SH}
 CL="aresample=48000,highpass=f=82,equalizer=f=280:t=q:w=1.1:g=-2,equalizer=f=3400:t=q:w=1:g=1.8,equalizer=f=10000:t=q:w=.8:g=3,deesser=i=0.25,acompressor=threshold=0.12:ratio=2.6:attack=8:release=120:makeup=1.5"
