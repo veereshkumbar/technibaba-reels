@@ -1,0 +1,1 @@
+comp.py also needs skel.py (skeleton from Veer's private films), which is kept out of this public repo on purpose.

@@ -70,3 +70,8 @@ Verdict: OLD LOOK WINS (skip about half, views >= every premium reel). Per SCHED
 9. Safety: fake mobile pop-up warnings (Kerala police) with a family-symptom hook - https://theprint.in/india/keralam-police-warn-public-against-cyber-fraud-through-fake-mobile-pop-ups/3083174/
 10. Safety: USSD call-forwarding Part 2 with a quoted "*21* dabao" caller line - https://www.storyboard18.com/how-it-works/cybercrime-unit-warns-of-rising-ussd-call-forwarding-scam-targeting-bank-accounts-86755.htm
 - 2026-12-20 next-week rules: see research/weekly-2026-12-20.md (quoted family-belief + "Pakka?" at 9 AM; share target on screen and in the first comment; Creator Guides only for reach-loss pains).
+
+## Verdict 2026-12-30 (journey reels, about 26 to 100 h after posting)
+Cricket ep5 12,953 views / 23.5% skip / 18.9 of 36 s; hands bug ep3 4,518 / 24.2% / 13.4 of 25 s; Drive Like a Local 1,930 / 26.3% / 13 shares; newborn ep4 1,438 / 32.5%.
+Works: real cricket game footage, a conflict in the first 3 s, a one-step comment ask. Shares come when the viewer thinks of one exact friend (Bangalore traffic). Unproven: trending song (one reel only). Weak: followers.
+Next: ep 6 answers a viewer's comment ("Claude se game kaise banate hain"), then testers' feedback.
