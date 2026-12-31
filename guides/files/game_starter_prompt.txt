@@ -1,0 +1,37 @@
+CLAUDE GAME STARTER PROMPT
+by @technibaba
+
+How to use it
+1. Open Claude (claude.ai). For a bigger game, use Claude Code with Unity.
+2. Copy everything between the lines, fill in the [brackets], send it.
+3. Play the first version before you ask for anything else.
+
+------------------------------------------------------------
+I want to build a small game. Help me build it one step at a time.
+
+THE IDEA
+- Game in one sentence: [example: chase the target in the last over of a cricket match]
+- One round lasts about: [example: 1 minute, 6 balls]
+- The player controls it with: [example: one tap to hit]
+- The player wins when: [example: the target is reached]
+- The player loses when: [example: out, or the balls are finished]
+
+HOW WE WORK
+1. First make only the rules work, using simple shapes: boxes, circles, capsules. No graphics, no menus, no sound yet.
+2. Make it playable in a single HTML file that I can open in my browser.
+3. Keep the rules separate from the drawing code, so we can change the look later without breaking the game.
+4. After every version, tell me in 3 short lines: what changed, what to test, what is still missing.
+5. Change only one thing at a time. Do not add features I did not ask for.
+6. If something in my idea is unclear, ask me before you build.
+
+Start with version 1: only the rules, simple shapes, playable now.
+------------------------------------------------------------
+
+After version 1 works, send these one by one:
+- "I played it. This is wrong: [what happened]. It should be: [what you expected]. Fix only this."
+- "The game feels [too easy / too hard / slow]. Change one number and tell me which one."
+- "Now improve only the player's look. Do not touch the rules."
+- "Now add sound for [one action]."
+- "Now make it work well on a phone screen."
+
+Honest note: one prompt will not give you a finished game. My cricket game started as an orange capsule holding a bat, and it took 66 saved versions in about a week to look the way it does now. It was built with Claude Code and Unity, and it is still in testing.
